@@ -18,7 +18,8 @@
    "enum": [
     "main",
     "heldout",
-    "constructed"
+    "constructed",
+    "live"
    ]
   },
   "given": {

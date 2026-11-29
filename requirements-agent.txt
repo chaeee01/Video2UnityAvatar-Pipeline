@@ -1,0 +1,5 @@
+# 인계 처리 에이전트 1단계 전용 (맥 로컬, 실제 모델 호출 때만). CI 는 이 파일을 쓰지 않는다 — 가짜 모델로 돈다.
+# scripts/requirements-veo.txt 와 같은 SDK · 같은 판(2026-10-09 맥 시스템 Python 3.9.6 에서 고정) — 그 venv 를 그대로 써도 된다:
+#   ~/.venvs/veo-batch/bin/python tools/handoff/agent/main.py ...
+# 새로 만들 때: python3 -m venv ~/.venvs/handoff-agent && ~/.venvs/handoff-agent/bin/pip install -r requirements-agent.txt
+google-genai==1.47.0

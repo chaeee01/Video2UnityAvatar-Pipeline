@@ -29,7 +29,8 @@ OUTCOME_PATTERNS = [r"track_select\.json$", r"blend_seam\.json$", r"clip_roles\.
                     r"12_g4_final98/", r"09_sweeptest/", r"_collar10\.json$", r"_c10arm20\.json$", r"_ga/"]
 # 들어가면 안 되는 것 (docs/HANDOFF_DECISIONS.md 6절)
 FORBIDDEN_TEXT = [r"/Users/", r"/home/", r"xlsx_sha256", r"\.xlsx", r"엑셀", r"시트 원문",
-                  r"[0-9.]+\s*유닛\s*/\s*(s|초)", r"[0-9.]+\s*m/s", r"목표\s*(walk|run)"]
+                  r"[0-9.]+\s*유닛\s*/\s*(s|초)", r"[0-9.]+\s*m/s", r"목표\s*(walk|run)",
+                  r"AIza[0-9A-Za-z_\-]{35}"]   # Google API 키 모양 (2026-11-29~, 인계 에이전트)
 FORBIDDEN_KEYS = {"prompt", "prompt_removed_suffix", "prompt_xlsx", "prompt_note", "xlsx_sha256", "request"}
 
 
