@@ -104,19 +104,18 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 
 ## 3. 행동 목록 (닫힌 집합)
 
-"명령" 열은 **재진입 기능(`feature/orch-reentry`, 403c226) 머지 뒤** 기준이다 — 머지 전은 괄호.
-근거는 그 브랜치의 `scripts/orchestrate.py`: `--from` 독스트링(22–31행), `from_units`(635–643 — BAKE 는 `animated.blend` 만
-`_from<일시>` 로 옮기고 `track_select.json` · `blend_seam.json` 은 그대로), `unused_args`(667–682 — 마친 S2 · S3 에 `--point` ·
-`--keyframe` 을 주면 종료 코드 1 + `--from S2` · `--from S3` 안내), 채택 리그 보호(894–903 — 외형 트랙에서 채택된 리그를 다시
-만드는 `--from` 은 종료 코드 1), G4 정지 안내(1362–1363).
+"명령" 열은 main 의 `scripts/orchestrate.py`(재진입 `--from` 포함, b38c685) 기준이다. 근거: 독스트링 23 · 25–30행(`--from` —
+마커 `.superseded_<일시>`, 산출물 `_from<일시>` 보존, 채택 리그를 다시 만드는 `--from` 은 종료 코드 1), `from_units`(637–645 — BAKE 는
+`animated.blend` 만 옮기고 `track_select.json` · `blend_seam.json` 은 그대로), `unused_args`(659–684 — 마친 S2 · S3 에 `--point` ·
+`--keyframe` 을 주면 종료 코드 1 + `--from S2` · `--from S3` 안내), 채택 리그 보호(948–957), G4 정지 안내(1420–1421).
 
-| `type` | `args` | 명령 (머지 뒤 · 머지 전) | 되돌리기 | 에이전트 등급 |
+| `type` | `args` | 명령 | 되돌리기 | 에이전트 등급 |
 |---|---|---|---|---|
 | `accept` | `gate` | `tools/review/accept_clip.py` → `--resume` (같음) | 역할표 `.bak_<일시>` 에서 손으로 복원 | **propose** |
-| `rebake_ground_align` | — | 역할표 `bake.ground_align` 을 `true` 로(손 수정) → `--resume --from BAKE` (머지 전: `GROUND_ALIGN=1 bake_character.sh`, 덮어씀) | 머지 뒤 예 — 이전 판 `_from<일시>` (머지 전 아니오) | **propose** — 역할표를 손으로 고쳐야 한다. 설정을 백업과 함께 바꾸는 명령이 생기면 auto (백로그) |
-| `seam_smooth` | 본 쌍 · 겹 수 · 반복 수, 새 리그 이름 | 새 이름의 run 으로 리그를 다시 만든다 — 채택 리그에 `--from 5-2~5-4b` 는 종료 코드 1 (머지 전: Blender 스크립트) | 예 — 원래 리그 보존, 포인터를 되돌린다 | **advise** |
-| `set_keyframe` | `frame` (또는 PNG) | `--resume --from S3 --keyframe <png>` — 채택 리그면 종료 코드 1, 새 `--name` 으로 (머지 전: 새 run `--keyframe`) | 예 — `03_trellis2/<이름>_from<일시>` | **auto** (채택 전 리그만) |
-| `set_point` | `point` | `--resume --from S2 --point x,y` (머지 전: S2 가 돌 때만 — S5 뒤에는 안 됨) | 머지 뒤 예 — 마스크 `_from<일시>` (머지 전 아니오, 덮어씀) | **auto** |
+| `rebake_ground_align` | — | 역할표 `bake.ground_align` 을 `true` 로(손 수정) → `--resume --from BAKE` (오케스트레이터 밖: `GROUND_ALIGN=1 bake_character.sh` 는 덮어씀) | 예 — 이전 판 `_from<일시>` | **propose** — 역할표를 손으로 고쳐야 한다. 설정을 백업과 함께 바꾸는 명령이 생기면 auto (백로그) |
+| `seam_smooth` | 본 쌍 · 겹 수 · 반복 수, 새 리그 이름 | 새 이름의 run 으로 리그를 다시 만든다 — 채택 리그에 `--from 5-2~5-4b` 는 종료 코드 1 | 예 — 원래 리그 보존, 포인터를 되돌린다 | **advise** |
+| `set_keyframe` | `frame` (또는 PNG) | `--resume --from S3 --keyframe <png>` — 채택 리그면 종료 코드 1, 새 `--name` 의 run `--keyframe` 으로 | 예 — `03_trellis2/<이름>_from<일시>` | **auto** (채택 전 리그만) |
+| `set_point` | `point` | `--resume --from S2 --point x,y` (S5 뒤에도) | 예 — 마스크 `_from<일시>` | **auto** |
 | `track_select` | `track`, `frames` | 없음 — 파일을 손으로 쓰고 고정 npz 로 굽는다(굽기에 잇는 스크립트는 레포에서 확인하지 못했다) | 예 — 새 모션 폴더 | **advise** |
 | `composite_seam` | `a` · `b` 트랙, `cut`, `blend` | `scripts/blend_track_seam.py` 직접 호출 — 오케스트레이터에 잇는 경로 없음 | 예 | **advise** |
 | `hold_pose` | 유지 프레임 · 길이 | 확인 불가 — `blend_track_seam.py` 는 `--a` 필수인데 기록된 홀드는 `a` 가 "(없음 — 홀드)" | 예 | **advise** |
