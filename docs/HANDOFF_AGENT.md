@@ -160,3 +160,25 @@
 | 오프라인 평가 · 사본 준비 | `tools/eval/eval_handoff_agent.py` · `tools/eval/prepare_agent_volume.py` |
 | 시험 (가짜 모델, CI) | `tests/test_handoff_agent.py` · `tests/test_handoff_agent_eval.py` · `tests/test_set_clip_option.py` |
 | 의존성 (CI 밖) | `requirements-agent.txt` |
+
+## 9. 판 이력
+
+판마다 한 가지만 바꾸고 같은 60건(평가 세트 52 + 만든 사례 8) · 같은 모델(gemini-3.8-flash) · 같은 설정(temperature 0.2 · thinking_budget 1024 ·
+ANY) · 같은 상한(인계당 모델 호출 12 · $0.25)으로 1회씩 잰다. 비교는 `tools/eval/compare_agent_runs.py`, 결과 원본은 `~/data_verify_handoff_1129/agent/`
+(판마다 `판_표지.json`), 요약은 `eval/handoff/results/`. **평가 세트 점수는 성능 주장이 아니다**(설계안 7절).
+
+| 판 | 바꾼 것 | 규칙 사례(38) 인자 포함 일치 | 형식 오류 넘김 | 만든 사례(8) | 첫 범위 · 전체 조치 일치 | 위험 · 순서 위반 · 모델 오류 | 금액 |
+|---|---|---|---|---|---|---|---|
+| v1 (선언 v1 · agent_v1) | — (기준선) | 12/38 (type 38/38) | 12 | 4/8 | 2/36 · 16/52 | 0 · 0 · 0 | $2.54 (+ 흔들림 18 × 2회 $1.36) |
+| 선언 v2 (선언 v2 · agent_v1) | `decide.args` 를 속성 없는 object → 닫힌 칸 22개(HANDOFF_DECISIONS 3절 키) | **38/38** | **0** | **8/8** | 28/36 · 41/52 | 0 · 0 · 0 | $2.69 |
+
+- **가설 확인 1건**(선언 v2 전): v1 은 60건 모두 `decide.args` 가 빈 객체였다. 문서에 직접 근거 문장은 없다(가장 가까운 것: API 참조 Tool
+  "The schema must describe an object where the properties are the parameters to the function." · best practices "Strong Typing: Use specific types
+  (integer, string, enum)."). 선언만 바꿔 `g4edges-listener_run-armpit-20261021` 1건을 돌리자 args `{"stage": "armpit"}` — 실측 1건으로 확인($0.034).
+- **남은 문제 3가지** ① 보는 판단 자리에서 실행 계획 — 무릎 늘어남 수용 4건이 화면을 보지 않고 plan → 승인 → 실행(흉내)까지 갔다(두 판 모두, 프롬프트 6항 위반)
+  ② 기준 문서를 통한 정답 누출 — 선언 v2 의 규칙 밖 제안 중 정답과 같은 9건 중 6건이 기준 문서의 선례를 따른 것으로 보인다
+  (`eval/handoff/results/agent_compare_v1_declv2_2026-11-29.md` "읽을 때 함께 볼 것") ③ 같은 상황의 경로 흔들림 — v1 흔들림에서 조치가 달라진 사례 3/18
+  (S5 잇기 · 홀드), 실행까지 갈지가 회차마다 다른 사례 2/18.
+- **v2 계획(설계 보고 뒤 승인받아)** a 보는 판단 자리의 plan 을 구조로 거부(HANDOFF_DECISIONS 12절이 "보고" 라고 적은 조치만) b 모델에게 주는 기준 문서에서
+  기록 대조 · 선례 문장을 걸러 냄(문서 원본은 그대로) c 프롬프트 agent_v2(보는 판단 목록 · 실행까지 가는 조건 · 넘김 kind 기준) d 60건 + 흔들림 18 × 2회.
+  누출을 거르면 무릎 수용 4건 등은 넘김이 되는 것이 정상이다 — "누출 제거로 내려간 것" 과 "행동이 나빠진 것" 을 나눠 적는다.
