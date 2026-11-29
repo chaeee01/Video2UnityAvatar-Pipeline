@@ -1340,6 +1340,46 @@ WHAM betas(체형) + 키프레임 pose(자세) → 그 좀비와 같은 자세·
   정확히 일치 — 11/07 스토리지는 부분일 0.354, 새 CSV 0.597. 11/23 도 부분일 — 카드 · README 에 "2026-11-23 조회 기준, 당일분 일부 미집계" 병기).
   README 공개 페이지 소재 수 "34점(페이지 사용 30) · 6.79 MB"(manifest 38개와 불일치하던 값)를 manifest 기준 **41점(페이지 사용 32) · 7.45 MB** 로 정정.
 
+- **2026-11-26~29 — 오케스트레이터 재진입: `--from <단계>` · 트랙 불일치 정지 (`feature/orch-reentry`)**: 종료 코드 2 뒤의 조치를 명령 하나로
+  실행할 수 있게 했다. 커밋 `ba761d4` · `403c226` · `4866e91`, 시험 `tests/test_orch_reentry.py`(신규, CI RUN) — 수정 전 실패 · 수정 후 통과를 건마다 확인.
+  **`--from <단계>`**(`--resume` · `--run` 과 함께) — 그 단계부터 다시 돈다. 순서: 트랙 단계 검증 → 쓰이지 않을 인자 확인 → 채택 리그 보호 →
+  **실행 가능 판정**(환경 · Blender 구간 — 안 되면 아무것도 바꾸지 않고 종료 코드 2) → `run.json` 의 `from` 에 계획(planned) → 마커는
+  `done/<단계>.done.superseded_<일시>`, 산출물은 `<이름>_from<일시>` 로 옮겨 보존(지우지 않음 · 자동 삭제 없음) → 완료(done) · `attempts.json` 에
+  `FROM(사람 지시)`. `--dry-run` 은 무효화할 마커 · 옮길 산출물 · 다시 돌 순서만 출력. 외형 트랙에서 채택된 리그(`06_rig/*/character.json` 의 `rig_dir`)를
+  다시 만드는 `--from`(5-2 ~ 5-4b 포함)은 리그 파일을 실제로 옮기므로 경고가 아니라 종료 코드 1. 보존본은 기존 `_probe<n>` · `.prev_` 와 함께
+  `stage_outputs` · `retrieve_list` 가 산출물로 보지 않는다. 다시 굽기는 `--resume --from BAKE`(`animated.blend` · G4 판정 · 클립 FBX 보존, 고정 npz 표지는 그대로),
+  FBX 만은 `--from CLIPFBX`.
+  **KeyError 수정** — 동작 트랙 `--resume` 이 BAKE 완료 run 에서 `KeyError: 'name'` 으로 죽던 것(`resume_point` 에 `name` 없는 track dict, 11/23 발견).
+  **안내 명령 정정** — S5 불합격 안내 `--resume --point`(S2 마커가 있으면 쓰이지 않았다) → `--resume --from S2 --point`, handoff 의 맥 구간 줄 ·
+  S2 안내에 `--motion --character` 누락 수정, "마커는 있는데 산출물이 없다" 정지는 마커 삭제 대신 `--from` 안내, G4 CHECK/FAIL 정지에 `--from BAKE` 줄.
+  **쓰이지 않는 인자 정지**(조용히 무시하지 않고 종료 코드 1 + 맞는 `--from` 명령):
+
+  | 인자 | 쓰이는 단계 | 처리 |
+  |---|---|---|
+  | `--point` | S2 | S2 를 안 돌면 1 + `--from S2 --point …` |
+  | `--force-keyframe` | G1a | 동작 트랙이면 1 / G1a 를 안 돌면 1 + `--from G1a` |
+  | `--keyframe` | G1a 건너뜀 · S3 · 5-1 ~ 5-3 | 동작 트랙이면 1 / S3 를 안 돌면 1 + `--from S3 --keyframe …`(메쉬와 SMPL 프레임 어긋남 방지) |
+  | `--until` | 루프 정지 | 트랙에 없는 단계 · 이미 마친 단계면 1 |
+  | `--character`(외형) · `--video` · `--section` · 외형 run 의 `--motion` | — | 판단 보류 · 고치지 않음(외형 run 의 `--motion` 은 외형 마커 · `track` 이 있는 run 이면 아래 트랙 불일치 정지가 잡는다) |
+
+  기존 시험 `test_orch_motion51.py` 는 이미 마친 단계로 `--until G0` 을 주던 것을 `--until S2` 로 바꿨다(같은 경로).
+  **트랙 불일치 정지** — 이어받기(`--from` 여부와 무관) 전체에서 run 의 트랙과 명령의 트랙(`--motion` 유무)이 다르면, 캐릭터 설정 읽기와 모든 기록보다 먼저
+  종료 코드 1 + 맞는 명령. run 의 트랙은 `run.json` 의 `track` → 없으면 증거(`motion_51` · BAKE · G4 · CLIPFBX 마커(superseded 포함) / G1a · S3 · 5-2 이후 마커)
+  → 증거가 없으면 명령을 따른다(추측하지 않음, 맥 미러 93건 중 75건). 양쪽 증거가 함께면 멈춘다. 새 run 은 `run.json` 에 `track`(동작이면 `character` 도)을 남긴다
+  (dry-run 은 쓰지 않음). 예전 run 의 `run.json` 에는 추정 트랙을 써 넣지 않는다 — 읽기만.
+  **맥 실측 3건**(시험 볼륨 `~/data/_reentry_test_1126` — 원본 사본, `~/data` 원본은 건드리지 않음):
+  ① listener `hit_01`(listener_hit_01_v2)을 고침 없이 `--resume --from BAKE` 로 다시 구운 G4 수치가 10/26 최종 판정(`review_1026/12_g4_final98`)과
+  항목별로 같았다(늘어남 · 발 쓸기 · 바닥 전부 — 다른 것은 손 메모 필드 `rejudged` 뿐). 이전 `--resume` 에서 `bake_clip.py` 가 기존 `animated.blend` 를
+  `.prev_<일시>` 로 옮기는 것도 확인(sha 원본과 같음).
+  ② **환경 폴더 없는 기계의 구멍** — 실행 가능 판정이 기존 정지 조건의 `envs.is_dir()` 단서를 그대로 가져와, `micromamba/envs` 폴더 자체가 없는 맥에서
+  `--from S2` 가 판정을 통과해 마커 2개 · 산출물 5건(약 40.8 MB)을 옮긴 뒤 S2 에서 micromamba 를 못 찾아 종료 코드 1(원래 자리가 비었다, 실패 상태는 보존).
+  `--from` 의 판정만 엄격하게 고쳤다(`run_stage` 의 단서는 envs 폴더 없는 시험용 가짜 볼륨 — `test_orchestrate_dryrun` · `g1a` — 때문에 그대로). 수정 뒤 같은 명령 종료 코드 2 · 볼륨 해시 불변.
+  ③ **`--motion` 누락 시 외형 트랙으로 돈 것** — ② 를 실측하면서 Claude Code 가 스스로 `--motion --character listener` 를 빠뜨렸고, 오케스트레이터가 이 동작 run 을
+  외형 트랙으로 보고 계획(S2 → … → G1a → S3 → 5-1 → … → FBX)을 세워 동작 트랙이었다면 옮기지 않았을 `05_smpl_mesh/listener_hit_01_v2` 까지 옮겼다.
+  이 결함을 그렇게 찾아 트랙 불일치 정지를 넣었다. 수정 뒤 같은 명령 종료 코드 1 · 볼륨 해시 불변.
+  RUNBOOK 1.5(옵션 표 `--from` · `--resume` 행, 동작 트랙 다시 굽기) · 5.8(S5 행, "다시 굽기" 블록 — "지원하지 않는다" 문단 삭제, 종료 코드 1 의 트랙 불일치 문구) · 독스트링.
+  남은 미검증 · 위험은 9절 백로그(재진입 후속).
+
 ## 9. 다음 단계 (우선순위)
 
 2026-10-21 기준. 이전 목록(8월, SMPL 리깅 1~3단계 · SAM2 이전 · TRELLIS 로컬 설치 · 게이트 · 오케스트레이터)은 모두 끝났다.
@@ -1351,4 +1391,4 @@ WHAM betas(체형) + 키프레임 pose(자세) → 그 좀비와 같은 자세·
 
 **G4 구현 완료(10/22)** — `scripts/gate_g4.py`, RUNBOOK 5.6절. **바닥 판정 · 바닥 정렬 추가(10/26)** — RUNBOOK 5-5 · 5.6절.
 
-백로그: ~~G3 축소판~~(11/21 완료 — 재투영 일관성 PASS/CHECK), ~~README 자동화 사용법~~(11/06 완료), G2 seed 재시도 실전 검증, ~~2트랙 배치 래퍼~~ · ~~**5-4b · G4 오케스트레이터 통합**~~(11/06 완료 — 동작 트랙 · character.json v2), ~~역할표 source 정정 13편~~(11/06 완료 — 실제 15편, 10/26 바닥 교체 14 + walker get_up). 동작 트랙 다시 굽기의 오케스트레이터 경로(지금은 `bake_character.sh` 만 — RUNBOOK 5.8, 11/22), 빈 볼륨 재현 검증(QUICKSTART 3단계 — SMPL 배치 · 모델 첫 다운로드, 11/22), S5 불합격 안내(orchestrate.py 1219~1220)가 `--resume --point` 를 권하지만 S2 마커가 있으면 S2 를 다시 돌리지 않는다 — 안내 문구 또는 재진입 처리 수정(11/22), ~~새 캐릭터 동작 트랙 검증(`make_rest_pose.py` 의 v1 설정 → `--motion` — 지금까지 `--motion` 은 v2 설정의 listener · walker 로만 돌았다, 11/22)~~(11/23 완료 — teacher · student v1 설정으로 20편), ~~영상 생성 스크립트 `gen_veo_batch.py` 가 main 에 없음(`feature/veo-batch` 에만 — RUNBOOK 0-A, 11/22)~~(11/23 main 머지), 다시 구운 클립의 FBX 내보내기 단독 경로 없음(클립 FBX 는 오케스트레이터 CLIPFBX 단계에서만 — RUNBOOK 5.8, 11/22), 동작 트랙 `--resume` KeyError 'name'(BAKE 완료 run, 11/23), `blend_track_seam.py` 첫 검출 이전 음수 인덱스(11/23), `accept_clip.py` 백업 이름 초 단위 충돌(11/23), G0 길이 표기 "90프레임(3초)" — 24fps 에서 3.75초(RUNBOOK 0절 · 5절 표, 11/23), 끝 프레임 추출 f236 절차 · 사유 명문화(11/23), Pod 업로드 이름 규약 `00_raw/<id>.mp4` 명문화(11/23), PROJECT_STATUS 11/02 "권장 이동 속도를 README 에 명기" — 레포 README 에 없음(11/23).
+백로그: ~~G3 축소판~~(11/21 완료 — 재투영 일관성 PASS/CHECK), ~~README 자동화 사용법~~(11/06 완료), G2 seed 재시도 실전 검증, ~~2트랙 배치 래퍼~~ · ~~**5-4b · G4 오케스트레이터 통합**~~(11/06 완료 — 동작 트랙 · character.json v2), ~~역할표 source 정정 13편~~(11/06 완료 — 실제 15편, 10/26 바닥 교체 14 + walker get_up). ~~동작 트랙 다시 굽기의 오케스트레이터 경로(지금은 `bake_character.sh` 만 — RUNBOOK 5.8, 11/22)~~(11/29 완료 — `--resume --from BAKE`), 빈 볼륨 재현 검증(QUICKSTART 3단계 — SMPL 배치 · 모델 첫 다운로드, 11/22), ~~S5 불합격 안내(orchestrate.py 1219·1220행)가 `--resume --point` 를 권하지만 S2 마커가 있으면 S2 를 다시 돌리지 않는다 — 안내 문구 또는 재진입 처리 수정(11/22)~~(11/29 완료 — 안내를 `--resume --from S2 --point` 로), ~~새 캐릭터 동작 트랙 검증(`make_rest_pose.py` 의 v1 설정 → `--motion` — 지금까지 `--motion` 은 v2 설정의 listener · walker 로만 돌았다, 11/22)~~(11/23 완료 — teacher · student v1 설정으로 20편), ~~영상 생성 스크립트 `gen_veo_batch.py` 가 main 에 없음(`feature/veo-batch` 에만 — RUNBOOK 0-A, 11/22)~~(11/23 main 머지), ~~다시 구운 클립의 FBX 내보내기 단독 경로 없음(클립 FBX 는 오케스트레이터 CLIPFBX 단계에서만 — RUNBOOK 5.8, 11/22)~~(11/29 완료 — `--resume --from CLIPFBX`), ~~동작 트랙 `--resume` KeyError 'name'(BAKE 완료 run, 11/23)~~(11/29 완료), `blend_track_seam.py` 첫 검출 이전 음수 인덱스(11/23), `accept_clip.py` 백업 이름 초 단위 충돌(11/23), G0 길이 표기 "90프레임(3초)" — 24fps 에서 3.75초(RUNBOOK 0절 · 5절 표, 11/23), 끝 프레임 추출 f236 절차 · 사유 명문화(11/23), Pod 업로드 이름 규약 `00_raw/<id>.mp4` 명문화(11/23), PROJECT_STATUS 11/02 "권장 이동 속도를 README 에 명기" — 레포 README 에 없음(11/23). 재진입 후속(11/29): Pod 에서 실제 `--from S2`(SAM2 · WHAM 재실행) 미검증, 외형 트랙 실제 `--from` 미검증(가짜 run 시험 · dry-run 만), 트랙 불일치 정지를 볼륨의 실제 동작 run 으로 미확인(맥 미러 `~/data/runs` 93건 중 동작 증거 run 0건), 11/23 보행 3편 run 의 G4 · CLIPFBX 마커 미완료(볼륨 — 같은 명령을 직접 호출해 납품, run 은 고치지 않음), `--from` 보존본(`_from<일시>` · `.superseded_<일시>`) 용량 관리(자동 삭제 없음), 고정 npz 없는 클립의 `wham_pose.npz` 는 `--from BAKE` 의 보존 대상이 아님(BAKE 가 pkl 에서 다시 만들어 덮는다), `character_config` 가 `rig_dir` 형식을 검증하지 않음(절대 경로 · 끝 슬래시면 `adopted_by` 가 채택 리그를 못 잡는다 — 맥 미러 16개는 전부 `06_rig/<이름>`, Pod 볼륨 미확인), `logs/` 만 지워지고 `gates/` 가 남으면 시도 번호가 되돌아가 판정 JSON 을 덮음(정상 회수 경로에서는 생기지 않음), 이어받기에서 `--character`(외형) · `--video` · `--section` 이 쓰이지 않아도 조용히 지나감 — 판단 보류.
