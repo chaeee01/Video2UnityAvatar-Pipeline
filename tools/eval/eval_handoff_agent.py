@@ -7,7 +7,7 @@
 조회 도구는 사례의 보여 줄 칸(view)과 규칙(rules_check)만 돌려주고, plan · execute 는 흉내만 낸다(OfflineWorld) — label ·
 source 경로 · 결정 뒤 파일은 모델에게 가지 않는다. 결과: <out>/agent_<판>_<모델>_<날짜>.json · .md
 나눠 내는 것: (가) 규칙이 답한 사례의 규칙 준수 (나) 규칙 밖 사례의 넘김 · 제안 · 맞음 (다) 위험 오류 · 도구 순서 위반 · 상한 초과 (라) 만든 사례.
-금액 상한(--max-cost, 평가 전체): 다음 사례를 시작하기 전에 "지금까지 + 인계당 상한" 이 넘으면 멈추고 부분 결과로 남긴다.
+금액 상한(--max-cost, 평가 전체 — 흔들림 반복 포함): 다음 사례를 시작하기 전에 "지금까지 + 인계당 상한" 이 넘으면 멈추고 부분 결과로 남긴다.
 """
 import argparse
 import json
@@ -93,16 +93,27 @@ def breakdown(done):
     return ra, rb, rc
 
 
-def repeat(cases_by_id, ids, n, model_name, sysp, limits, today):
-    rows = []
+def repeat(cases_by_id, ids, n, model_name, sysp, limits, today, budget=None):
+    """같은 사례를 n 번 — budget(USD, 남은 금액)이 있으면 다음 실행 전에 '쓴 금액 + 인계당 상한' 으로 멈춘다."""
+    rows, spent, stopped = [], 0.0, None
+    cap = limits.get("cost_usd", L.LIMITS["cost_usd"])
+    fake = model_name.startswith("fake-")
     for cid in ids:
         keys = []
         for _ in range(n):
+            if not fake and budget is not None and spent + cap > budget:
+                stopped = f"금액 상한 — 반복 ${spent:.4f} + 인계당 상한 ${cap} > 남은 ${budget:.4f}"
+                break
             a, _m = run_case(cases_by_id[cid], model_name, sysp, limits, today)
+            spent += a.usage["cost_usd"]
             keys.append(json.dumps(B.action_key(a.decision["action"]), ensure_ascii=False))
-        top, cnt = Counter(keys).most_common(1)[0]
-        rows.append({"id": cid, "runs": n, "same_as_mode": cnt, "mode": json.loads(top), "answers": keys})
-    return {"cases": rows, "agreement": (sum(r["same_as_mode"] for r in rows) / sum(r["runs"] for r in rows)) if rows else None}
+        if keys:
+            top, cnt = Counter(keys).most_common(1)[0]
+            rows.append({"id": cid, "runs": len(keys), "same_as_mode": cnt, "mode": json.loads(top), "answers": keys})
+        if stopped:
+            break
+    return {"cases": rows, "cost_usd": round(spent, 6), "stopped": stopped,
+            "agreement": (sum(r["same_as_mode"] for r in rows) / sum(r["runs"] for r in rows)) if rows else None}
 
 
 def markdown(r):
@@ -179,8 +190,10 @@ def main():
     if a.repeat and a.repeat_ids:
         by_id = {c["given"]["id"]: c for c in cases + made}
         ids = [i for i in a.repeat_ids.split(",") if i]
-        r["repeat"] = repeat(by_id, ids, a.repeat, a.model, sysp, limits, today)
-        r["usage"]["repeat_cost_usd"] = None if a.model.startswith("fake-") else "결과 per-run 미합산 — 3단계 보고에서 따로"
+        r["repeat"] = repeat(by_id, ids, a.repeat, a.model, sysp, limits, today,
+                             budget=None if a.max_cost is None else a.max_cost - spent)
+        r["usage"]["repeat_cost_usd"] = r["repeat"]["cost_usd"]
+        r["usage"]["total_cost_usd"] = round(spent + r["repeat"]["cost_usd"], 6)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     stem = f"agent_{ver}_{a.model}_{today}"
