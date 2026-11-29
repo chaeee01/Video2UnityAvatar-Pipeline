@@ -433,6 +433,33 @@ def main():
                 ok = "실행 파일" in str(e)
             check(f"--exec-python 이 {label} → 거부", ok)
 
+    print("18. 도구 선언 v2 — decide.args 닫힌 칸 = HANDOFF_DECISIONS 3절 args 칸의 키")
+    import re
+    hd = (REPO / "docs" / "HANDOFF_DECISIONS.md").read_text()
+    sec = hd.split("## 3. 행동 목록")[1].split("\n## ")[0]
+    doc_keys = set()
+    for line in sec.splitlines():
+        m = re.match(r"\|\s*`([^`]+)`\s*\|([^|]*)\|", line)
+        if m and m.group(1) != "type":
+            doc_keys |= set(re.findall(r"`([a-z_]+)`", m.group(2)))
+    props = set(T.DECIDE_ARGS["properties"])
+    check("decide.args 칸 = 3절 args 칸의 키 (빠짐 · 남음 없음)", props == doc_keys, (sorted(props - doc_keys), sorted(doc_keys - props)))
+    lab = set()
+    for f in (REPO / "eval" / "handoff").glob("*/*.json"):
+        d = json.loads(f.read_text())
+        if "label" in d:
+            for act in [d["label"]["action"]] + (d["label"].get("acceptable") or []):
+                lab |= set(act["args"])
+    check("평가 세트 라벨이 쓰는 인자 ⊆ decide.args 칸", lab <= props, sorted(lab - props))
+    import handoff.rules as RU
+    rule_keys = {"stage", "gate", "kind", "detail"}
+    check("규칙 층이 내는 인자(stage · gate · kind · detail) ⊆ decide.args 칸", rule_keys <= props)
+    check("decide.args 는 정의되지 않은 칸을 거부", T.check_call("decide", {"type": "accept", "args": {"gate": "edges", "x": 1},
+          "reason": "", "basis": [], "unsure": False}) != [])
+    check("decide.args 값 검사 — gate 밖 값 거부", T.check_call("decide", {"type": "accept", "args": {"gate": "legs"}, "reason": "",
+          "basis": [], "unsure": False}) != [])
+    check("도구 선언 판 표지 = v2", T.DECL_VERSION == "v2")
+
     print("\n" + ("✅ 전체 통과" if OK else "❌ 실패 있음"))
     return 0 if OK else 1
 

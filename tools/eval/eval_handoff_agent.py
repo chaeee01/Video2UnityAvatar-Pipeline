@@ -206,7 +206,8 @@ def main():
     thinking = {"reported_tokens": usage["thoughts_tokens"], "unreported_calls": usage["thinking_unreported_calls"],
                 "note": (f"thinking 미보고 {usage['thinking_unreported_calls']}회 — thoughts_token_count null, 금액은 보고된 토큰만으로 계산"
                          if usage["thinking_unreported_calls"] else None)}
-    r = {"note": NOTE, "label": a.label or None, "thinking": thinking, "prompt_version": ver, "model": cfg or make_model(a.model).config(), "date": today, "usage": usage,
+    from handoff.agent.tools import DECL_VERSION
+    r = {"note": NOTE, "label": a.label or None, "thinking": thinking, "prompt_version": ver, "tool_decl_version": DECL_VERSION, "model": cfg or make_model(a.model).config(), "date": today, "usage": usage,
          "limits": limits, "partial": partial, "stopped": stopped, "cases_run": len(done),
          "score": score,
          "score_excluding_model_errors": score_ok,          # 모델 호출 오류로 끝난 사례를 뺀 점수(오류가 있을 때만)

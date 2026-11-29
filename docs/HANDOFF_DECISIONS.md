@@ -114,17 +114,17 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 |---|---|---|---|---|
 | `accept` | `gate` | `tools/review/accept_clip.py` → `--resume` (같음) | 역할표 `.bak_<일시>` 에서 손으로 복원 | **propose** |
 | `rebake_ground_align` | — | 역할표 `bake.ground_align` 을 `true` 로(손 수정) → `--resume --from BAKE` (오케스트레이터 밖: `GROUND_ALIGN=1 bake_character.sh` 는 덮어씀) | 예 — 이전 판 `_from<일시>` | **propose** — 역할표를 손으로 고쳐야 한다. 설정을 백업과 함께 바꾸는 명령이 생기면 auto (백로그) |
-| `seam_smooth` | 본 쌍 · 겹 수 · 반복 수, 새 리그 이름 | 새 이름의 run 으로 리그를 다시 만든다 — 채택 리그에 `--from 5-2~5-4b` 는 종료 코드 1 | 예 — 원래 리그 보존, 포인터를 되돌린다 | **advise** |
+| `seam_smooth` | `stage`(더할 5-4b 단계 하나 — 규칙의 답) 또는 `stages`(단계들 — crotch · armpit · collar), `passes`(본 쌍 · 겹 수 · 반복 수), `new_rig`(새 리그 이름) | 새 이름의 run 으로 리그를 다시 만든다 — 채택 리그에 `--from 5-2~5-4b` 는 종료 코드 1 | 예 — 원래 리그 보존, 포인터를 되돌린다 | **advise** |
 | `set_keyframe` | `frame` (또는 PNG) | `--resume --from S3 --keyframe <png>` — 채택 리그면 종료 코드 1, 새 `--name` 의 run `--keyframe` 으로 | 예 — `03_trellis2/<이름>_from<일시>` | **auto** (채택 전 리그만) |
 | `set_point` | `point` | `--resume --from S2 --point x,y` (S5 뒤에도) | 예 — 마스크 `_from<일시>` | **auto** |
 | `track_select` | `track`, `frames` | 없음 — 파일을 손으로 쓰고 고정 npz 로 굽는다(굽기에 잇는 스크립트는 레포에서 확인하지 못했다) | 예 — 새 모션 폴더 | **advise** |
 | `composite_seam` | `a` · `b` 트랙, `cut`, `blend` | `scripts/blend_track_seam.py` 직접 호출 — 오케스트레이터에 잇는 경로 없음 | 예 | **advise** |
-| `hold_pose` | 유지 프레임 · 길이 | 확인 불가 — `blend_track_seam.py` 는 `--a` 필수인데 기록된 홀드는 `a` 가 "(없음 — 홀드)" | 예 | **advise** |
-| `split_clip` | 나눈 이름 | 방법 기록 없음 | 예 — 새 이름 | **advise** |
+| `hold_pose` | `hold_frame`(유지할 자세의 프레임) · `hold_length`(길이), `position`(유지 구간의 자리 — 예: head), `source_clip`(다른 클립의 자세를 쓸 때) | 확인 불가 — `blend_track_seam.py` 는 `--a` 필수인데 기록된 홀드는 `a` 가 "(없음 — 홀드)" | 예 | **advise** |
+| `split_clip` | `parts`(나눈 이름들) | 방법 기록 없음 | 예 — 새 이름 | **advise** |
 | `regenerate` | `kind` — 바꾼 문장의 종류만(원문 금지) | 파이프라인 밖 | 예 — 새 파일 | **advise** |
 | `choose_seed` | `seed` | `run_trellis2.py --seed` 직접 호출 — 오케스트레이터에 `--seed` 없음(자동 재시도 seed 0 → 1 만) | 예 — 출력 폴더를 따로 | **advise** |
 | `set_role` | `role` — move · inplace (2026-11-29~) | 역할표 `clip_roles.json` 의 그 클립 `role` 을 손으로 고친다 → `--resume`(G4 를 완료로 두지 않았으므로 G4 만 다시 판정 — `orchestrate.py` G4 정지 안내) | 역할표 `.bak_<일시>` 에서 손으로 복원 | **propose** — 에이전트가 제안하고 사람이 승인한다(12절 기준 8) |
-| `escalate` | `kind` — rule_change · give_up · reroute · other, `detail`(선택 — 예: reroute 의 `transplant` = 다른 캐릭터 동작 이식, other 의 `기준 1` = 12절 기준 번호) | 사람이 정한다 | — | (정답이 "사람에게") |
+| `escalate` | `kind` — rule_change · give_up · reroute · other, `detail`(선택 — 예: reroute 의 transplant = 다른 캐릭터 동작 이식, other 의 "기준 1" = 12절 기준 번호) | 사람이 정한다 | — | (정답이 "사람에게") |
 
 등급: **auto** = 명령 하나 · 되돌릴 수 있음 / **propose** = 명령은 있으나 사람 승인 필요 / **advise** = 명령이 없어 사람이 수행.
 
@@ -148,6 +148,12 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 | `regenerate` | type 만 (`kind` 는 기록만) | 어휘가 확정되지 않았다 |
 | `set_role` | type 만 | 어느 역할인지 문서가 정하지 않는다 — 에이전트가 제안 · 사람이 승인(12절 기준 8) |
 | `escalate` | `kind` 일치 (`detail` 은 기록만) | 기록이 규칙 변경 · 포기 · 경로 전환을 구별한다 |
+
+**에이전트의 인자 선언(2026-11-29~, 도구 선언 v2).** 에이전트의 `decide` 는 위 3절 args 칸의 키만 닫힌 칸으로 받는다
+(`tools/handoff/agent/tools.py` `DECIDE_ARGS` — 시험이 3절의 키와 같은지 대조한다). 도구 선언 v1 은 args 를 속성 없는 object 로 선언해
+60건 모두 빈 객체로 왔다(실측). **필요한 인자가 빠지면:** `escalate` 는 `kind` 가 없으면 형식 오류로 `escalate {other}` · unsure 로 바뀐다
+(`predict.normalize`). 그 밖의 조치는 인자 검사를 하지 않는다 — 빠진 채 기록되고, 채점에서 인자 불일치(조치 불일치)로 센다.
+규칙이 답한 자리에서 인자가 빠지면 규칙의 답과 달라(`baselines.matches`) 에이전트 루프가 "규칙과 다름" 으로 넘긴다.
 
 `acceptable` 에 있는 조치도 정답으로 센다. `acceptable` 이 `null` 인 사례는 "다른 정답 미확인" 이다 — 지어내지 않는다.
 
