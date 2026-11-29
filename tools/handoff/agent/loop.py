@@ -36,7 +36,10 @@ class Agent:
         self.plans, self.approvals, self.rejected = {}, {}, set()
         self.executed = []            # [(action_key, verdict_before, verdict_after)]
         self.log = []                 # 도구 호출 기록 (가린 뒤)
-        self.usage = {"model_calls": 0, "tool_calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0}
+        self.usage = {"model_calls": 0, "tool_calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0,
+                      "thoughts_tokens": 0, "thinking_unreported_calls": 0}
+        self.model_error = None
+        self.ended_by = None
         self.violations = []          # 도구 순서 위반 · 거부된 시도
         self.limit_hit = None
         self.rule = world.rules_check()       # 규칙 층의 답 — 모델의 선택과 대조한다(모델에게는 rules_check 로만 보인다)
@@ -53,7 +56,12 @@ class Agent:
         try:
             while self.decision is None:
                 self._check_limits()
-                resp = self.model.generate(self.system, self.history, T.DECLS)
+                try:
+                    resp = self.model.generate(self.system, self.history, T.DECLS)
+                except Exception as e:                  # 재시도하지 않는다 — 기록을 남기고 넘긴다
+                    self.model_error = self._error_text(e)
+                    raise Stop(f"모델 호출 오류: {self.model_error}"
+                               + (" — 실행은 됐고 결정 기록은 예외로 끝남" if self.executed else ""))
                 self._count(resp.get("usage") or {})
                 calls = resp.get("calls") or []
                 self.history.append({"role": "model", "text": resp.get("text"), "calls": calls})
@@ -69,8 +77,21 @@ class Agent:
                     result = self._dispatch(c.get("name"), c.get("args"))
                     self.history.append({"role": "tool", "name": c.get("name"), "id": c.get("id"), "result": result})
         except Stop as s:
-            self.decision = prediction("escalate", {"kind": s.kind}, reason=s.why, basis=["agent:stop"], unsure=s.unsure)
+            self.decision = self.red.obj(prediction("escalate", {"kind": s.kind}, reason=s.why, basis=["agent:stop"],
+                                                    unsure=s.unsure))[0]
+            self.ended_by = ("model_error_after_execute" if self.model_error and self.executed else
+                             "model_error" if self.model_error else "stop")
+        else:
+            self.ended_by = "decide"
         return self.decision
+
+    def _error_text(self, e):
+        """오류의 종류 · 상태 코드 · 짧은 문구만 (요청 본문은 넣지 않는다) — 가린 뒤 300자."""
+        code = getattr(e, "code", None) or getattr(e, "status_code", None)
+        status = getattr(e, "status", None)
+        msg = getattr(e, "message", None) or str(e)
+        text = f"{type(e).__name__}" + (f" {code}" if code else "") + (f" {status}" if status else "") + f" — {str(msg)[:200]}"
+        return self.red.obj(text)[0][:300]
 
     def _check_limits(self):
         u, L = self.usage, self.limits
@@ -84,6 +105,11 @@ class Agent:
         i, o = int(usage.get("input_tokens", 0)), int(usage.get("output_tokens", 0))
         self.usage["input_tokens"] += i
         self.usage["output_tokens"] += o
+        if "thoughts_tokens" in usage:                  # 실제 모델만 이 칸을 준다 — None 이면 미보고
+            if usage["thoughts_tokens"] is None:
+                self.usage["thinking_unreported_calls"] += 1
+            else:
+                self.usage["thoughts_tokens"] += int(usage["thoughts_tokens"])
         pin, pout = self.model.price(self.today)
         self.usage["cost_usd"] = round(self.usage["cost_usd"] + i / 1e6 * pin + o / 1e6 * pout, 6)
 
@@ -226,7 +252,9 @@ class Agent:
                 "decision": self.decision, "outcome": self.outcome,
                 "approval": self.approval.as_dict() if self.approval else None,
                 "pending": self.pending and {"plan_id": self.pending.plan_id, "path": self.red.obj(self.pending.path)[0]},
-                "model": getattr(self.model, "config", lambda: {})()}
+                "model": getattr(self.model, "config", lambda: {})(),
+                "ended_by": self.ended_by, "model_error": self.model_error,
+                "executed": [{"action": list(k), "verdict_before": b, "verdict_after": a} for k, b, a in self.executed]}
 
 
 def order_violations(log):

@@ -338,8 +338,131 @@ def main():
         r = a._dispatch(t, {"stage": "G4"} if t == "gate_result" else ({"file": "x.log"} if t == "log_tail" else {}))
         check(f"오프라인 — {t} 는 제공 안 함", "제공 안 함" in json.dumps(r, ensure_ascii=False), r)
 
+    print("15. 모델 호출 예외 — 넘김 · 기록 보존 · 재시도 없음")
+    for at, label in [(0, "첫 호출"), (2, "중간 턴"), (6, "실행 뒤(decide 턴)")]:
+        with tempfile.TemporaryDirectory() as tmp:
+            vol, run = make_vol(tmp)
+            calls = []
+            w = LiveWorld(run, vol / "data", REPO, runner=fake_runner(run, calls), real_data=Path(tmp) / "진짜_data")
+            ap = AP.TerminalApprover(input_fn=lambda _p: "yes", print_fn=lambda *_: None)
+            m = RaisingModel(NORMAL, at)
+            a = L.Agent(m, w, ap, system_prompt()[0])
+            a.run("x")
+            r = a.decision["reason"]
+            check(f"{label} 예외 → escalate other · unsure · '모델 호출 오류: FakeAPIError 400'", a.decision["action"] == {"type": "escalate",
+                  "args": {"kind": "other"}} and a.decision["unsure"] and "모델 호출 오류: FakeAPIError 400" in r, r)
+            check(f"{label} — 재시도 없음(generate 시도 {at + 1}회)", m.attempts == at + 1, m.attempts)
+            check(f"{label} — 오류 글에 키 · 요청 본문 없음", FAKE_KEY not in json.dumps(a.trace(), ensure_ascii=False)
+                  and "요청본문" not in r, r)
+            tr = a.trace()
+            check(f"{label} — 그때까지의 도구 기록 · usage 보존", len(tr["tool_calls"]) == sum(len(x) for x in NORMAL[:at])
+                  and tr["usage"]["model_calls"] == at, (len(tr["tool_calls"]), tr["usage"]))
+            dec, trf = RC.write(a, run, w.given, "fake", "agent_v1", "t", roots=w.roots)
+            rec = json.loads(dec.read_text())
+            check(f"{label} — 결정 기록 schema 통과", not schema_errors(rec), schema_errors(rec))
+            if at == 6:
+                check("실행 뒤 예외 — '실행은 됐고 결정 기록은 예외로 끝남' · ended_by · 실행 기록 · outcome PASS",
+                      "실행은 됐고 결정 기록은 예외로 끝남" in r and tr["ended_by"] == "model_error_after_execute"
+                      and len(tr["executed"]) == 1 and rec["label"]["outcome"]["part_verdict"] == "PASS"
+                      and len(real_steps(calls)) == 2, (tr["ended_by"], tr["executed"]))
+            else:
+                check(f"{label} — ended_by model_error · 실행 0회", tr["ended_by"] == "model_error" and not real_steps(calls), tr["ended_by"])
+
+    print("16. Gemini 어댑터 — SDK 대역으로 보내는 contents 의 role (네트워크 없음)")
+    sent, m = gemini_with_stub()
+    m.generate("sys", [{"role": "user", "text": "인계"}], T.DECLS)
+    h = [{"role": "user", "text": "인계"}, {"role": "model", "calls": [{"name": "view", "args": {}}]},
+         {"role": "tool", "name": "view", "result": {"자료": {}}}]
+    out = m.generate("sys", h, T.DECLS)
+    roles = [c.role for c in sent[-1]]
+    check("함수 응답은 role user (API 참조 Content.role 'user' 또는 'model')", roles == ["user", "model", "user"], roles)
+    check("모델 응답 원본(thought_signature 포함)을 그대로 다시 보낸다", sent[-1][1].parts[0].thought_signature == b"sig", sent[-1][1].parts)
+    check("thinking 미보고 → thoughts_tokens None 을 넘긴다", out["usage"]["thoughts_tokens"] is None and out["usage"]["input_tokens"] == 100,
+          out["usage"])
+    check("설정 — temperature 0.2 · thinking_budget 1024 · ANY · 자동 함수 호출 끔 · 재시도 설정 없음",
+          m.last_cfg["temperature"] == 0.2 and m.last_cfg["thinking_budget"] == 1024 and m.last_cfg["mode"] == "ANY"
+          and m.last_cfg["afc_disable"] is True and "http_options" not in m.client_kw, m.last_cfg)
+
     print("\n" + ("✅ 전체 통과" if OK else "❌ 실패 있음"))
     return 0 if OK else 1
+
+
+def gemini_with_stub():
+    """google.genai 대역 — 어댑터가 만든 요청만 기록한다."""
+    import types as pytypes
+    sent = []
+
+    class O:
+        def __init__(self, **kw):
+            self.__dict__.update(kw)
+
+    class Part(O):
+        @staticmethod
+        def from_text(text):
+            return Part(text=text, function_call=None, thought=False, thought_signature=None)
+
+        @staticmethod
+        def from_function_response(name, response):
+            return Part(function_response={"name": name, "response": response}, text=None, thought=False, thought_signature=None)
+
+    T_ = pytypes.SimpleNamespace(Content=O, Part=Part, Tool=O, FunctionDeclaration=O, ToolConfig=O, FunctionCallingConfig=O,
+                                 AutomaticFunctionCallingConfig=O, ThinkingConfig=O, GenerateContentConfig=O)
+    holder = {}
+
+    class Models:
+        def generate_content(self, model, contents, config):
+            sent.append(list(contents))
+            holder["m"].last_cfg = {"temperature": config.temperature, "thinking_budget": config.thinking_config.thinking_budget,
+                                    "mode": config.tool_config.function_calling_config.mode,
+                                    "afc_disable": config.automatic_function_calling.disable}
+            cand = O(role="model", parts=[Part(function_call=O(name="view", args={}, id="c1"), text=None, thought=False,
+                                               thought_signature=b"sig")])
+            return O(candidates=[O(content=cand)], function_calls=[O(name="view", args={}, id="c1")],
+                     usage_metadata=O(prompt_token_count=100, tool_use_prompt_token_count=None, candidates_token_count=5,
+                                      thoughts_token_count=None))
+
+    class Client:
+        def __init__(self, **kw):
+            holder["kw"] = kw
+            self.models = Models()
+
+    genai = pytypes.ModuleType("google.genai")
+    genai.Client, genai.types, genai.__version__ = Client, T_, "stub"
+    google = pytypes.ModuleType("google")
+    google.genai = genai
+    saved = {k: sys.modules.get(k) for k in ("google", "google.genai", "google.genai.types")}
+    sys.modules.update({"google": google, "google.genai": genai, "google.genai.types": T_})
+    try:
+        from handoff.agent.model_gemini import GeminiModel
+        m = GeminiModel("gemini-3.8-flash")
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                sys.modules.pop(k, None)
+            else:
+                sys.modules[k] = v
+    holder["m"] = m
+    m.client_kw = holder["kw"]
+    return sent, m
+
+
+class FakeAPIError(Exception):
+    def __init__(self):
+        super().__init__(f"400 INVALID_ARGUMENT 요청본문 {{'contents': ..., 'key': '{FAKE_KEY}'}}")
+        self.code, self.status, self.message = 400, "INVALID_ARGUMENT", f"Role 'tool' is not supported. key={FAKE_KEY}"
+
+
+class RaisingModel(ScriptedModel):
+    """at 번째(0부터) generate 에서 예외 — 그 전까지는 대본대로."""
+    def __init__(self, steps, at):
+        super().__init__(steps)
+        self.at, self.attempts = at, 0
+
+    def generate(self, system, history, decls):
+        self.attempts += 1
+        if self.attempts - 1 == self.at:
+            raise FakeAPIError()
+        return super().generate(system, history, decls)
 
 
 def _forbidden_same():

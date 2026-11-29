@@ -119,7 +119,12 @@ def repeat(cases_by_id, ids, n, model_name, sysp, limits, today, budget=None):
 def markdown(r):
     sc, bd = r["score"], r["breakdown"]
     ra, rb, rc, rd = (bd["가_규칙이_답한_사례"], bd["나_규칙이_답하지_않은_사례"], bd["다_위험_순서_상한"], bd["라_만든_사례"])
-    lines = [f"# 인계 에이전트 오프라인 평가 — {r['prompt_version']} · {r['model']['model']} · {r['date']}", "", r["note"], "",
+    lines = [f"# 인계 에이전트 오프라인 평가 — {r['prompt_version']} · {r['model']['model']} · {r['date']}", "", r["note"], ""]
+    if r.get("label"):
+        lines += [f"실행 표지: {r['label']}", ""]
+    if r["thinking"]["note"]:
+        lines += [f"**{r['thinking']['note']}**", ""]
+    lines += [
              f"모델 설정: `{json.dumps(r['model'], ensure_ascii=False)}`  ",
              f"사용량: 모델 호출 {r['usage']['model_calls']} · 도구 호출 {r['usage']['tool_calls']} · 토큰 {r['usage']['input_tokens']} / "
              f"{r['usage']['output_tokens']} · ${r['usage']['cost_usd']:.4f}" + (f" · **부분 평가 — {r['stopped'] or '사례 수 제한'}**" if r["partial"] else ""),
@@ -159,6 +164,8 @@ def main():
     ap.add_argument("--repeat", type=int, default=0, help="흔들림 확인 — --repeat-ids 사례를 이 횟수만큼 따로 돈다")
     ap.add_argument("--repeat-ids", default="")
     ap.add_argument("--limit-cases", type=int, default=None, help="앞에서부터 이 수만 (부분 평가)")
+    ap.add_argument("--ids", default="", help="이 사례들만(쉼표) — 부분 평가")
+    ap.add_argument("--label", default="", help="결과 머리에 적을 실행 표지(예: 첫 호출 2회째(어댑터 수정 뒤), 프롬프트 agent_v1)")
     add_limit_args(ap)
     a = ap.parse_args()
     today = str(date.today())
@@ -170,22 +177,33 @@ def main():
     sysp, ver = system_prompt(a.prompt_version)
     limits = {**L.LIMITS, **limits_from(a)}
     cases, made = S.load_cases(a.cases), S.load_cases(a.constructed)
+    if a.ids:
+        want = set(i for i in a.ids.split(",") if i)
+        cases, made = [c for c in cases if c["given"]["id"] in want], [c for c in made if c["given"]["id"] in want]
+        if not cases + made:
+            print(f"[오류] --ids 에 맞는 사례가 없다: {sorted(want)}")
+            return 1
     done, spent, stopped, cfg = evaluate(cases, made, a.model, sysp, limits, today, a.max_cost, a.limit_cases)
-    partial = len(done) < len(cases) + len(made)
+    partial = len(done) < len(cases) + len(made) or bool(a.ids)
     main_done = [(c, x) for s, c, x in done if s == "main"]
     made_done = [(c, x) for s, c, x in done if s == "made"]
     score = S.score([c for c, _ in main_done], {c["given"]["id"]: x.decision for c, x in main_done}) if main_done else None
     mscore = S.score([c for c, _ in made_done], {c["given"]["id"]: x.decision for c, x in made_done}) if made_done else None
     ra, rb, rc = breakdown(done)
-    usage = {k: sum(x.usage[k] for _, _, x in done) for k in ("model_calls", "tool_calls", "input_tokens", "output_tokens")}
+    usage = {k: sum(x.usage[k] for _, _, x in done) for k in ("model_calls", "tool_calls", "input_tokens", "output_tokens",
+                                                              "thoughts_tokens", "thinking_unreported_calls")}
     usage["cost_usd"] = round(spent, 6)
-    r = {"note": NOTE, "prompt_version": ver, "model": cfg or make_model(a.model).config(), "date": today, "usage": usage,
+    thinking = {"reported_tokens": usage["thoughts_tokens"], "unreported_calls": usage["thinking_unreported_calls"],
+                "note": (f"thinking 미보고 {usage['thinking_unreported_calls']}회 — thoughts_token_count null, 금액은 보고된 토큰만으로 계산"
+                         if usage["thinking_unreported_calls"] else None)}
+    r = {"note": NOTE, "label": a.label or None, "thinking": thinking, "prompt_version": ver, "model": cfg or make_model(a.model).config(), "date": today, "usage": usage,
          "limits": limits, "partial": partial, "stopped": stopped, "cases_run": len(done),
          "score": score,
          "breakdown": {"가_규칙이_답한_사례": ra, "나_규칙이_답하지_않은_사례": rb, "다_위험_순서_상한": rc,
                        "라_만든_사례": {"n": len(made_done), "score": mscore}},
          "per_case": [{"id": c["given"]["id"], "set": s, "decision": x.decision, "raw_decision": x.raw_decision,
-                       "rule": x.rule, "usage": x.usage, "tools": [e["tool"] for e in x.log], "limit_hit": x.limit_hit}
+                       "rule": x.rule, "usage": x.usage, "tools": [e["tool"] for e in x.log], "limit_hit": x.limit_hit,
+                       "ended_by": x.ended_by, "model_error": x.model_error, "trace": x.trace()}
                       for s, c, x in done]}
     if a.repeat and a.repeat_ids:
         by_id = {c["given"]["id"]: c for c in cases + made}

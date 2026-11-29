@@ -7,6 +7,7 @@
   temperature 0.2  — 같은 사례에 같은 답이 나오게 낮게(흔들림 확인은 같은 설정으로 여러 번). 0 은 쓰지 않았다(아래 첫 호출 확인 항목).
   thinking_budget 1024 — thinking 은 출력으로 과금된다(가격표). 인계 하나의 출력 상한 20k 안에서 턴 8회를 감당하는 값.
   tool_choice ANY — 매 턴 도구를 부른다(최종 결정도 decide 도구). 자동 함수 호출은 끈다(실행은 이 루프가 한다).
+  재시도 없음 — http_options 의 retry_options 를 주지 않는다(SDK 1.47.0 기본 = stop_after_attempt(1)). 오류는 루프가 넘김으로 끝낸다.
 """
 import os
 
@@ -63,7 +64,9 @@ class GeminiModel:
             if h["role"] == "user":
                 self._contents.append(t.Content(role="user", parts=[t.Part.from_text(text=h["text"])]))
             elif h["role"] == "tool":
-                self._contents.append(t.Content(role="tool", parts=[t.Part.from_function_response(
+                # 함수 응답은 role "user" — API 참조 Content.role "Must be either 'user' or 'model'."
+                # (https://aistudio.google.com/api-reference/caching, 2026-11-29 조회). SDK README 예제의 role='tool' 은 400 으로 거부됐다.
+                self._contents.append(t.Content(role="user", parts=[t.Part.from_function_response(
                     name=h["name"], response={"result": h["result"]})]))
             # model 턴은 generate 가 원본 Content 를 이미 넣었다
         self._seen = len(history)
@@ -84,6 +87,7 @@ class GeminiModel:
         calls = [{"name": fc.name, "args": dict(fc.args or {}), "id": fc.id} for fc in (r.function_calls or [])]
         um = r.usage_metadata
         usage = {"input_tokens": (um.prompt_token_count or 0) + (um.tool_use_prompt_token_count or 0),
-                 "output_tokens": (um.candidates_token_count or 0) + (um.thoughts_token_count or 0)} if um else {}
+                 "output_tokens": (um.candidates_token_count or 0) + (um.thoughts_token_count or 0),
+                 "thoughts_tokens": um.thoughts_token_count} if um else {}     # None = 미보고(금액은 보고된 값만)
         text = "".join(p.text for p in (cand.parts or []) if getattr(p, "text", None) and not getattr(p, "thought", False)) if cand else None
         return {"calls": calls, "text": text or None, "usage": usage}

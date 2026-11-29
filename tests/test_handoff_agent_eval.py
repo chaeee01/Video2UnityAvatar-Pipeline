@@ -69,6 +69,16 @@ def main():
         r = json.loads(next(Path(tmp).glob("agent_*.json")).read_text())
         check("--limit-cases 3 → 부분 평가로 표시(점수는 부분)", rc == 0 and r["partial"] and r["cases_run"] == 3, out[-300:])
 
+    with tempfile.TemporaryDirectory() as tmp:
+        rc, out = run([EVAL, "--model", "fake-rule-policy", "--out", tmp, "--ids", "g4ground-lurker_idle-20261026",
+                       "--label", "첫 호출 2회째(어댑터 수정 뒤), 프롬프트 agent_v1"])
+        r = json.loads(next(Path(tmp).glob("agent_*.json")).read_text())
+        md = next(Path(tmp).glob("agent_*.md")).read_text()
+        check("--ids 1건 · 표지 · 부분 평가 · 사례별 도구 기록 전문(trace)", rc == 0 and r["cases_run"] == 1 and r["partial"]
+              and r["label"].startswith("첫 호출 2회째") and "실행 표지: 첫 호출 2회째" in md
+              and r["per_case"][0]["trace"]["tool_calls"], out[-300:])
+        check("thinking 칸 — 보고 토큰 · 미보고 횟수", set(r["thinking"]) == {"reported_tokens", "unreported_calls", "note"}, r["thinking"])
+
     print("2. 금액 상한 — 평가 전체")
     with tempfile.TemporaryDirectory() as tmp:
         rc, out = run([EVAL, "--model", "gemini-3.8-flash", "--out", tmp, "--max-cost", "12"])
