@@ -120,11 +120,18 @@ def check_case(path, ids):
 
 
 def main():
+    n_bad = 0
+    builder = REPO / "tools" / "eval" / "build_handoff_cases.py"
+    btext = builder.read_text()
+    for pat in FORBIDDEN_TEXT:
+        if re.search(pat, btext):
+            print(f"FAIL {builder.relative_to(REPO)} — 금지 문자열: {pat}")
+            n_bad += 1
     files = sorted(ROOT.glob("cases/*.json")) + sorted(ROOT.glob("heldout/*.json"))
     if not files:
         print("FAIL: 사례 파일이 없다")
         return 1
-    ids, n_bad = {}, 0
+    ids = {}
     for f in files:
         errs = check_case(f, ids)
         if errs:
