@@ -206,7 +206,7 @@ def main():
                   and a.decision["unsure"], (a.limit_hit, a.usage))
     with tempfile.TemporaryDirectory() as tmp:
         a, *_ = agent(tmp, loop)
-        check("모델 호출 기본 상한 8", a.usage["model_calls"] == 8, a.usage)
+        check("모델 호출 기본 상한 12", a.usage["model_calls"] == 12, a.usage)
 
     print("6. 승인 없는 실행 시도")
     with tempfile.TemporaryDirectory() as tmp:

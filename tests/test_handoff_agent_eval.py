@@ -49,6 +49,8 @@ def main():
                   text[:300])
             for k in ("prompt_version", "model", "date", "usage", "limits"):
                 check(f"결과에 {k}", k in r, list(r))
+            check("결과의 상한 — 모델 호출 12 · 도구 16 · 금액 $0.25", (r["limits"]["model_calls"], r["limits"]["tool_calls"],
+                  r["limits"]["cost_usd"]) == (12, 16, 0.25), r["limits"])
             check("모델 설정 — temperature · thinking · tool_choice 칸", {"temperature", "thinking", "tool_choice"} <= set(r["model"]), r["model"])
             ra = r["breakdown"]["가_규칙이_답한_사례"]
             check("(가) 규칙이 답한 사례 38건 · 준수 38 · 위반 0", (ra["n"], ra["same_action"], ra["violations"]) == (38, 38, []), ra)
