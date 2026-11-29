@@ -1,0 +1,126 @@
+[
+ {
+  "case": "oiler/roar (edges, 2026-10-15)",
+  "why": "수용 전 G4 판정 파일 없음(수용이 G4 도입 10/22 보다 앞서거나 같은 날)"
+ },
+ {
+  "case": "oiler/walk_fwd (edges, 2026-10-15)",
+  "why": "수용 전 G4 판정 파일 없음(수용이 G4 도입 10/22 보다 앞서거나 같은 날)"
+ },
+ {
+  "case": "oiler/run_fwd (edges, 2026-10-17)",
+  "why": "수용 전 G4 판정 파일 없음(수용이 G4 도입 10/22 보다 앞서거나 같은 날)"
+ },
+ {
+  "case": "oiler/run_fwd (sweep, 2026-10-22)",
+  "why": "수용 전 G4 판정 파일 없음(수용이 G4 도입 10/22 보다 앞서거나 같은 날)"
+ },
+ {
+  "case": "player/disguise_05 (edges, 2026-10-15)",
+  "why": "수용 전 G4 판정 파일 없음(수용이 G4 도입 10/22 보다 앞서거나 같은 날)"
+ },
+ {
+  "case": "player/disguise_07 (edges, 2026-10-15)",
+  "why": "수용 전 G4 판정 파일 없음(수용이 G4 도입 10/22 보다 앞서거나 같은 날)"
+ },
+ {
+  "case": "stalker/crawl_to_run (edges, 2026-10-16)",
+  "why": "수용 전 G4 판정 파일 없음(수용이 G4 도입 10/22 보다 앞서거나 같은 날)"
+ },
+ {
+  "case": "stalker/crawl_loop (edges, 2026-10-16)",
+  "why": "수용 전 G4 판정 파일 없음(수용이 G4 도입 10/22 보다 앞서거나 같은 날)"
+ },
+ {
+  "case": "walker/run (sweep, 2026-10-22)",
+  "why": "수용 전 G4 판정 파일 없음(수용이 G4 도입 10/22 보다 앞서거나 같은 날)"
+ },
+ {
+  "case": "listener_alert (seam_smooth, listener 격리 재평가)",
+  "why": "고치기 전 측정이 리그 교체(listener_apose_06_wfix 채택 2026-10-21 19:04) 뒤 19:07~19:21 에 다시 잰 것 — 결정 시점에 없던 파일. 리그 단위 결정의 근거 측정은 review_1021/02_wfix(17:38~18:36) — 그 사례로 대신한다"
+ },
+ {
+  "case": "listener_attack (seam_smooth, listener 격리 재평가)",
+  "why": "고치기 전 측정이 리그 교체(listener_apose_06_wfix 채택 2026-10-21 19:04) 뒤 19:07~19:21 에 다시 잰 것 — 결정 시점에 없던 파일. 리그 단위 결정의 근거 측정은 review_1021/02_wfix(17:38~18:36) — 그 사례로 대신한다"
+ },
+ {
+  "case": "listener_roar_02 (seam_smooth, listener 격리 재평가)",
+  "why": "고치기 전 측정이 리그 교체(listener_apose_06_wfix 채택 2026-10-21 19:04) 뒤 19:07~19:21 에 다시 잰 것 — 결정 시점에 없던 파일. 리그 단위 결정의 근거 측정은 review_1021/02_wfix(17:38~18:36) — 그 사례로 대신한다"
+ },
+ {
+  "case": "listener_roar_03 (seam_smooth, listener 격리 재평가)",
+  "why": "고치기 전 측정이 리그 교체(listener_apose_06_wfix 채택 2026-10-21 19:04) 뒤 19:07~19:21 에 다시 잰 것 — 결정 시점에 없던 파일. 리그 단위 결정의 근거 측정은 review_1021/02_wfix(17:38~18:36) — 그 사례로 대신한다"
+ },
+ {
+  "case": "listener_roar (seam_smooth, listener 격리 재평가)",
+  "why": "고치기 전 측정이 리그 교체(listener_apose_06_wfix 채택 2026-10-21 19:04) 뒤 19:07~19:21 에 다시 잰 것 — 결정 시점에 없던 파일. 리그 단위 결정의 근거 측정은 review_1021/02_wfix(17:38~18:36) — 그 사례로 대신한다"
+ },
+ {
+  "case": "listener_run_02 (seam_smooth, listener 격리 재평가)",
+  "why": "고치기 전 측정이 리그 교체(listener_apose_06_wfix 채택 2026-10-21 19:04) 뒤 19:07~19:21 에 다시 잰 것 — 결정 시점에 없던 파일. 리그 단위 결정의 근거 측정은 review_1021/02_wfix(17:38~18:36) — 그 사례로 대신한다"
+ },
+ {
+  "case": "listener_run_03 (seam_smooth, listener 격리 재평가)",
+  "why": "고치기 전 측정이 리그 교체(listener_apose_06_wfix 채택 2026-10-21 19:04) 뒤 19:07~19:21 에 다시 잰 것 — 결정 시점에 없던 파일. 리그 단위 결정의 근거 측정은 review_1021/02_wfix(17:38~18:36) — 그 사례로 대신한다"
+ },
+ {
+  "case": "listener_run_fwd (seam_smooth, listener 격리 재평가)",
+  "why": "고치기 전 측정이 리그 교체(listener_apose_06_wfix 채택 2026-10-21 19:04) 뒤 19:07~19:21 에 다시 잰 것 — 결정 시점에 없던 파일. 리그 단위 결정의 근거 측정은 review_1021/02_wfix(17:38~18:36) — 그 사례로 대신한다"
+ },
+ {
+  "case": "listener_run_stop_v2 (seam_smooth, listener 격리 재평가)",
+  "why": "고치기 전 측정이 리그 교체(listener_apose_06_wfix 채택 2026-10-21 19:04) 뒤 19:07~19:21 에 다시 잰 것 — 결정 시점에 없던 파일. 리그 단위 결정의 근거 측정은 review_1021/02_wfix(17:38~18:36) — 그 사례로 대신한다"
+ },
+ {
+  "case": "walker_alert (seam_smooth, walker)",
+  "why": "고치기 전 수치가 G4 늘어남 기준 안 — 인계 대상 아님"
+ },
+ {
+  "case": "walker_idle_02 (seam_smooth, walker)",
+  "why": "고치기 전 수치가 G4 늘어남 기준 안 — 인계 대상 아님"
+ },
+ {
+  "case": "walker_idle (seam_smooth, walker)",
+  "why": "고치기 전 수치가 G4 늘어남 기준 안 — 인계 대상 아님"
+ },
+ {
+  "case": "walker_roar_03 (seam_smooth, walker)",
+  "why": "고치기 전 수치가 G4 늘어남 기준 안 — 인계 대상 아님"
+ },
+ {
+  "case": "walker_roar_04 (seam_smooth, walker)",
+  "why": "고치기 전 수치가 G4 늘어남 기준 안 — 인계 대상 아님"
+ },
+ {
+  "case": "walker_roar (seam_smooth, walker)",
+  "why": "고치기 전 수치가 G4 늘어남 기준 안 — 인계 대상 아님"
+ },
+ {
+  "case": "walker_run_03 (seam_smooth, walker)",
+  "why": "고치기 전 수치가 G4 늘어남 기준 안 — 인계 대상 아님"
+ },
+ {
+  "case": "walker_walk_02 (seam_smooth, walker)",
+  "why": "고치기 전 수치가 G4 늘어남 기준 안 — 인계 대상 아님"
+ },
+ {
+  "case": "walker_walk_03 (seam_smooth, walker)",
+  "why": "고치기 전 수치가 G4 늘어남 기준 안 — 인계 대상 아님"
+ },
+ {
+  "case": "walker_walk_fwd (seam_smooth, walker)",
+  "why": "고치기 전 수치가 G4 늘어남 기준 안 — 인계 대상 아님"
+ },
+ {
+  "case": "walker_walk_stop (seam_smooth, walker)",
+  "why": "고치기 전 수치가 G4 늘어남 기준 안 — 인계 대상 아님"
+ },
+ {
+  "case": "s2-char_shuffle-20260930",
+  "why": "입력 3종 없음 — 실패 시도의 판정 JSON · 마스크(try1 재사용으로 덮임), 결정 시점의 좌표 격자(결정 뒤 판본만), 원본 영상(맥 미러에 없음)"
+ },
+ {
+  "case": "walker get_up 이식판 (2026-10-26)",
+  "why": "게이트 인계가 아니라 영상 생성 차단에서 온 결정 — PS 945 \"차단 · 402(크레딧)\" 뒤 stalker 동작 이식"
+ }
+]

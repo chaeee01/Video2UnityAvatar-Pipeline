@@ -1,0 +1,187 @@
+{
+ "given": {
+  "id": "g4sweep-listener_walk_03_1102-20261102",
+  "date": "2026-11-02",
+  "clip": "listener_walk_03_1102",
+  "character": "listener",
+  "handoff": "G4-sweep",
+  "situation": {
+   "verdict": "FAIL",
+   "parts": {
+    "edges": {
+     "verdict": "PASS",
+     "reasons": [],
+     "max05": 0,
+     "max10": 0,
+     "longest": 0.0198,
+     "f_max10": null,
+     "top_pairs": {}
+    },
+    "sweep": {
+     "verdict": "FAIL",
+     "reasons": [
+      "발 쓸기 -0.009 > -0.2 — 게임 이동 시 미끄러짐"
+     ],
+     "worst": -0.009,
+     "H": 0.8164,
+     "L": -0.013,
+     "L_contact_frac": 1.0,
+     "R": -0.009,
+     "R_contact_frac": 1.0,
+     "root_disp_fwd_H": 0.025
+    },
+    "ground": {
+     "verdict": "PASS",
+     "reasons": [],
+     "floor": -0.4999,
+     "first": 0.0001,
+     "last": 0.0,
+     "sink": -0.0043,
+     "f_sink": 24,
+     "deep_run": 0
+    }
+   },
+   "frames": 200,
+   "g4_version": 3,
+   "source": {
+    "root": "review",
+    "path": "review_1102/05_bake/listener/g4/g4_listener_walk_03_1102.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1102/05_bake/listener/g4/g4_listener_walk_03_1102.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/listener_apose_06_wfixc/motions/listener_walk_03_1102/_playback/",
+    "exists": true,
+    "rig": "listener_apose_06_wfixc"
+   }
+  ],
+  "inputs_checked": "2026-11-29",
+  "context": {
+   "rig": "listener_apose_06_wfixc",
+   "rig_source": "구운 blend 경로의 리그 폴더",
+   "rig_repairs": {
+    "part_constraint": {
+     "islands": 20,
+     "verts": 221
+    },
+    "seam_smooth": [
+     "armpit",
+     "collar",
+     "crotch"
+    ],
+    "bfs_weld": "off",
+    "source": {
+     "root": "data",
+     "path": "06_rig/listener_apose_06_wfixc/transferred_params.json"
+    }
+   },
+   "rig_history": [
+    {
+     "rig": "listener_apose_04",
+     "adopted": "2026-10-13 17:58:03",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose04_20261013.json"
+     }
+    },
+    {
+     "rig": "listener_apose_05",
+     "adopted": "2026-10-13 22:48:37",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose05_20261015.json"
+     }
+    },
+    {
+     "rig": "listener_apose_06",
+     "adopted": "2026-10-15 14:58:52",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose06_20261021.json"
+     }
+    },
+    {
+     "rig": "listener_apose_06_wfix",
+     "adopted": "2026-10-21 19:04:16",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose06wfix_20261021.json"
+     }
+    },
+    {
+     "rig": "listener_apose_06_wfixc",
+     "adopted": "2026-10-21 20:29:00",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_v1_20261106.json"
+     }
+    }
+   ],
+   "role": "move",
+   "role_source": "판정 파일의 role (그때 역할표에서 읽은 값, null = 역할 미지정)",
+   "ground_align": true,
+   "ground_align_source": {
+    "root": "data",
+    "path": "06_rig/listener_apose_06_wfixc/motions/listener_walk_03_1102/ground_align.json",
+    "note": "역할표 bake.ground_align 필드는 11/06 도입(PS 1029) — 그때 값은 모션 폴더 표지로 판단"
+   }
+  }
+ },
+ "label": {
+  "delivered_as": "walk_slump",
+  "action": {
+   "type": "accept",
+   "args": {
+    "gate": "sweep"
+   }
+  },
+  "acceptable": null,
+  "reason": "권장 이동 속도 명기로 납품(11/02), 게임팀 속도 튜닝 전제",
+  "reason_missing": null,
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "ACCEPTED",
+   "part": "sweep",
+   "source": null,
+   "note": "다시 판정한 G4 파일이 맥에 없다 — PS 1029 \"재판정 12/12 ACCEPTED\""
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "root": "data",
+    "path": "06_rig/listener/clip_roles.json",
+    "key": "clips.walk_slump.accepted[0]"
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 1029
+   }
+  ],
+  "redactions": [],
+  "decision_group": {
+   "id": "20261102-sweep-accept",
+   "size": 11,
+   "evidence": [
+    {
+     "doc": "docs/PROJECT_STATUS.md",
+     "line": 1029
+    }
+   ]
+  },
+  "context_after": null
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

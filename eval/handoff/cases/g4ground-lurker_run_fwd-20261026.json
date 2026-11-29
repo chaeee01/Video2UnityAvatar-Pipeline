@@ -1,0 +1,149 @@
+{
+ "given": {
+  "id": "g4ground-lurker_run_fwd-20261026",
+  "date": "2026-10-26",
+  "clip": "lurker_run_fwd",
+  "character": "lurker",
+  "handoff": "G4-ground",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "PASS",
+     "reasons": [],
+     "max10": 0,
+     "max05": 0,
+     "longest": 0.0421
+    },
+    "sweep": {
+     "verdict": "PASS",
+     "reasons": [],
+     "worst": -1.128,
+     "L": -1.15,
+     "R": -1.128
+    },
+    "ground": {
+     "verdict": "CHECK",
+     "reasons": [
+      "끝 묻힘 -0.052 (≥ −0.05)",
+      "순간 침하 허용 — f167 -0.057, 연속 3프레임 (≤ 6, ≥ −0.08)"
+     ],
+     "first": 0.0018,
+     "last": -0.0519,
+     "sink": -0.0565,
+     "f_sink": 167,
+     "deep_run": 3
+    }
+   },
+   "frames": 192,
+   "g4_version": 3,
+   "source": {
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/lurker/g4_run_fwd.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/lurker/g4_run_fwd.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/lurker_apose/motions/lurker_run_fwd/_playback/",
+    "exists": true,
+    "rig": "lurker_apose"
+   }
+  ],
+  "inputs_checked": "2026-11-29",
+  "context": {
+   "rig": "lurker_apose",
+   "rig_source": "구운 blend 경로의 리그 폴더",
+   "rig_repairs": {
+    "part_constraint": {
+     "islands": 0,
+     "verts": 0
+    },
+    "seam_smooth": [],
+    "bfs_weld": null,
+    "source": {
+     "root": "data",
+     "path": "06_rig/lurker_apose/transferred_params.json"
+    }
+   },
+   "rig_history": [
+    {
+     "rig": "lurker_apose",
+     "adopted": "2026-10-15 17:49:57",
+     "source": {
+      "root": "data",
+      "path": "06_rig/lurker/character.json"
+     }
+    }
+   ],
+   "role": "move",
+   "role_source": "판정 파일의 role (그때 역할표에서 읽은 값, null = 역할 미지정)",
+   "ground_align": false,
+   "ground_align_source": {
+    "root": "data",
+    "path": "06_rig/lurker_apose/motions/lurker_run_fwd/ground_align.json",
+    "note": "역할표 bake.ground_align 필드는 11/06 도입(PS 1029) — 그때 값은 모션 폴더 표지로 판단"
+   }
+  }
+ },
+ "label": {
+  "delivered_as": "run_fwd",
+  "action": {
+   "type": "rebake_ground_align",
+   "args": {}
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 953 에 결론만 — 사례별 사유 없음)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "PASS",
+   "part": "ground",
+   "part_verdict": "PASS",
+   "source": {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/lurker/g4_run_fwd.json"
+   }
+  },
+  "rule_solvable": true,
+  "rule_id": "ground-check-rebake",
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 953
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 1035
+   },
+   {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/lurker/g4_run_fwd.json"
+   }
+  ],
+  "redactions": [],
+  "decision_group": {
+   "id": "20261026-ground-remaining12",
+   "size": 12,
+   "evidence": [
+    {
+     "doc": "docs/PROJECT_STATUS.md",
+     "line": 953
+    }
+   ]
+  },
+  "context_after": null
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

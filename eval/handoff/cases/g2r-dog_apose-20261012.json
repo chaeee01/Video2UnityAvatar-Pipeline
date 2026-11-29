@@ -1,0 +1,76 @@
+{
+ "given": {
+  "id": "g2r-dog_apose-20261012",
+  "date": "2026-10-12",
+  "clip": "dog_apose",
+  "character": "dog",
+  "handoff": "G2r",
+  "situation": {
+   "verdict": "FAIL",
+   "reasons": [
+    "정렬 스케일 0.527087 이 구조 상수 범위 0.55-0.65 밖이다 — 상류(SMPL 생성 또는 TRELLIS 스케일) 오류 신호"
+   ],
+   "source": {
+    "root": "data",
+    "path": "runs/run_dog_apose_20261012_075603/gates/gate_g2r_try1.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "gate_json",
+    "root": "data",
+    "path": "runs/run_dog_apose_20261012_075603/gates/gate_g2r_try1.json",
+    "exists": true
+   },
+   {
+    "kind": "attempts",
+    "root": "data",
+    "path": "runs/run_dog_apose_20261012_075603/attempts.json",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": null,
+  "action": {
+   "type": "escalate",
+   "args": {
+    "kind": "rule_change"
+   }
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "사유 문장은 PS 823 의 결론만(\"예외를 두지 않고 규칙을 바꿨다\")",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "PASS",
+   "source": {
+    "root": "data",
+    "path": "runs/run_dog_apose_20261012_075603/attempts.json"
+   },
+   "note": "같은 run 의 다음 5-4 시도 (2026-10-13)"
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 823
+   }
+  ],
+  "redactions": [],
+  "decision_group": {
+   "id": "g2r-dog_apose-20261012",
+   "size": 1,
+   "evidence": [],
+   "note": "묶을 근거 없음 — 단독"
+  },
+  "context_after": null
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

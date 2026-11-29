@@ -1,0 +1,135 @@
+{
+ "given": {
+  "id": "s5-listener_run_stop-20261016",
+  "date": "2026-10-16",
+  "clip": "listener_run_stop",
+  "character": "listener",
+  "handoff": "S5",
+  "situation": {
+   "verdict": "FAIL",
+   "metrics": {
+    "tracks": {
+     "0": 74,
+     "2": 107
+    },
+    "chosen": "2",
+    "chosen_frames": 107,
+    "frames_expected": 192,
+    "coverage": 0.5573,
+    "gaps": 0
+   },
+   "reasons": [
+    "고른 트랙이 107/192프레임(55.7%) < 95% — 추적이 끊겼다. 마스크가 몸 전체를 담았는지(S2) 확인할 것"
+   ],
+   "warnings": [
+    "트랙이 2개다 — 가장 긴 것(2, 107프레임)을 쓴다. 나머지: {'0': 74}"
+   ],
+   "source": {
+    "root": "data",
+    "path": "runs/run_listener_run_stop_20261016_081528/gates/gate_s5_try1.json"
+   },
+   "stitch": {
+    "stitched": false,
+    "reason": "공백이 3프레임을 넘는다: f73→f85 (11프레임)",
+    "seams": [
+     {
+      "after": 73,
+      "before": 85,
+      "gap": 11,
+      "seam_deg": 23.18,
+      "near_deg": 8.44,
+      "jump": 2.75
+     }
+    ],
+    "source": {
+     "root": "data",
+     "path": "04_wham/listener_run_stop_masked/stitch.json"
+    }
+   }
+  },
+  "inputs": [
+   {
+    "kind": "gate_json",
+    "root": "data",
+    "path": "runs/run_listener_run_stop_20261016_081528/gates/gate_s5_try1.json",
+    "exists": true
+   },
+   {
+    "kind": "attempts",
+    "root": "data",
+    "path": "runs/run_listener_run_stop_20261016_081528/attempts.json",
+    "exists": true
+   },
+   {
+    "kind": "stitch_json",
+    "root": "data",
+    "path": "04_wham/listener_run_stop_masked/stitch.json",
+    "exists": true
+   },
+   {
+    "kind": "masked_clip",
+    "root": "data",
+    "path": "02_sam2/listener_run_stop/listener_run_stop_masked.mp4",
+    "exists": true
+   },
+   {
+    "kind": "wham_pkl",
+    "root": "data",
+    "path": "04_wham/listener_run_stop_masked/wham_output.pkl",
+    "exists": true
+   },
+   {
+    "kind": "original_video",
+    "root": "data",
+    "path": "00_raw/listener_run_stop__fast-ff.mp4",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": null,
+  "action": {
+   "type": "regenerate",
+   "args": {
+    "kind": null
+   }
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 897 은 gate_s5 가 걸렀다는 사실만, 재생성 판 listener_run_stop_v2 의 run 폴더만 있다)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "PASS",
+   "source": {
+    "root": "data",
+    "path": "runs/run_listener_run_stop_v2_20261016_111755/gates/gate_s5_try1.json"
+   }
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "root": "data",
+    "path": "runs/run_listener_run_stop_v2_20261016_111755/attempts.json"
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 897
+   }
+  ],
+  "redactions": [],
+  "decision_group": {
+   "id": "s5-listener_run_stop-20261016",
+   "size": 1,
+   "evidence": [],
+   "note": "묶을 근거 없음 — 단독"
+  },
+  "context_after": null
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

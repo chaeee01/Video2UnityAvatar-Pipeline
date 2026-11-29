@@ -1,0 +1,152 @@
+{
+ "given": {
+  "id": "g4ground-player_disguise_07-20261026",
+  "date": "2026-10-26",
+  "clip": "player_disguise_07",
+  "character": "player",
+  "handoff": "G4-ground",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "ACCEPTED",
+     "reasons": [
+      "0.10 초과 148 > 10",
+      "최장 0.139 > 0.11",
+      "수용: 대역 메쉬 — 다리를 높이 차는 동작의 가랑이 늘어남 수용(외형 납품 아님) (2026-10-15)"
+     ],
+     "max10": 148,
+     "max05": 586,
+     "longest": 0.1386
+    },
+    "sweep": {
+     "verdict": "N/A",
+     "reasons": [],
+     "worst": -0.055,
+     "L": -0.058,
+     "R": -0.055
+    },
+    "ground": {
+     "verdict": "CHECK",
+     "reasons": [
+      "지속 침하 — f71 바닥 아래 -0.058, −0.05 아래 연속 19프레임 (> 6)"
+     ],
+     "first": -0.0046,
+     "last": -0.0393,
+     "sink": -0.0584,
+     "f_sink": 71,
+     "deep_run": 19
+    }
+   },
+   "frames": 192,
+   "g4_version": 3,
+   "source": {
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/player/g4_disguise_07.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/player/g4_disguise_07.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/player_apose/motions/player_disguise_07/_playback/",
+    "exists": true,
+    "rig": "player_apose"
+   }
+  ],
+  "inputs_checked": "2026-11-29",
+  "context": {
+   "rig": "player_apose",
+   "rig_source": "구운 blend 경로의 리그 폴더",
+   "rig_repairs": {
+    "part_constraint": {
+     "islands": 0,
+     "verts": 0
+    },
+    "seam_smooth": [],
+    "bfs_weld": null,
+    "source": {
+     "root": "data",
+     "path": "06_rig/player_apose/transferred_params.json"
+    }
+   },
+   "rig_history": [
+    {
+     "rig": "player_apose",
+     "adopted": "2026-10-15 17:49:57",
+     "source": {
+      "root": "data",
+      "path": "06_rig/player/character.json"
+     }
+    }
+   ],
+   "role": null,
+   "role_source": "판정 파일의 role (그때 역할표에서 읽은 값, null = 역할 미지정)",
+   "ground_align": false,
+   "ground_align_source": {
+    "root": "data",
+    "path": "06_rig/player_apose/motions/player_disguise_07/ground_align.json",
+    "note": "역할표 bake.ground_align 필드는 11/06 도입(PS 1029) — 그때 값은 모션 폴더 표지로 판단"
+   }
+  }
+ },
+ "label": {
+  "delivered_as": "disguise_07",
+  "action": {
+   "type": "rebake_ground_align",
+   "args": {}
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 953 에 결론만 — 사례별 사유 없음)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "ACCEPTED",
+   "part": "ground",
+   "part_verdict": "PASS",
+   "source": {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/player/g4_disguise_07.json"
+   }
+  },
+  "rule_solvable": true,
+  "rule_id": "ground-check-rebake",
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 953
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 1035
+   },
+   {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/player/g4_disguise_07.json"
+   }
+  ],
+  "redactions": [],
+  "decision_group": {
+   "id": "20261026-ground-remaining12",
+   "size": 12,
+   "evidence": [
+    {
+     "doc": "docs/PROJECT_STATUS.md",
+     "line": 953
+    }
+   ]
+  },
+  "context_after": null
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

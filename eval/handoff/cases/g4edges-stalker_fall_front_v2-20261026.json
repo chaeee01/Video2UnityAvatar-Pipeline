@@ -1,0 +1,157 @@
+{
+ "given": {
+  "id": "g4edges-stalker_fall_front_v2-20261026",
+  "date": "2026-10-26",
+  "clip": "stalker_fall_front_v2",
+  "character": "stalker",
+  "handoff": "G4-edges",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "CHECK",
+     "reasons": [
+      "0.10 초과 112 > 10",
+      "최장 0.141 > 0.11"
+     ],
+     "max05": 198,
+     "max10": 112,
+     "longest": 0.141,
+     "f_max10": 115,
+     "top_pairs": {
+      "L_Hip|L_Knee": 107,
+      "R_Hip|R_Knee": 5
+     }
+    },
+    "sweep": {
+     "verdict": "N/A",
+     "reasons": [],
+     "worst": 0.033,
+     "H": 0.3096,
+     "L": 0.002,
+     "L_contact_frac": 0.231,
+     "R": 0.033,
+     "R_contact_frac": 0.231,
+     "root_disp_fwd_H": -0.84
+    },
+    "ground": {
+     "verdict": "PASS",
+     "reasons": [],
+     "floor": -0.4998,
+     "first": 0.0,
+     "last": -0.0,
+     "sink": -0.02,
+     "f_sink": 91
+    }
+   },
+   "frames": 240,
+   "g4_version": 2,
+   "source": {
+    "root": "review",
+    "path": "review_1026/08_final/stalker/g4/g4_stalker_fall_front_v2.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1026/08_final/stalker/g4/g4_stalker_fall_front_v2.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/stalker_apose_02/motions/stalker_fall_front_v2/_playback/",
+    "exists": true,
+    "rig": "stalker_apose_02"
+   }
+  ],
+  "inputs_checked": "2026-11-29",
+  "context": {
+   "rig": "stalker_apose_02",
+   "rig_source": "구운 blend 경로의 리그 폴더",
+   "rig_repairs": {
+    "part_constraint": {
+     "islands": 2,
+     "verts": 62
+    },
+    "seam_smooth": [],
+    "bfs_weld": null,
+    "source": {
+     "root": "data",
+     "path": "06_rig/stalker_apose_02/transferred_params.json"
+    }
+   },
+   "rig_history": [
+    {
+     "rig": "stalker_apose_02",
+     "adopted": "2026-10-13 12:15:08",
+     "source": {
+      "root": "data",
+      "path": "06_rig/stalker/character.json"
+     }
+    }
+   ],
+   "role": null,
+   "role_source": "판정 파일의 role (그때 역할표에서 읽은 값, null = 역할 미지정)",
+   "ground_align": true,
+   "ground_align_source": {
+    "root": "data",
+    "path": "06_rig/stalker_apose_02/motions/stalker_fall_front_v2/ground_align.json",
+    "note": "역할표 bake.ground_align 필드는 11/06 도입(PS 1029) — 그때 값은 모션 폴더 표지로 판단"
+   }
+  }
+ },
+ "label": {
+  "delivered_as": "fall_front",
+  "action": {
+   "type": "accept",
+   "args": {
+    "gate": "edges"
+   }
+  },
+  "acceptable": null,
+  "reason": "가랑이 막과 같은 유형, 게임 카메라 거리 허용",
+  "reason_missing": null,
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "ACCEPTED",
+   "part": "edges",
+   "part_verdict": "ACCEPTED",
+   "source": {
+    "root": "review",
+    "path": "review_1026/08_final/g4_final/stalker/g4_fall_front.json"
+   }
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "root": "data",
+    "path": "06_rig/stalker/clip_roles.json",
+    "key": "clips.fall_front.accepted[0]"
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 955
+   }
+  ],
+  "redactions": [],
+  "decision_group": {
+   "id": "20261026-edges-accept-crotch",
+   "size": 4,
+   "evidence": [
+    {
+     "doc": "docs/PROJECT_STATUS.md",
+     "line": 955
+    }
+   ]
+  },
+  "context_after": null
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

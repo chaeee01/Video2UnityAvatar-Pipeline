@@ -1,0 +1,152 @@
+{
+ "given": {
+  "id": "g4ground-oiler_roar-20261026",
+  "date": "2026-10-26",
+  "clip": "oiler_roar",
+  "character": "oiler",
+  "handoff": "G4-ground",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "ACCEPTED",
+     "reasons": [
+      "0.10 초과 336 > 10",
+      "최장 0.157 > 0.11",
+      "수용: 가랑이 아래 막(배–허벅지 경계 웨이트) 수용 — 납품 판정 (2026-10-15)"
+     ],
+     "max10": 336,
+     "max05": 540,
+     "longest": 0.1571
+    },
+    "sweep": {
+     "verdict": "N/A",
+     "reasons": [],
+     "worst": -0.038,
+     "L": -0.05,
+     "R": -0.038
+    },
+    "ground": {
+     "verdict": "CHECK",
+     "reasons": [
+      "지속 침하 — f57 바닥 아래 -0.064, −0.05 아래 연속 16프레임 (> 6)"
+     ],
+     "first": -0.0009,
+     "last": -0.0121,
+     "sink": -0.0642,
+     "f_sink": 57,
+     "deep_run": 16
+    }
+   },
+   "frames": 192,
+   "g4_version": 3,
+   "source": {
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/oiler/g4_roar.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/oiler/g4_roar.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/oiler_apose/motions/oiler_roar/_playback/",
+    "exists": true,
+    "rig": "oiler_apose"
+   }
+  ],
+  "inputs_checked": "2026-11-29",
+  "context": {
+   "rig": "oiler_apose",
+   "rig_source": "구운 blend 경로의 리그 폴더",
+   "rig_repairs": {
+    "part_constraint": {
+     "islands": 0,
+     "verts": 0
+    },
+    "seam_smooth": [],
+    "bfs_weld": null,
+    "source": {
+     "root": "data",
+     "path": "06_rig/oiler_apose/transferred_params.json"
+    }
+   },
+   "rig_history": [
+    {
+     "rig": "oiler_apose",
+     "adopted": "2026-10-15 17:49:57",
+     "source": {
+      "root": "data",
+      "path": "06_rig/oiler/character.json"
+     }
+    }
+   ],
+   "role": null,
+   "role_source": "판정 파일의 role (그때 역할표에서 읽은 값, null = 역할 미지정)",
+   "ground_align": false,
+   "ground_align_source": {
+    "root": "data",
+    "path": "06_rig/oiler_apose/motions/oiler_roar/ground_align.json",
+    "note": "역할표 bake.ground_align 필드는 11/06 도입(PS 1029) — 그때 값은 모션 폴더 표지로 판단"
+   }
+  }
+ },
+ "label": {
+  "delivered_as": "roar",
+  "action": {
+   "type": "rebake_ground_align",
+   "args": {}
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 953 에 결론만 — 사례별 사유 없음)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "ACCEPTED",
+   "part": "ground",
+   "part_verdict": "PASS",
+   "source": {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/oiler/g4_roar.json"
+   }
+  },
+  "rule_solvable": true,
+  "rule_id": "ground-check-rebake",
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 953
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 1035
+   },
+   {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/oiler/g4_roar.json"
+   }
+  ],
+  "redactions": [],
+  "decision_group": {
+   "id": "20261026-ground-remaining12",
+   "size": 12,
+   "evidence": [
+    {
+     "doc": "docs/PROJECT_STATUS.md",
+     "line": 953
+    }
+   ]
+  },
+  "context_after": null
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

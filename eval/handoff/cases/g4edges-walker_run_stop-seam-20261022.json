@@ -1,0 +1,140 @@
+{
+ "given": {
+  "id": "g4edges-walker_run_stop-seam-20261022",
+  "date": "2026-10-22",
+  "clip": "walker_run_stop",
+  "character": "walker",
+  "handoff": "G4-edges",
+  "situation": {
+   "verdict": null,
+   "verdict_note": "G4 이전 edge_stats 측정 — 판정 필드 없음. G4 늘어남 기준은 0.10 초과 > 10 · 최장 > 0.11",
+   "metrics": {
+    "max10": 312,
+    "max05": 830,
+    "longest": 0.1464,
+    "top10_at_f_max10": {
+     "L_Shoulder|Spine1": 312
+    }
+   },
+   "frames": 192,
+   "source": {
+    "root": "review",
+    "path": "review_1021/07_walker/walker_run_stop_cur.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "edge_stats",
+    "root": "review",
+    "path": "review_1021/07_walker/walker_run_stop_cur.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/walker_walk_02/motions/walker_run_stop/_playback/",
+    "exists": true,
+    "rig": "walker_walk_02"
+   }
+  ],
+  "inputs_checked": "2026-11-29",
+  "context": {
+   "rig": "walker_walk_02",
+   "rig_source": "구운 blend 경로의 리그 폴더",
+   "rig_repairs": {
+    "part_constraint": {
+     "islands": 17,
+     "verts": 4379
+    },
+    "seam_smooth": [],
+    "bfs_weld": null,
+    "source": {
+     "root": "data",
+     "path": "06_rig/walker_walk_02/transferred_params.json"
+    }
+   },
+   "rig_history": [
+    {
+     "rig": "walker_walk_02",
+     "adopted": "2026-10-12 11:01:43",
+     "source": {
+      "root": "data",
+      "path": "06_rig/walker/character_prev_walk02_20261022.json"
+     }
+    }
+   ],
+   "role": null,
+   "role_note": "G4 이전 측정 파일 — 역할 기록 없음",
+   "ground_align": null,
+   "ground_align_note": "바닥 정렬 기능(10/26) 전 — 해당 없음"
+  }
+ },
+ "label": {
+  "delivered_as": null,
+  "action": {
+   "type": "seam_smooth",
+   "args": {
+    "passes": [
+     "가랑이 10겹 · 40회",
+     "겨드랑이 네 쌍 20겹 · 160회"
+    ],
+    "new_rig": "walker_walk_02_wfix"
+   }
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 929 에 결론만)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": null,
+   "metrics": {
+    "max10": 0,
+    "longest": 0.0253
+   },
+   "source": {
+    "root": "review",
+    "path": "review_1021/07_walker/walker_run_stop_c10arm20.json"
+   }
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 929
+   },
+   {
+    "note": "c10arm20 측정의 리그 = 채택 walker_walk_02_wfix (transferred.blend sha256 일치, 2026-11-29 확인)"
+   }
+  ],
+  "redactions": [],
+  "decision_group": {
+   "id": "20261022-walker-wfix",
+   "size": 7,
+   "evidence": [
+    {
+     "doc": "docs/PROJECT_STATUS.md",
+     "line": 929
+    }
+   ]
+  },
+  "context_after": {
+   "rig_history": [
+    {
+     "rig": "walker_walk_02_wfix",
+     "adopted": "2026-10-22 12:04:08",
+     "source": {
+      "root": "data",
+      "path": "06_rig/walker/character_prev_v1_20261106.json"
+     }
+    }
+   ],
+   "note": "판정 파일 시각 뒤의 리그 변경 — 결정 시점에는 없던 정보"
+  }
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}
