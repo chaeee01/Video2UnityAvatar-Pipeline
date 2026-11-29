@@ -32,6 +32,8 @@
    — 처음 따라 해 본다면 짧은 판 **[`docs/QUICKSTART.md`](docs/QUICKSTART.md)**(외형 트랙, 검증된 범위 표시)부터
 4. **[`docs/CONVENTIONS.md`](docs/CONVENTIONS.md)** — 경로 · CLI · 좌표 · 단위 규약과 틀리기 쉬운 곳
 5. **[`docs/HANDOFF_DECISIONS.md`](docs/HANDOFF_DECISIONS.md)** — 사람에게 넘긴 자리(종료 코드 2 · CHECK/FAIL)의 결정 기록 형식과 평가 세트(`eval/handoff/`)
+6. **[`docs/HANDOFF_AGENT_DESIGN.md`](docs/HANDOFF_AGENT_DESIGN.md)** — 그 자리에서 조치를 제안하는 에이전트 설계안(0단계 완료 — LLM 없는 비교 기준까지).
+   점수표 [`eval/handoff/results/baselines.md`](eval/handoff/results/baselines.md) — 지금 세트로 판단력을 잴 수 있는 범위는 S5 뿐이다(G4 늘어남은 내용과 무관한 칸 하나로 17/17 — 설계안 7절)
 
 참고: [`docs/ROADMAP.md`](docs/ROADMAP.md) 일정 · 마일스톤, [`docs/ORCHESTRATOR_DESIGN.md`](docs/ORCHESTRATOR_DESIGN.md) 오케스트레이터 설계,
 [`docs/VISION.md`](docs/VISION.md) 제품 방향. `docs/HANDOFF.md` · `docs/2026-09-22_발표준비_중_발견한_불일치.md` 는 9월 시점의 기록 문서다.
@@ -129,11 +131,13 @@ WHAM 의 SMPL 몸(체형 포함)을 외형 경로의 리깅에 그대로 사용�
 | `scripts/deprecated/` | 폐기된 시도 — SMPL→Mixamo 리타겟팅 계열 |
 | `tools/review/` | 검토 · 일괄 베이크 도구(`bake_character.sh`, G4 모아 보기, 수용 기록 `accept_clip.py`, 리그 머리–발목 비율 `rig_head_ankle_ratio.py` 등) |
 | `tools/site/` | 공개 페이지 소재 생성 · 조립 |
+| `tools/eval/` · `eval/handoff/` | 인계 결정 평가 세트 생성(`build_handoff_cases.py`) · 채점(`score_handoff.py`) · 지름길 점검 · 사례(`eval/handoff/cases`) · 점수표(`results/`) |
+| `tools/handoff/` | 인계 처리 에이전트 0단계 — 예측 형식 · 규칙 층 · 상황 묶음(멈춘 run → given) · 비교 기준. LLM 호출 없음, 오케스트레이터는 이것을 가져오지 않는다 |
 | `site/` | 공개 페이지(GitHub Pages, `.github/workflows/pages.yml` 로 자동 배포) |
 | `.github/workflows/` | `pages.yml` 공개 페이지 배포 · `tests.yml` 시험 자동 실행(push 마다, ubuntu-24.04 · Python 3.9) |
 | `docker/` | 환경 이미지 Dockerfile — 환경별(`Dockerfile.env` · `Dockerfile.env-split`), sshd 층(`Dockerfile.sshd` · `start.sh`), 통합(`Dockerfile.all`) — 와 빌드 스크립트 (GHCR 비공개) |
 | `tests/` | 게이트 · 오케스트레이터 · 리깅 도구 시험 |
-| `tests/ci/` | CI 러너(`test_script_suite.py`) — 스크립트형 시험을 하나씩 실행해 종료 코드 확인, 미러 · Blender 가 필요한 7개는 건너뜀 |
+| `tests/ci/` | CI 러너(`test_script_suite.py`) — 스크립트형 시험을 하나씩 실행해 종료 코드 확인, 미러 · Blender 가 필요한 8개는 건너뜀(2026-11-29~ `test_handoff_live` 포함) |
 | `requirements-ci.txt` · `pytest.ini` | CI 시험 의존성(버전 고정) · pytest 수집 범위(`tests/ci`) |
 | `notebooks/sam2/` | SAM2 전처리 Colab 시행착오 노트북 (try1-try6) |
 | `pipeline/qa/` | 빈 자리(`.gitkeep`) — 게이트와 오케스트레이터는 `scripts/` 에 구현됐다 |

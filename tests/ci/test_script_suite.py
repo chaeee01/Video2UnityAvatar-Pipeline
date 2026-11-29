@@ -46,6 +46,10 @@ RUN = [
     "test_gen_veo_batch.py",
     # 2026-11-29 — 인계 결정 기록 형식 검사 (끝까지 실행, 표준 라이브러리만 — eval/handoff)
     "test_handoff_cases.py",
+    # 2026-11-29 — 인계 처리 에이전트 0단계 (끝까지 실행, 표준 라이브러리만 · LLM 호출 없음)
+    "test_handoff_score.py",        # 채점기 · 예측 형식 · 규칙 층 (가짜 사례 손계산)
+    "test_handoff_situation.py",    # live 상황 묶음 (가짜 run)
+    "test_handoff_baselines.py",    # 비교 기준 점수 고정값 — 세트가 바뀌면 먼저 실패
 ]
 
 MIRROR = "미러 필요"
@@ -60,6 +64,7 @@ SKIP = {
     "test_motion_bake.py": BLENDER_MIRROR,
     "test_gate_s2.py": NO_REAL,
     "test_gate_g2.py": NO_REAL,
+    "test_handoff_live.py": MIRROR,     # 2026-11-29 — 맥 미러 run 6건으로 live 대 평가 세트 S5 비교
 }
 
 TAIL = 30

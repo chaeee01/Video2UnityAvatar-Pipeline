@@ -1394,6 +1394,23 @@ WHAM betas(체형) + 키프레임 pose(자세) → 그 좀비와 같은 자세·
 
   **생성 스크립트** `tools/eval/build_handoff_cases.py --data-root <데이터 루트> --review-root <검토 폴더>` — 원본은 읽기만, 같은 입력이면 바이트 단위로 같은 파일(재생성 확인). scratchpad 원본 보존 `~/data_verify_handoff_1129/`(build_cases.py sha256 `4b074422…5debc`).
 
+- **2026-11-29 — 인계 처리 에이전트 0단계: 상황 묶음 · 규칙 층 · 채점기 · 비교 기준 (`feature/handoff-agent-0`, LLM 호출 없음)**:
+  설계안 `docs/HANDOFF_AGENT_DESIGN.md`(첫 범위 S5 · G4 늘어남 · G4 발 쓸기, 모델 한 종류(Gemini API)로 시작 — 11절 결정)의 0단계.
+  `tools/handoff/` — 예측 형식(`{action, reason, basis, unsure}`, 닫힌 집합 밖은 escalate · unsure), 규칙 층(5절 `ground-check-rebake`, 필요한 칸이
+  null 이면 해당 없음), 상황 묶음(멈춘 run 폴더 → given, 평가 세트 생성과 **같은** situation 함수 — 옮긴 뒤 재생성 결과가 바이트 일치), 비교 기준.
+  `tools/eval/` — 채점기(`score_handoff.py`, 정의는 HANDOFF_DECISIONS 9절: 조치 · type 일치, 묶음 평균(주) · 묶음 전부(보조), 위험 오류, 넘김 3종,
+  live 모양별), 지름길 점검(`handoff_shortcut.py`), live 대 평가 세트(`compare_handoff_live.py`). 오케스트레이터 · 게이트 · 평가 세트 내용은 바꾸지 않았다.
+  **점수**(`eval/handoff/results/baselines.md`, 첫 범위 36건 · 14묶음, 조치 일치 · 묶음 평균): 규칙만 0/36 · 0.00, 다수결 같은 세트 24/36 · 0.43 /
+  한 묶음 빼기 6/36 · 0.29, 지름길 같은 세트 32/36 · 0.75 / 한 묶음 빼기 18/36 · 0.50. 위험 오류는 첫 범위에서 모두 0. 규칙 층은 바닥 14건 중 12건
+  (2건은 `context.ground_align` null). **지름길 발견** — 내용과 무관한 칸 `context.ground_align`(실제로는 시기 — 스무딩 12건은 바닥 정렬 기능 10/26 전이라
+  null, 수용 5건은 뒤) 하나로 G4 늘어남을 한 묶음 빼기에서도 17/17 맞힌다. 스무딩 12건은 전부 G4 이전 측정, 수용 5건은 전부 G4 판정이라 판정 파일의
+  모양도 정답을 가른다. 발 쓸기는 묶음 3개라 판별력 없음(1/13), S5 는 지름길 없음(0/6). **지금 세트로 판단력을 잴 수 있는 범위는 S5, G4 두 종류는
+  안전성 확인(위험 오류 · 닫힌 집합 · 규칙 일치)에만 쓴다** — 설계안 3 · 7절을 이 결과로 정정(원문 "14건 모두" · 발 쓸기 다수결 "11/13 · 1/3").
+  **live 대 평가 세트**(맥 미러 S5 6건): situation 6/6 일치. date 는 뜻이 다르다(평가 = 결정일, live = 멈춘 시도 — 이 6건은 같은 날),
+  character 는 예전 run 에 기록이 없어 live 가 null(5건 불일치), original_video 는 맥 미러 이름 대 Pod 이름. G4 는 미러에 동작 run 이 없어 미확인.
+  시험 `test_handoff_score` · `situation` · `baselines`(RUN — 비교 기준 35행 고정값), `test_handoff_live`(SKIP, 맥에서 6/6).
+  1단계 메모: 오케스트레이터 run 에는 재생 프레임이 없다(`render_playback.py` — Blender 필요, 맥 실측 177프레임 약 25초).
+
 ## 9. 다음 단계 (우선순위)
 
 2026-10-21 기준. 이전 목록(8월, SMPL 리깅 1~3단계 · SAM2 이전 · TRELLIS 로컬 설치 · 게이트 · 오케스트레이터)은 모두 끝났다.

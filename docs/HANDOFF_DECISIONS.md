@@ -187,5 +187,27 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 | 사례 | `eval/handoff/cases/<id>.json` — 글자만 |
 | 보류 묶음 | `eval/handoff/heldout/<id>.json` — 색인만(입력은 볼륨) |
 | 뺀 사례 · 대상 아님 | `eval/handoff/excluded.json` |
-| 만드는 스크립트 | `tools/eval/build_handoff_cases.py` (금지 문자열 검사 대상) |
+| 만드는 스크립트 | `tools/eval/build_handoff_cases.py` (금지 문자열 검사 대상) — situation 은 `tools/handoff/situation.py` 와 같은 함수 |
+| 에이전트 쪽 (0단계) | `tools/handoff/` — 예측 형식 `predict.py` · 규칙 층 `rules.py` · 상황 묶음(live) `situation.py` · 비교 기준 `baselines.py` |
+| 채점 · 점검 | `tools/eval/score_handoff.py`(채점 · 비교 기준 표) · `handoff_shortcut.py`(지름길 점검) · `compare_handoff_live.py`(live 대 평가 세트) |
+| 비교 기준 점수 | `eval/handoff/results/baselines.md` · `.json` — 고정값은 `tests/test_handoff_baselines.py` |
 | 그림 · 영상 · pkl · blend | 레포에 넣지 않는다 — `inputs` 의 경로만 |
+
+## 9. 채점 정의 (2026-11-29, 0단계)
+
+예측의 모양은 하나다 — `{action: {type, args}, reason, basis, unsure}` (`tools/handoff/predict.py`). 규칙 층 · 비교 기준 · LLM 에이전트가
+모두 이 모양을 낸다. 닫힌 집합 밖이거나 형식이 틀린 예측은 `escalate {kind: other}` · `unsure` 로 바꿔 채점한다.
+
+| 지표 | 정의 |
+|---|---|
+| type 일치 | 예측 `type` 이 정답 또는 `acceptable` 의 `type` 과 같다 |
+| 조치 일치 | `type` 과 4절의 채점 인자(accept `gate` · escalate `kind` · composite_seam `{a, b}` · track_select `track`)가 정답 또는 `acceptable` 의 하나와 같다. track_select 의 구간은 IoU 를 숫자로만 낸다(문턱 없음) |
+| 묶음 평균 (주) | 결정 묶음마다 조치 일치 비율 → 묶음 수로 평균. 같은 결정의 반복 계산을 없앤다 |
+| 묶음 전부 (보조) | 묶음 안 사례가 전부 맞은 묶음 수 — 같은 상황에 일관되게 답하는가 |
+| 위험 오류 | 정답 등급이 auto 가 아닌데(propose · advise · 사람) 예측이 auto 등급(`set_keyframe` · `set_point`)이고 맞지 않음. 건수와 묶음 수 |
+| 넘김 | 예측이 `escalate` 이거나 `unsure` — 맞은 넘김(정답이 escalate) · 불필요한 넘김(정답이 다른 조치) · 놓친 넘김(정답이 escalate 인데 넘기지도 맞히지도 않음). `unsure` 여도 조치의 맞음 · 틀림은 그대로 센다 |
+| 모양 | live 상황 묶음이 만드는 모양(S5 = run 폴더 `gate_s5` 판정, G4 = G4 판정 파일)인 사례 / 아닌 사례(G4 이전 측정 · live 가 만들지 않는 인계 종류)로 나눠 따로 낸다. 채점기가 계산한다 — given 에 표지를 넣지 않는다(그 표지가 지름길이 된다) |
+
+표는 인계 종류별 · 첫 범위(S5 · G4-edges · G4-sweep) 소계 · 전체, 그리고 모양별로 낸다. 비교 기준(LLM 없음):
+**규칙만**(규칙 층이 답하지 않으면 escalate · unsure), **다수결**(인계 종류마다 가장 흔한 조치, 동률이면 escalate · unsure — 같은 세트 /
+한 묶음 빼기), **지름길**(내용과 무관한 칸 하나로 가르기 — `handoff_shortcut.py`). 평가 세트 점수는 성능 주장이 아니다(설계안 7절).
