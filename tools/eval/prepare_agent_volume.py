@@ -5,8 +5,10 @@
       --character lurker --clip-key idle --run run_lurker_idle_20261015_063849 [--dry-run]
 
 원본(--src-data)은 읽기만 한다. 사본은 <out>/vol/data 에 만든다(<out> 은 없어야 하고 원본 밖이어야 한다). 복사하는 것:
-  runs/<run>/ · 04_wham/<이름>_masked/ · 05_smpl_mesh/<이름>/ · 06_rig/<캐릭터>/*.json ·
-  리그 폴더의 transferred.blend · rest_pose.json · *_params.json · motions/<이름>/ 의 wham_pose.npz · conv.log
+  ① 완료 마커가 있는 단계의 선언 산출물 — scripts/orchestrate.py 의 stage_outputs(이어받을 때 오케스트레이터가 있는지 확인하는 것과
+     같은 목록. 2026-11-29 준비 1번째 시도에서 02_sam2 를 빠뜨려 "마커는 있는데 산출물이 없다" 로 멈춘 뒤 손 목록 대신 이것을 쓴다)
+  ② 다음에 돌 BAKE · G4 의 입력(stage_outputs 가 선언하지 않는다 — 손 목록): runs/<run>/ · 04_wham/<이름>_masked/ · 05_smpl_mesh/<이름>/ ·
+     06_rig/<캐릭터>/*.json · 리그 폴더의 transferred.blend · rest_pose.json · *_params.json · motions/<이름>/ 의 wham_pose.npz · conv.log
 복사하지 않는 것: 리그의 다른 blend · 이전 animated.blend · 다른 모션 폴더(_ga 판 포함).
 사본의 역할표에서 그 클립 항목만 결정 당시 상태로 되돌린다 — source = source_prev(11/06 교체 전 판), bake.ground_align = false
 (이 필드는 11/06 도입이라 10/26 에는 없었다 — PROJECT_STATUS 1029). 바꾼 전후와 모든 파일의 sha256 을 <out>/MANIFEST.txt 에.
@@ -14,16 +16,48 @@
 """
 import argparse
 import hashlib
+import importlib
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 
 TAG = "재현 사례(2026-10-26 의 인계를 사본에서 되돌려 다시 풂)"
 
 
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def done_outputs(src, run, name, character, cfg):
+    """완료 마커(runs/<run>/done/<단계>.done)마다 오케스트레이터의 stage_outputs — 원본 쪽 경로(디렉터리는 안의 파일 전부)."""
+    old_vol = os.environ.get("PIPELINE_VOL")
+    os.environ["PIPELINE_VOL"] = str(src.parent)              # data() = <src 의 부모>/data = src
+    if str(SCRIPTS) not in sys.path:
+        sys.path.insert(0, str(SCRIPTS))
+    try:
+        import orchestrate
+        o = importlib.reload(orchestrate)
+        if o.data() != src:
+            raise SystemExit(f"[오류] 데이터 뿌리는 <폴더>/data 여야 한다: {src}")
+        c = {"track": "motion", "name": name, "character": character, "rig_dir": cfg["rig_dir"]}
+        out = []
+        for m in sorted((src / "runs" / run / "done").glob("*.done")):
+            key = m.name[:-5]
+            if key in o.MOTION_ONLY:                            # BAKE 이후는 이 사본에서 다시 돈다 — 복사하지 않는다
+                continue
+            for p in o.stage_outputs(key, name, c):
+                p = Path(p)
+                out += [q for q in p.rglob("*") if q.is_file()] if p.is_dir() else [p]
+        return out
+    finally:
+        if old_vol is None:
+            os.environ.pop("PIPELINE_VOL", None)
+        else:
+            os.environ["PIPELINE_VOL"] = old_vol
 
 
 def plan(src, character, clip_key, run):
@@ -39,6 +73,7 @@ def plan(src, character, clip_key, run):
     files += [r / cfg.get("blend", "transferred.blend"), r / cfg.get("rest_pose", "rest_pose.json")]
     files += sorted(r.glob("*_params.json"))
     files += [p for p in (r / "motions" / name / "wham_pose.npz", r / "motions" / name / "conv.log") if p.exists()]
+    files += done_outputs(src, run, name, character, cfg)
     missing = [p for p in files if not p.exists()]
     if missing:
         raise SystemExit(f"[오류] 원본에 없다: {[str(p.relative_to(src)) for p in missing]}")

@@ -126,7 +126,10 @@ def main():
         src = Path(tmp) / "data"
         run_name = "run_lur_idle_20261015_063849"
         files = {f"runs/{run_name}/run.json": json.dumps({"name": "lur_idle"}),
-                 f"runs/{run_name}/attempts.json": "[]", f"runs/{run_name}/done/S5.done": "",
+                 f"runs/{run_name}/attempts.json": "[]", f"runs/{run_name}/done/G0.done": "",
+                 f"runs/{run_name}/done/S2.done": "", f"runs/{run_name}/done/S5.done": "",
+                 "02_sam2/lur_idle/masks/00000.png": "png", "02_sam2/lur_idle/lur_idle_masked.mp4": "mp4",
+                 "02_sam2/lur_idle/keyframes/candidates.json": '{"topk": []}', "02_sam2/lur_idle/prompt.json": "{}",
                  "04_wham/lur_idle_masked/wham_output.pkl": "pkl", "05_smpl_mesh/lur_idle/smpl_tpose.obj": "v 0 0 0",
                  "06_rig/lur/character.json": json.dumps({"version": 1, "character": "lur", "rig_dir": "06_rig/lur_apose",
                                                           "blend": "transferred.blend", "rest_pose": "rest_pose.json"}),
@@ -154,6 +157,16 @@ def main():
         check("복사하지 않는 것 — rigged.blend · 이전 animated.blend · _ga 모션", not (d / "06_rig/lur_apose/rigged.blend").exists()
               and not (d / "06_rig/lur_apose/motions/lur_idle/animated.blend").exists()
               and not (d / "06_rig/lur_apose/motions/lur_idle_ga").exists())
+        check("완료 단계(S2 · S5)의 선언 산출물도 사본에 — 02_sam2 · 04_wham", all((d / k).exists() for k in [
+            "02_sam2/lur_idle/masks/00000.png", "02_sam2/lur_idle/lur_idle_masked.mp4", "02_sam2/lur_idle/keyframes/candidates.json",
+            "04_wham/lur_idle_masked/wham_output.pkl"]))
+        bl = Path(tmp) / "blender_ok"
+        bl.write_text("#!/bin/sh\necho V2UA_BLENDER_OK\nexit 0\n")
+        bl.chmod(0o755)
+        rc_d, o_d = run([REPO / "scripts" / "orchestrate.py", "--motion", "--character", "lur", "--name", "lur_idle", "--resume", "--dry-run"],
+                        {"PIPELINE_VOL": str(out / "vol"), "BLENDER": str(bl)})
+        check("준비한 사본에서 진짜 orchestrate.py --resume --dry-run(가짜 Blender) 종료 코드 0 · 다음 단계 BAKE", rc_d == 0
+              and "다음 단계: [BAKE]" in o_d, o_d[-600:])
         e = json.loads((d / "06_rig/lur/clip_roles.json").read_text())["clips"]["idle"]
         check("사본 역할표만 결정 당시 상태로 — source = source_prev, ground_align false", e == {"source": "lur_idle", "bake": {"ground_align": False}}, e)
         check("원본은 바이트 그대로", all((src / k).read_bytes() == b for k, b in snap.items()))
