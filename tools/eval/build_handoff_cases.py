@@ -21,10 +21,14 @@ ap.add_argument("--data-root", default=os.environ.get("HANDOFF_DATA_ROOT"), help
 ap.add_argument("--review-root", default=os.environ.get("HANDOFF_REVIEW_ROOT"), help="검토 산출물 폴더")
 ap.add_argument("--ps", default=str(Path(__file__).resolve().parents[2] / "docs" / "PROJECT_STATUS.md"))
 ap.add_argument("--out", default=str(Path(__file__).resolve().parents[2] / "eval" / "handoff"))
+ap.add_argument("--verify-root", default=os.environ.get("HANDOFF_VERIFY_ROOT"),
+                help="검증 증거 폴더 (맥 ~/data_verify_handoff_1129) — remeasure/g4/ 의 G4 재측정으로 G4 이전 측정 사례를 G4 형식으로 (2026-11-29~)")
 A = ap.parse_args()
 if not A.data_root or not A.review_root:
     raise SystemExit("[오류] --data-root · --review-root (또는 HANDOFF_DATA_ROOT · HANDOFF_REVIEW_ROOT) 가 필요하다")
 ROOTS = {"data": os.path.expanduser(A.data_root), "review": os.path.expanduser(A.review_root)}
+if A.verify_root:
+    ROOTS["verify"] = os.path.expanduser(A.verify_root)
 for k, v in ROOTS.items():
     if not os.path.isdir(v):
         raise SystemExit(f"[오류] {k} 뿌리가 없다: {v}")
@@ -613,6 +617,76 @@ for c in cases:
                 x["note"] = ("결정 시점의 리그 · 판이 아니다 — " + ("리그 다름" if not same_rig else "판정 뒤 다시 그림"))
 ps(1029, "bake.ground_align")
 
+# ---------------------------------------------------------------- G4 재측정 (2026-11-29, --verify-root)
+# G4 이전 측정(edge_stats)으로 만든 늘어남 사례 중, 측정 파일의 blend 가 측정보다 새로 쓰이지 않은 것을 gate_g4.py 로 다시 쟀다
+# (--roles 없이, 원본 blend sha256 실행 전후 같음 — 증거 폴더 remeasure/). max10 · longest 가 기존 값과 같을 때만 situation 을
+# G4 형식으로 바꾼다 — edges 부분만, 전체 verdict = edges 판정(결정 때 없던 sweep · ground 판정은 넣지 않는다).
+# context 는 위에서 원래 측정 파일의 시각으로 이미 정했다(재측정 파일 시각을 쓰면 결정 뒤 값이 섞인다).
+REMEASURE = "remeasure/g4"
+n_re = {"replaced": [], "same_not_replaced": [], "differs": [], "missing": []}
+if A.verify_root:
+    for c in cases:
+        g = c["given"]
+        if c["set"] != "main" or not g["handoff"].startswith("G4-") or (g["situation"] or {}).get("verdict") is not None:
+            continue
+        src = g["situation"]["source"]
+        d = load(src["root"], src["path"])
+        br = blend_rel_of(d)
+        if not br:
+            n_re["missing"].append(g["id"]); continue
+        seg = br.split("/")
+        rel = f"{REMEASURE}/g4_{seg[1]}__{seg[3]}.json"
+        if not os.path.exists(P("verify", rel)):
+            n_re["missing"].append(g["id"]); continue
+        r = load("verify", rel)
+        if g["handoff"] == "G4-edges":
+            m = g["situation"]["metrics"]
+            if (m["max10"], m["longest"]) != (r["edges"]["max10"], r["edges"]["longest"]):
+                n_re["differs"].append(g["id"]); continue
+            g["situation"] = _g4_situation({"verdict": r["edges"]["verdict"], "edges": r["edges"], "frames": r["frames"],
+                                            "version": r["version"]}, {"root": "verify", "path": rel})
+            g["inputs"].append(inp("g4_json", "verify", rel))
+            c["label"]["evidence"].append({"root": "verify", "path": rel,
+                                           "note": "situation 은 2026-11-29 gate_g4 재측정(결정 전 blend, 파일 시각 기준 — --roles 없이) — "
+                                                   "edges 부분만, max10 · longest 가 기존 측정과 같아 바꿨다. 원래 측정은 inputs 의 edge_stats"})
+            n_re["replaced"].append(g["id"])
+        elif g["handoff"] == "G4-sweep":
+            f = g["situation"]["metrics"]["feet"]
+            old = (f["L"]["sweep_fwd_rel_pelvis_H_per_s_med"], f["R"]["sweep_fwd_rel_pelvis_H_per_s_med"])
+            same = (r["sweep"]["L"], r["sweep"]["R"]) == old
+            c["label"]["evidence"].append({"root": "verify", "path": rel,
+                                           "note": f"2026-11-29 gate_g4 재측정의 발 쓸기 L · R 이 기존 측정과 {'같았다' if same else '달랐다'} — "
+                                                   "situation 은 바꾸지 않았다(재측정 판정 문구 · 역할은 결정 당시 없던 정보)"})
+            (n_re["same_not_replaced"] if same else n_re["differs"]).append(g["id"])
+
+# ---------------------------------------------------------------- 경계 스무딩의 단계 (2026-11-29~, 4절 stage 채점)
+# 그때 더한 단계를 기록의 passes 문구에서 읽는다 — 5-4b label(crotch · armpit · collar). 문구가 단계 하나에 대응하지 않으면 멈춘다.
+def stages_of(passes):
+    out = []
+    for t in passes:
+        hit = [st for st, keys in (("crotch", ("L_Hip:R_Hip", "가랑이")), ("armpit", ("Shoulder", "겨드랑이")),
+                                   ("collar", ("Collar",))) if any(k in t for k in keys)]
+        assert len(hit) == 1, (t, hit)
+        out.append(hit[0])
+    return sorted(set(out))
+
+for c in cases:
+    a = c["label"]["action"]
+    if a and a["type"] == "seam_smooth":
+        a["args"]["stages"] = stages_of(a["args"]["passes"])
+
+# 규칙 edges-unsmoothed-seam (5절, 2026-11-29) 으로 풀리는 사례 — 규칙 표 · RUNBOOK 1081 을 사람이 사례마다 대 본 결과
+# (시험 test_handoff_baselines 가 규칙 층의 답과 이 목록이 같은지 본다). 재측정(--verify-root) 없이는 6건이 G4 모양이 아니다.
+EDGES_RULE = ["g4edges-listener_run-armpit-20261021", "g4edges-listener_run_04b-crotch-20261021",
+              "g4edges-listener_run_05-armpit-20261021", "g4edges-walker_attack-seam-20261022",
+              "g4edges-walker_idle_03-seam-20261022", "g4edges-walker_roar_02-seam-20261022",
+              "g4edges-walker_run_02-seam-20261022", "g4edges-walker_run_04-seam-20261022",
+              "g4edges-walker_run_fwd-seam-20261022", "g4edges-walker_run_stop-seam-20261022"]
+for c in cases:
+    if c["given"]["id"] in EDGES_RULE:
+        c["label"]["rule_solvable"], c["label"]["rule_id"] = True, "edges-unsmoothed-seam"
+assert sum(c["given"]["id"] in EDGES_RULE for c in cases) == len(EDGES_RULE)
+
 # ---------------------------------------------------------------- 결정 묶음
 GROUPS = [
     ("20261026-ground-defect2", ["g4ground-common_fall_to_crawl_crawl-20261026", "g4ground-walker_idle_03-20261026"],
@@ -657,7 +731,7 @@ for c in cases:
     if c["label"]["decision_group"] is None:
         c["label"]["decision_group"] = {"id": c["given"]["id"], "size": 1, "evidence": [],
                                         "note": "묶을 근거 없음 — 단독"}
-REPORT = {"context": n_ctx}
+REPORT = {"context": n_ctx, "remeasure": {k: len(v) for k, v in n_re.items()} if A.verify_root else None}
 
 # ---------------------------------------------------------------- 쓰기
 for sub in ("cases", "heldout"):

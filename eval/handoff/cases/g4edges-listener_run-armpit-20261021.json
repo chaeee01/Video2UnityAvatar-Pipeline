@@ -86,7 +86,10 @@
     "passes": [
      "L/R_Shoulder:Spine1·2 20겹 · 160회"
     ],
-    "new_rig": "listener_apose_06_wfix"
+    "new_rig": "listener_apose_06_wfix",
+    "stages": [
+     "armpit"
+    ]
    }
   },
   "acceptable": null,
@@ -107,8 +110,8 @@
     "path": "review_1021/02_wfix/regress/run_arm20.json"
    }
   },
-  "rule_solvable": false,
-  "rule_id": null,
+  "rule_solvable": true,
+  "rule_id": "edges-unsmoothed-seam",
   "evidence": [
    {
     "doc": "docs/PROJECT_STATUS.md",

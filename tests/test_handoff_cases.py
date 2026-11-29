@@ -90,7 +90,7 @@ def check_case(path, ids):
     if g["id"] in ids:
         errs.append(f"id 중복: {g['id']} ({ids[g['id']]})")
     ids[g["id"]] = path.name
-    want = {"cases": "main", "heldout": "heldout"}[path.parent.name]
+    want = {"cases": "main", "heldout": "heldout", "constructed": "constructed"}[path.parent.name]
     if c["set"] != want:
         errs.append(f"set {c['set']} 이 폴더 {path.parent.name} 와 맞지 않는다")
     if lab["reason"] is None and not lab["reason_missing"]:
@@ -98,6 +98,9 @@ def check_case(path, ids):
     if lab["rule_solvable"] and not lab["rule_id"]:
         errs.append("rule_solvable=true 인데 rule_id 가 없다")
     d = lab["decided_by"]
+    if d["kind"] == "constructed" and (path.parent.name != "constructed" or not any(
+            "constructed_from" in e for e in c["label"]["evidence"])):
+        errs.append("만든 사례(constructed)는 constructed/ 폴더에, label.evidence 에 constructed_from 이 있어야 한다")
     if d["kind"] == "agent" and not all(k in d for k in ("model", "policy", "prompt_version")):
         errs.append("agent 결정에 model · policy · prompt_version 이 다 있어야 한다")
     for i, x in enumerate(g["inputs"]):
@@ -127,7 +130,7 @@ def main():
         if re.search(pat, btext):
             print(f"FAIL {builder.relative_to(REPO)} — 금지 문자열: {pat}")
             n_bad += 1
-    files = sorted(ROOT.glob("cases/*.json")) + sorted(ROOT.glob("heldout/*.json"))
+    files = sorted(ROOT.glob("cases/*.json")) + sorted(ROOT.glob("heldout/*.json")) + sorted(ROOT.glob("constructed/*.json"))
     if not files:
         print("FAIL: 사례 파일이 없다")
         return 1

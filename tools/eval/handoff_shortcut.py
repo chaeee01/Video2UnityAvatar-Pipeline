@@ -21,6 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from handoff import baselines as B         # noqa: E402
 from handoff.predict import prediction     # noqa: E402
+from handoff.view import FIELDS, view       # noqa: E402
 
 TOP = 5
 
@@ -44,6 +45,16 @@ def features(case, ctx_keys):
     for k in ctx_keys:
         f[f"context.{k}"] = _j(ctx[k]) if k in ctx else "(없음)"
         f[f"context.{k} 가 null"] = "(없음)" if k not in ctx else str(ctx[k] is None)
+    return f
+
+
+def view_features(case, _ctx_keys=None):
+    """보여 줄 칸(view)의 각 칸 — 값 · null 여부. 비교 기준 "지름길" 과 점검의 기본 (2026-11-29~)."""
+    v = view(case["given"])
+    f = {}
+    for k in FIELDS.get(case["given"]["handoff"], {}):
+        f[k] = _j(v[k])
+        f[f"{k} 가 null"] = str(v[k] is None)
     return f
 
 
@@ -94,30 +105,36 @@ def by_handoff(cases):
     return out
 
 
-def rank(cases):
-    """인계 종류마다 칸 후보 전부의 점수 → (목록, 수치 참고)."""
+def rank(cases, mode="view"):
+    """인계 종류마다 칸 후보 전부의 점수 → (목록, 수치 참고).
+    mode="view" — 보여 줄 칸(내용) 전부 / "raw" — 원본 given 의 내용 무관 칸(0단계 점검)."""
     from eval import score_handoff as S
+    feats = view_features if mode == "view" else features
+    leaves_of = (lambda c: _numeric_leaves({k: v for k, v in view(c["given"]).items() if k not in ("id", "handoff")})) \
+        if mode == "view" else (lambda c: _numeric_leaves(c["given"].get("situation")))
     res = {}
     for h, cs in by_handoff(cases).items():
         ctx_keys = sorted({k for c in cs for k in (c["given"].get("context") or {})})
-        names = list(features(cs[0], ctx_keys))
+        names = list(feats(cs[0], ctx_keys))
+        if not names:               # 보여 줄 칸이 없는 인계 종류(G2r 등 — 10절 표에 없다)
+            continue
         rows = []
         for n in names:
-            ins, logo = _eval(cs, lambda c, n=n: features(c, ctx_keys)[n], n)
+            ins, logo = _eval(cs, lambda c, n=n: feats(c, ctx_keys)[n], n)
             si, sl = S.score(cs, ins)["summary"]["전체"], S.score(cs, logo)["summary"]["전체"]
-            values = Counter(features(c, ctx_keys)[n] for c in cs)
+            values = Counter(feats(c, ctx_keys)[n] for c in cs)
             rows.append({"field": n, "values": len(values), "in": si, "logo": sl, "pred_in": ins, "pred_logo": logo})
         rows.sort(key=lambda r: (-r["logo"]["full_ok"], -r["logo"]["group_mean"], -r["in"]["full_ok"], r["field"]))
         # 수치 참고 — 문턱 하나 (같은 세트에서 고른다)
         best = None
-        leaves = sorted({k for c in cs for k in _numeric_leaves(c["given"].get("situation"))})
+        leaves = sorted({k for c in cs for k in leaves_of(c)})
         for leaf in leaves:
-            vals = sorted({_numeric_leaves(c["given"].get("situation")).get(leaf) for c in cs} - {None})
+            vals = sorted({leaves_of(c).get(leaf) for c in cs} - {None})
             for lo, hi in zip(vals, vals[1:]):
                 thr = (lo + hi) / 2
 
                 def side(c, leaf=leaf, thr=thr):
-                    v = _numeric_leaves(c["given"].get("situation")).get(leaf)
+                    v = leaves_of(c).get(leaf)
                     return "없음" if v is None else ("≤" if v <= thr else ">")
                 ins, _ = _eval(cs, side, f"{leaf} {thr:g}")
                 si = S.score(cs, ins)["summary"]["전체"]
@@ -128,12 +145,15 @@ def rank(cases):
     return res
 
 
-def shortcut_predictions(cases):
+def shortcut_predictions(cases, mode="view"):
     """비교 기준 "지름길" — 인계 종류마다 (같은 세트) 가장 잘 맞힌 칸 · (한 묶음 빼기) 가장 잘 맞힌 칸으로 예측.
     칸 선택은 전체 세트로 한다(그 자체가 답을 본 선택이다 — 지름길이 있는지의 상한을 재는 용도).
     같은 세트 줄은 값 수 < 묶음 수 인 칸만 후보 — 묶음마다 값이 다른 칸(run 경로 등)은 답을 외우는 것이라 뺀다."""
-    r = rank(cases)
+    r = rank(cases, mode)
     ins, logo, chosen = {}, {}, {}
+    for c in cases:                 # 칸이 없는 인계 종류 — 넘긴다
+        if c["given"]["handoff"] not in r:
+            ins[c["given"]["id"]] = logo[c["given"]["id"]] = B.hand_over("보여 줄 칸이 없는 인계 종류", ["baseline:shortcut"])
     for h, v in r.items():
         # 같은 세트는 값 수가 묶음 수 이상인 칸(묶음마다 다른 값 = 외우기)을 고르지 않는다 — 규칙이라 부를 수 없다
         groups = v["rows"][0]["in"]["groups"]
@@ -144,6 +164,23 @@ def shortcut_predictions(cases):
         logo.update(best_logo["pred_logo"])
         chosen[h] = {"같은 세트": best_in["field"], "한 묶음 빼기": best_logo["field"]}
     return ins, logo, chosen
+
+
+def shortcut_apply(train, other, mode="view"):
+    """회귀 세트(train)에서 한 묶음 빼기로 가장 잘 맞힌 칸 · 그 칸의 값 → 조치 대응(전 사례로)을 정해 다른 사례에 적용."""
+    r = rank(train, mode)
+    feats = view_features if mode == "view" else features
+    out = {}
+    for c in other:
+        h = c["given"]["handoff"]
+        if h not in r:
+            out[c["given"]["id"]] = B.hand_over("보여 줄 칸이 없는 인계 종류", ["baseline:shortcut"])
+            continue
+        field = r[h]["rows"][0]["field"]
+        cs = [x for x in train if x["given"]["handoff"] == h]
+        table = _fit(cs, lambda x: feats(x, None)[field])
+        out[c["given"]["id"]] = _pred(table, feats(c, None)[field], field)
+    return out
 
 
 def common_fields(cases):
@@ -179,11 +216,10 @@ def fix_a_counts(cases, data_root, review_root):
     return rows
 
 
-def report_markdown(cases, data_root=None, review_root=None):
-    r = rank(cases)
-    _, _, chosen = shortcut_predictions(cases)
-    out = ["## 지름길 점검 — 내용과 무관한 칸 하나로 가르기", "",
-           "인계 종류마다 상위 5개(한 묶음 빼기의 조치 일치 순). 값 수 = 그 칸이 가진 서로 다른 값의 수.", ""]
+def _rank_md(cases, mode, title, note):
+    r = rank(cases, mode)
+    _, _, chosen = shortcut_predictions(cases, mode)
+    out = [title, "", note, ""]
     for h, v in r.items():
         n = v["rows"][0]["in"]["n"]
         out += [f"### {h} ({n}건 · {v['rows'][0]['in']['groups']}묶음) — 지름길 줄에 쓴 칸: "
@@ -197,6 +233,15 @@ def report_markdown(cases, data_root=None, review_root=None):
             out.append(f"\n참고 — 수치 문턱 하나(내용): `{nm['field']}` ≤ {nm['threshold']:g} → 같은 세트 "
                        f"{nm['in']['full_ok']}/{n}, 묶음 평균 {nm['in']['group_mean']:.3f}")
         out.append("")
+    return out
+
+
+def report_markdown(cases, data_root=None, review_root=None):
+    out = _rank_md(cases, "view", "## 지름길 점검 — 보여 줄 칸(view) 하나로 가르기 (비교 기준 \"지름길\" 줄)",
+                   "예측기가 받는 칸(`tools/handoff/view.py`, 근거 줄은 HANDOFF_DECISIONS 10절)마다 한 단계 규칙. 인계 종류마다 상위 5개"
+                   "(한 묶음 빼기의 조치 일치 순). 값 수 = 그 칸이 가진 서로 다른 값의 수. 이 칸들은 내용이다 — 기준 문서의 판단과 같은 칸이 남아야 한다.")
+    out += _rank_md(cases, "raw", "## 참고 — 원본 given 의 내용과 무관한 칸 하나로 가르기 (0단계 점검, 예측기에게는 보이지 않는다)",
+                    "date · character · source 경로 · inputs · context 의 칸 등. 보여 줄 칸으로 좁히기 전 세트에 지름길이 어디 있었는지의 기록.")
     cf = common_fields(cases)
     out += ["### 고치는 방법 (나) — 종류마다 공통 칸만 보여 주면", "",
             "| 인계 | 공통 situation 칸 | 전체 칸(합집합) | 공통 칸에 수치가 남는 사례 |", "|---|---|---|---|"]
