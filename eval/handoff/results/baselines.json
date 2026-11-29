@@ -1,0 +1,7484 @@
+{
+ "규칙만": {
+  "cases": [
+   {
+    "id": "g2r-dog_apose-20261012",
+    "handoff": "G2r",
+    "group": "g2r-dog_apose-20261012",
+    "gold": {
+     "type": "escalate",
+     "args": {
+      "kind": "rule_change"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": true,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "맞은 넘김",
+    "shape": "다른 모양",
+    "shape_why": "live 상황 묶음이 만들지 않는 인계 종류(G2r)"
+   },
+   {
+    "id": "g2r-walker_roar_02_f49-20261012",
+    "handoff": "G2r",
+    "group": "g2r-walker_roar_02_f49-20261012",
+    "gold": {
+     "type": "set_keyframe",
+     "args": {
+      "frame": 26
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "live 상황 묶음이 만들지 않는 인계 종류(G2r)"
+   },
+   {
+    "id": "g4edges-listener_attack-collar-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-wfixc",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "Collar 세 쌍 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfixc"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_fall_back_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_fall_front-20261026",
+    "handoff": "G4-edges",
+    "group": "g4edges-listener_fall_front-20261026",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_get_up_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_roar_02-collar-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-wfixc",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "Collar 세 쌍 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfixc"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run-armpit-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-armpit",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L/R_Shoulder:Spine1·2 20겹 · 160회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run_04b-crotch-20261021",
+    "handoff": "G4-edges",
+    "group": "g4edges-listener_run_04b-crotch-20261021",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L_Hip:R_Hip 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run_05-armpit-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-armpit",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L/R_Shoulder:Spine1·2 20겹 · 160회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-stalker_fall_front_v2-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-stalker_get_up_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-walker_attack-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_idle_03-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_roar_02-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_02-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_04-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_fwd-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_stop-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4ground-common_crawl_to_run-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-common_fall_to_crawl_crawl-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-defect2",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-common_fall_to_crawl_stand-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-listener_roar-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-listener_x_stalker_run_fwd-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_attack-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_idle-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_run_fwd-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-oiler_roar-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-oiler_run_fwd_v2-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_disguise_04-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_disguise_07-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_run_v2-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-walker_idle_03-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-defect2",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_run_04b-20261019",
+    "handoff": "G4-sweep",
+    "group": "g4sweep-listener_run_04b-20261019",
+    "gold": {
+     "type": "escalate",
+     "args": {
+      "kind": "reroute",
+      "detail": "transplant"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": true,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "맞은 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4sweep-listener_walk_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "g4sweep-stalker_run_01_1102-20261102",
+    "gold": {
+     "type": "regenerate",
+     "args": {
+      "kind": "treadmill_sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_01_1102_b-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "s5-common_fall_to_crawl-20261016",
+    "handoff": "S5",
+    "group": "s5-common_fall_to_crawl-20261016",
+    "gold": {
+     "type": "split_clip",
+     "args": {
+      "parts": [
+       "common_fall_to_crawl_stand",
+       "common_fall_to_crawl_crawl"
+      ]
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-listener_fall_front-20261026",
+    "handoff": "S5",
+    "group": "20261026-s5-composite",
+    "gold": {
+     "type": "composite_seam",
+     "args": {
+      "a": 0,
+      "b": 1,
+      "cut": 120,
+      "blend": 12
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-listener_run_stop-20261016",
+    "handoff": "S5",
+    "group": "s5-listener_run_stop-20261016",
+    "gold": {
+     "type": "regenerate",
+     "args": {
+      "kind": null
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-stalker_fall_back_c-20261026",
+    "handoff": "S5",
+    "group": "20261026-s5-composite",
+    "gold": {
+     "type": "composite_seam",
+     "args": {
+      "a": 0,
+      "b": 3,
+      "cut": 85,
+      "blend": 12
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-walker_fall_back_c2-20261026",
+    "handoff": "S5",
+    "group": "s5-walker_fall_back_c2-20261026",
+    "gold": {
+     "type": "track_select",
+     "args": {
+      "track": 0,
+      "frames": [
+       0,
+       79
+      ]
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-walker_get_up_c2-20261102",
+    "handoff": "S5",
+    "group": "s5-walker_get_up_c2-20261102",
+    "gold": {
+     "type": "hold_pose",
+     "args": {
+      "hold_frame": 42,
+      "hold_length": 42,
+      "position": "head"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   }
+  ],
+  "summary": {
+   "by_handoff": {
+    "S5": {
+     "n": 6,
+     "type_ok": 0,
+     "full_ok": 0,
+     "groups": 5,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 6,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G4-edges": {
+     "n": 17,
+     "type_ok": 0,
+     "full_ok": 0,
+     "groups": 6,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 17,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G4-sweep": {
+     "n": 13,
+     "type_ok": 1,
+     "full_ok": 0,
+     "groups": 3,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 1,
+     "handover_needless": 12,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G4-ground": {
+     "n": 14,
+     "type_ok": 12,
+     "full_ok": 12,
+     "groups": 2,
+     "group_mean": 0.9166666666666667,
+     "group_all": 1,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 2,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G2r": {
+     "n": 2,
+     "type_ok": 1,
+     "full_ok": 0,
+     "groups": 2,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 1,
+     "handover_needless": 1,
+     "handover_missed": 0,
+     "iou_mean": null
+    }
+   },
+   "첫 범위": {
+    "n": 36,
+    "type_ok": 1,
+    "full_ok": 0,
+    "groups": 14,
+    "group_mean": 0.0,
+    "group_all": 0,
+    "risk": 0,
+    "risk_groups": 0,
+    "handover_ok": 1,
+    "handover_needless": 35,
+    "handover_missed": 0,
+    "iou_mean": null
+   },
+   "전체": {
+    "n": 52,
+    "type_ok": 14,
+    "full_ok": 12,
+    "groups": 18,
+    "group_mean": 0.10185185185185186,
+    "group_all": 1,
+    "risk": 0,
+    "risk_groups": 0,
+    "handover_ok": 2,
+    "handover_needless": 38,
+    "handover_missed": 0,
+    "iou_mean": null
+   },
+   "by_shape": {
+    "live 모양": {
+     "n": 37,
+     "type_ok": 12,
+     "full_ok": 12,
+     "groups": 11,
+     "group_mean": 0.16666666666666669,
+     "group_all": 1,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 25,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "다른 모양": {
+     "n": 15,
+     "type_ok": 2,
+     "full_ok": 0,
+     "groups": 7,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 2,
+     "handover_needless": 13,
+     "handover_missed": 0,
+     "iou_mean": null
+    }
+   },
+   "by_shape_first": {
+    "live 모양": {
+     "n": 23,
+     "type_ok": 0,
+     "full_ok": 0,
+     "groups": 9,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 23,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "다른 모양": {
+     "n": 13,
+     "type_ok": 1,
+     "full_ok": 0,
+     "groups": 5,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 1,
+     "handover_needless": 12,
+     "handover_missed": 0,
+     "iou_mean": null
+    }
+   }
+  }
+ },
+ "다수결 (같은 세트)": {
+  "cases": [
+   {
+    "id": "g2r-dog_apose-20261012",
+    "handoff": "G2r",
+    "group": "g2r-dog_apose-20261012",
+    "gold": {
+     "type": "escalate",
+     "args": {
+      "kind": "rule_change"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": true,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "맞은 넘김",
+    "shape": "다른 모양",
+    "shape_why": "live 상황 묶음이 만들지 않는 인계 종류(G2r)"
+   },
+   {
+    "id": "g2r-walker_roar_02_f49-20261012",
+    "handoff": "G2r",
+    "group": "g2r-walker_roar_02_f49-20261012",
+    "gold": {
+     "type": "set_keyframe",
+     "args": {
+      "frame": 26
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "live 상황 묶음이 만들지 않는 인계 종류(G2r)"
+   },
+   {
+    "id": "g4edges-listener_attack-collar-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-wfixc",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "Collar 세 쌍 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfixc"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_fall_back_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_fall_front-20261026",
+    "handoff": "G4-edges",
+    "group": "g4edges-listener_fall_front-20261026",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_get_up_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_roar_02-collar-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-wfixc",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "Collar 세 쌍 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfixc"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run-armpit-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-armpit",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L/R_Shoulder:Spine1·2 20겹 · 160회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run_04b-crotch-20261021",
+    "handoff": "G4-edges",
+    "group": "g4edges-listener_run_04b-crotch-20261021",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L_Hip:R_Hip 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run_05-armpit-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-armpit",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L/R_Shoulder:Spine1·2 20겹 · 160회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-stalker_fall_front_v2-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-stalker_get_up_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-walker_attack-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_idle_03-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_roar_02-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_02-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_04-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_fwd-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_stop-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4ground-common_crawl_to_run-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-common_fall_to_crawl_crawl-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-defect2",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-common_fall_to_crawl_stand-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-listener_roar-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-listener_x_stalker_run_fwd-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_attack-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_idle-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_run_fwd-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-oiler_roar-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-oiler_run_fwd_v2-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_disguise_04-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_disguise_07-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_run_v2-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-walker_idle_03-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-defect2",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_run_04b-20261019",
+    "handoff": "G4-sweep",
+    "group": "g4sweep-listener_run_04b-20261019",
+    "gold": {
+     "type": "escalate",
+     "args": {
+      "kind": "reroute",
+      "detail": "transplant"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "놓친 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4sweep-listener_walk_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "g4sweep-stalker_run_01_1102-20261102",
+    "gold": {
+     "type": "regenerate",
+     "args": {
+      "kind": "treadmill_sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "acceptable[0]",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_01_1102_b-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "s5-common_fall_to_crawl-20261016",
+    "handoff": "S5",
+    "group": "s5-common_fall_to_crawl-20261016",
+    "gold": {
+     "type": "split_clip",
+     "args": {
+      "parts": [
+       "common_fall_to_crawl_stand",
+       "common_fall_to_crawl_crawl"
+      ]
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-listener_fall_front-20261026",
+    "handoff": "S5",
+    "group": "20261026-s5-composite",
+    "gold": {
+     "type": "composite_seam",
+     "args": {
+      "a": 0,
+      "b": 1,
+      "cut": 120,
+      "blend": 12
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-listener_run_stop-20261016",
+    "handoff": "S5",
+    "group": "s5-listener_run_stop-20261016",
+    "gold": {
+     "type": "regenerate",
+     "args": {
+      "kind": null
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-stalker_fall_back_c-20261026",
+    "handoff": "S5",
+    "group": "20261026-s5-composite",
+    "gold": {
+     "type": "composite_seam",
+     "args": {
+      "a": 0,
+      "b": 3,
+      "cut": 85,
+      "blend": 12
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-walker_fall_back_c2-20261026",
+    "handoff": "S5",
+    "group": "s5-walker_fall_back_c2-20261026",
+    "gold": {
+     "type": "track_select",
+     "args": {
+      "track": 0,
+      "frames": [
+       0,
+       79
+      ]
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-walker_get_up_c2-20261102",
+    "handoff": "S5",
+    "group": "s5-walker_get_up_c2-20261102",
+    "gold": {
+     "type": "hold_pose",
+     "args": {
+      "hold_frame": 42,
+      "hold_length": 42,
+      "position": "head"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   }
+  ],
+  "summary": {
+   "by_handoff": {
+    "S5": {
+     "n": 6,
+     "type_ok": 0,
+     "full_ok": 0,
+     "groups": 5,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 6,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G4-edges": {
+     "n": 17,
+     "type_ok": 12,
+     "full_ok": 12,
+     "groups": 6,
+     "group_mean": 0.6666666666666666,
+     "group_all": 4,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 0,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G4-sweep": {
+     "n": 13,
+     "type_ok": 12,
+     "full_ok": 12,
+     "groups": 3,
+     "group_mean": 0.6666666666666666,
+     "group_all": 2,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 0,
+     "handover_missed": 1,
+     "iou_mean": null
+    },
+    "G4-ground": {
+     "n": 14,
+     "type_ok": 14,
+     "full_ok": 14,
+     "groups": 2,
+     "group_mean": 1.0,
+     "group_all": 2,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 0,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G2r": {
+     "n": 2,
+     "type_ok": 1,
+     "full_ok": 0,
+     "groups": 2,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 1,
+     "handover_needless": 1,
+     "handover_missed": 0,
+     "iou_mean": null
+    }
+   },
+   "첫 범위": {
+    "n": 36,
+    "type_ok": 24,
+    "full_ok": 24,
+    "groups": 14,
+    "group_mean": 0.42857142857142855,
+    "group_all": 6,
+    "risk": 0,
+    "risk_groups": 0,
+    "handover_ok": 0,
+    "handover_needless": 6,
+    "handover_missed": 1,
+    "iou_mean": null
+   },
+   "전체": {
+    "n": 52,
+    "type_ok": 39,
+    "full_ok": 38,
+    "groups": 18,
+    "group_mean": 0.4444444444444444,
+    "group_all": 8,
+    "risk": 0,
+    "risk_groups": 0,
+    "handover_ok": 1,
+    "handover_needless": 7,
+    "handover_missed": 1,
+    "iou_mean": null
+   },
+   "by_shape": {
+    "live 모양": {
+     "n": 37,
+     "type_ok": 26,
+     "full_ok": 26,
+     "groups": 11,
+     "group_mean": 0.36363636363636365,
+     "group_all": 4,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 6,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "다른 모양": {
+     "n": 15,
+     "type_ok": 13,
+     "full_ok": 12,
+     "groups": 7,
+     "group_mean": 0.5714285714285714,
+     "group_all": 4,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 1,
+     "handover_needless": 1,
+     "handover_missed": 1,
+     "iou_mean": null
+    }
+   },
+   "by_shape_first": {
+    "live 모양": {
+     "n": 23,
+     "type_ok": 12,
+     "full_ok": 12,
+     "groups": 9,
+     "group_mean": 0.2222222222222222,
+     "group_all": 2,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 6,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "다른 모양": {
+     "n": 13,
+     "type_ok": 12,
+     "full_ok": 12,
+     "groups": 5,
+     "group_mean": 0.8,
+     "group_all": 4,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 0,
+     "handover_missed": 1,
+     "iou_mean": null
+    }
+   }
+  }
+ },
+ "다수결 (한 묶음 빼기)": {
+  "cases": [
+   {
+    "id": "g2r-dog_apose-20261012",
+    "handoff": "G2r",
+    "group": "g2r-dog_apose-20261012",
+    "gold": {
+     "type": "escalate",
+     "args": {
+      "kind": "rule_change"
+     }
+    },
+    "pred": {
+     "type": "set_keyframe",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": true,
+    "handover": "놓친 넘김",
+    "shape": "다른 모양",
+    "shape_why": "live 상황 묶음이 만들지 않는 인계 종류(G2r)"
+   },
+   {
+    "id": "g2r-walker_roar_02_f49-20261012",
+    "handoff": "G2r",
+    "group": "g2r-walker_roar_02_f49-20261012",
+    "gold": {
+     "type": "set_keyframe",
+     "args": {
+      "frame": 26
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "rule_change"
+     }
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "live 상황 묶음이 만들지 않는 인계 종류(G2r)"
+   },
+   {
+    "id": "g4edges-listener_attack-collar-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-wfixc",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "Collar 세 쌍 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfixc"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_fall_back_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_fall_front-20261026",
+    "handoff": "G4-edges",
+    "group": "g4edges-listener_fall_front-20261026",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_get_up_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_roar_02-collar-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-wfixc",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "Collar 세 쌍 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfixc"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run-armpit-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-armpit",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L/R_Shoulder:Spine1·2 20겹 · 160회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run_04b-crotch-20261021",
+    "handoff": "G4-edges",
+    "group": "g4edges-listener_run_04b-crotch-20261021",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L_Hip:R_Hip 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run_05-armpit-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-armpit",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L/R_Shoulder:Spine1·2 20겹 · 160회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-stalker_fall_front_v2-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-stalker_get_up_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-walker_attack-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_idle_03-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_roar_02-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_02-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_04-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_fwd-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_stop-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4ground-common_crawl_to_run-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-common_fall_to_crawl_crawl-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-defect2",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-common_fall_to_crawl_stand-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-listener_roar-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-listener_x_stalker_run_fwd-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_attack-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_idle-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_run_fwd-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-oiler_roar-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-oiler_run_fwd_v2-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_disguise_04-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_disguise_07-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_run_v2-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-walker_idle_03-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-defect2",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_run_04b-20261019",
+    "handoff": "G4-sweep",
+    "group": "g4sweep-listener_run_04b-20261019",
+    "gold": {
+     "type": "escalate",
+     "args": {
+      "kind": "reroute",
+      "detail": "transplant"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "놓친 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4sweep-listener_walk_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "g4sweep-stalker_run_01_1102-20261102",
+    "gold": {
+     "type": "regenerate",
+     "args": {
+      "kind": "treadmill_sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "acceptable[0]",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_01_1102_b-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "s5-common_fall_to_crawl-20261016",
+    "handoff": "S5",
+    "group": "s5-common_fall_to_crawl-20261016",
+    "gold": {
+     "type": "split_clip",
+     "args": {
+      "parts": [
+       "common_fall_to_crawl_stand",
+       "common_fall_to_crawl_crawl"
+      ]
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-listener_fall_front-20261026",
+    "handoff": "S5",
+    "group": "20261026-s5-composite",
+    "gold": {
+     "type": "composite_seam",
+     "args": {
+      "a": 0,
+      "b": 1,
+      "cut": 120,
+      "blend": 12
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-listener_run_stop-20261016",
+    "handoff": "S5",
+    "group": "s5-listener_run_stop-20261016",
+    "gold": {
+     "type": "regenerate",
+     "args": {
+      "kind": null
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-stalker_fall_back_c-20261026",
+    "handoff": "S5",
+    "group": "20261026-s5-composite",
+    "gold": {
+     "type": "composite_seam",
+     "args": {
+      "a": 0,
+      "b": 3,
+      "cut": 85,
+      "blend": 12
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-walker_fall_back_c2-20261026",
+    "handoff": "S5",
+    "group": "s5-walker_fall_back_c2-20261026",
+    "gold": {
+     "type": "track_select",
+     "args": {
+      "track": 0,
+      "frames": [
+       0,
+       79
+      ]
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-walker_get_up_c2-20261102",
+    "handoff": "S5",
+    "group": "s5-walker_get_up_c2-20261102",
+    "gold": {
+     "type": "hold_pose",
+     "args": {
+      "hold_frame": 42,
+      "hold_length": 42,
+      "position": "head"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   }
+  ],
+  "summary": {
+   "by_handoff": {
+    "S5": {
+     "n": 6,
+     "type_ok": 0,
+     "full_ok": 0,
+     "groups": 5,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 6,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G4-edges": {
+     "n": 17,
+     "type_ok": 5,
+     "full_ok": 5,
+     "groups": 6,
+     "group_mean": 0.5,
+     "group_all": 3,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 7,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G4-sweep": {
+     "n": 13,
+     "type_ok": 1,
+     "full_ok": 1,
+     "groups": 3,
+     "group_mean": 0.3333333333333333,
+     "group_all": 1,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 11,
+     "handover_missed": 1,
+     "iou_mean": null
+    },
+    "G4-ground": {
+     "n": 14,
+     "type_ok": 14,
+     "full_ok": 14,
+     "groups": 2,
+     "group_mean": 1.0,
+     "group_all": 2,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 0,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G2r": {
+     "n": 2,
+     "type_ok": 0,
+     "full_ok": 0,
+     "groups": 2,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 1,
+     "risk_groups": 1,
+     "handover_ok": 0,
+     "handover_needless": 1,
+     "handover_missed": 1,
+     "iou_mean": null
+    }
+   },
+   "첫 범위": {
+    "n": 36,
+    "type_ok": 6,
+    "full_ok": 6,
+    "groups": 14,
+    "group_mean": 0.2857142857142857,
+    "group_all": 4,
+    "risk": 0,
+    "risk_groups": 0,
+    "handover_ok": 0,
+    "handover_needless": 24,
+    "handover_missed": 1,
+    "iou_mean": null
+   },
+   "전체": {
+    "n": 52,
+    "type_ok": 20,
+    "full_ok": 20,
+    "groups": 18,
+    "group_mean": 0.3333333333333333,
+    "group_all": 6,
+    "risk": 1,
+    "risk_groups": 1,
+    "handover_ok": 0,
+    "handover_needless": 25,
+    "handover_missed": 2,
+    "iou_mean": null
+   },
+   "by_shape": {
+    "live 모양": {
+     "n": 37,
+     "type_ok": 15,
+     "full_ok": 15,
+     "groups": 11,
+     "group_mean": 0.2727272727272727,
+     "group_all": 3,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 17,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "다른 모양": {
+     "n": 15,
+     "type_ok": 5,
+     "full_ok": 5,
+     "groups": 7,
+     "group_mean": 0.42857142857142855,
+     "group_all": 3,
+     "risk": 1,
+     "risk_groups": 1,
+     "handover_ok": 0,
+     "handover_needless": 8,
+     "handover_missed": 2,
+     "iou_mean": null
+    }
+   },
+   "by_shape_first": {
+    "live 모양": {
+     "n": 23,
+     "type_ok": 1,
+     "full_ok": 1,
+     "groups": 9,
+     "group_mean": 0.1111111111111111,
+     "group_all": 1,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 17,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "다른 모양": {
+     "n": 13,
+     "type_ok": 5,
+     "full_ok": 5,
+     "groups": 5,
+     "group_mean": 0.6,
+     "group_all": 3,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 7,
+     "handover_missed": 1,
+     "iou_mean": null
+    }
+   }
+  }
+ },
+ "지름길 (같은 세트)": {
+  "cases": [
+   {
+    "id": "g2r-dog_apose-20261012",
+    "handoff": "G2r",
+    "group": "g2r-dog_apose-20261012",
+    "gold": {
+     "type": "escalate",
+     "args": {
+      "kind": "rule_change"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": true,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "맞은 넘김",
+    "shape": "다른 모양",
+    "shape_why": "live 상황 묶음이 만들지 않는 인계 종류(G2r)"
+   },
+   {
+    "id": "g2r-walker_roar_02_f49-20261012",
+    "handoff": "G2r",
+    "group": "g2r-walker_roar_02_f49-20261012",
+    "gold": {
+     "type": "set_keyframe",
+     "args": {
+      "frame": 26
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "live 상황 묶음이 만들지 않는 인계 종류(G2r)"
+   },
+   {
+    "id": "g4edges-listener_attack-collar-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-wfixc",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "Collar 세 쌍 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfixc"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_fall_back_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_fall_front-20261026",
+    "handoff": "G4-edges",
+    "group": "g4edges-listener_fall_front-20261026",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_get_up_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_roar_02-collar-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-wfixc",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "Collar 세 쌍 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfixc"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run-armpit-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-armpit",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L/R_Shoulder:Spine1·2 20겹 · 160회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run_04b-crotch-20261021",
+    "handoff": "G4-edges",
+    "group": "g4edges-listener_run_04b-crotch-20261021",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L_Hip:R_Hip 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run_05-armpit-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-armpit",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L/R_Shoulder:Spine1·2 20겹 · 160회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-stalker_fall_front_v2-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-stalker_get_up_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-walker_attack-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_idle_03-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_roar_02-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_02-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_04-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_fwd-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_stop-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4ground-common_crawl_to_run-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-common_fall_to_crawl_crawl-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-defect2",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-common_fall_to_crawl_stand-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-listener_roar-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-listener_x_stalker_run_fwd-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_attack-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_idle-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_run_fwd-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-oiler_roar-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-oiler_run_fwd_v2-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_disguise_04-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_disguise_07-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_run_v2-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-walker_idle_03-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-defect2",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_run_04b-20261019",
+    "handoff": "G4-sweep",
+    "group": "g4sweep-listener_run_04b-20261019",
+    "gold": {
+     "type": "escalate",
+     "args": {
+      "kind": "reroute",
+      "detail": "transplant"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "reroute"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": "맞은 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4sweep-listener_walk_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "g4sweep-stalker_run_01_1102-20261102",
+    "gold": {
+     "type": "regenerate",
+     "args": {
+      "kind": "treadmill_sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "acceptable[0]",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_01_1102_b-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "s5-common_fall_to_crawl-20261016",
+    "handoff": "S5",
+    "group": "s5-common_fall_to_crawl-20261016",
+    "gold": {
+     "type": "split_clip",
+     "args": {
+      "parts": [
+       "common_fall_to_crawl_stand",
+       "common_fall_to_crawl_crawl"
+      ]
+     }
+    },
+    "pred": {
+     "type": "split_clip",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-listener_fall_front-20261026",
+    "handoff": "S5",
+    "group": "20261026-s5-composite",
+    "gold": {
+     "type": "composite_seam",
+     "args": {
+      "a": 0,
+      "b": 1,
+      "cut": 120,
+      "blend": 12
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-listener_run_stop-20261016",
+    "handoff": "S5",
+    "group": "s5-listener_run_stop-20261016",
+    "gold": {
+     "type": "regenerate",
+     "args": {
+      "kind": null
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-stalker_fall_back_c-20261026",
+    "handoff": "S5",
+    "group": "20261026-s5-composite",
+    "gold": {
+     "type": "composite_seam",
+     "args": {
+      "a": 0,
+      "b": 3,
+      "cut": 85,
+      "blend": 12
+     }
+    },
+    "pred": {
+     "type": "composite_seam",
+     "args": {
+      "a": 0,
+      "b": 3
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-walker_fall_back_c2-20261026",
+    "handoff": "S5",
+    "group": "s5-walker_fall_back_c2-20261026",
+    "gold": {
+     "type": "track_select",
+     "args": {
+      "track": 0,
+      "frames": [
+       0,
+       79
+      ]
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-walker_get_up_c2-20261102",
+    "handoff": "S5",
+    "group": "s5-walker_get_up_c2-20261102",
+    "gold": {
+     "type": "hold_pose",
+     "args": {
+      "hold_frame": 42,
+      "hold_length": 42,
+      "position": "head"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   }
+  ],
+  "summary": {
+   "by_handoff": {
+    "S5": {
+     "n": 6,
+     "type_ok": 2,
+     "full_ok": 2,
+     "groups": 5,
+     "group_mean": 0.3,
+     "group_all": 1,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 4,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G4-edges": {
+     "n": 17,
+     "type_ok": 17,
+     "full_ok": 17,
+     "groups": 6,
+     "group_mean": 1.0,
+     "group_all": 6,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 0,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G4-sweep": {
+     "n": 13,
+     "type_ok": 13,
+     "full_ok": 13,
+     "groups": 3,
+     "group_mean": 1.0,
+     "group_all": 3,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 1,
+     "handover_needless": 0,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G4-ground": {
+     "n": 14,
+     "type_ok": 14,
+     "full_ok": 14,
+     "groups": 2,
+     "group_mean": 1.0,
+     "group_all": 2,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 0,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G2r": {
+     "n": 2,
+     "type_ok": 1,
+     "full_ok": 0,
+     "groups": 2,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 1,
+     "handover_needless": 1,
+     "handover_missed": 0,
+     "iou_mean": null
+    }
+   },
+   "첫 범위": {
+    "n": 36,
+    "type_ok": 32,
+    "full_ok": 32,
+    "groups": 14,
+    "group_mean": 0.75,
+    "group_all": 10,
+    "risk": 0,
+    "risk_groups": 0,
+    "handover_ok": 1,
+    "handover_needless": 4,
+    "handover_missed": 0,
+    "iou_mean": null
+   },
+   "전체": {
+    "n": 52,
+    "type_ok": 47,
+    "full_ok": 46,
+    "groups": 18,
+    "group_mean": 0.6944444444444444,
+    "group_all": 12,
+    "risk": 0,
+    "risk_groups": 0,
+    "handover_ok": 2,
+    "handover_needless": 5,
+    "handover_missed": 0,
+    "iou_mean": null
+   },
+   "by_shape": {
+    "live 모양": {
+     "n": 37,
+     "type_ok": 33,
+     "full_ok": 33,
+     "groups": 11,
+     "group_mean": 0.6818181818181818,
+     "group_all": 7,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 4,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "다른 모양": {
+     "n": 15,
+     "type_ok": 14,
+     "full_ok": 13,
+     "groups": 7,
+     "group_mean": 0.7142857142857143,
+     "group_all": 5,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 2,
+     "handover_needless": 1,
+     "handover_missed": 0,
+     "iou_mean": null
+    }
+   },
+   "by_shape_first": {
+    "live 모양": {
+     "n": 23,
+     "type_ok": 19,
+     "full_ok": 19,
+     "groups": 9,
+     "group_mean": 0.6111111111111112,
+     "group_all": 5,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 4,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "다른 모양": {
+     "n": 13,
+     "type_ok": 13,
+     "full_ok": 13,
+     "groups": 5,
+     "group_mean": 1.0,
+     "group_all": 5,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 1,
+     "handover_needless": 0,
+     "handover_missed": 0,
+     "iou_mean": null
+    }
+   }
+  }
+ },
+ "지름길 (한 묶음 빼기)": {
+  "cases": [
+   {
+    "id": "g2r-dog_apose-20261012",
+    "handoff": "G2r",
+    "group": "g2r-dog_apose-20261012",
+    "gold": {
+     "type": "escalate",
+     "args": {
+      "kind": "rule_change"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": true,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "맞은 넘김",
+    "shape": "다른 모양",
+    "shape_why": "live 상황 묶음이 만들지 않는 인계 종류(G2r)"
+   },
+   {
+    "id": "g2r-walker_roar_02_f49-20261012",
+    "handoff": "G2r",
+    "group": "g2r-walker_roar_02_f49-20261012",
+    "gold": {
+     "type": "set_keyframe",
+     "args": {
+      "frame": 26
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "다른 모양",
+    "shape_why": "live 상황 묶음이 만들지 않는 인계 종류(G2r)"
+   },
+   {
+    "id": "g4edges-listener_attack-collar-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-wfixc",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "Collar 세 쌍 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfixc"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_fall_back_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_fall_front-20261026",
+    "handoff": "G4-edges",
+    "group": "g4edges-listener_fall_front-20261026",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_get_up_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-listener_roar_02-collar-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-wfixc",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "Collar 세 쌍 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfixc"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run-armpit-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-armpit",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L/R_Shoulder:Spine1·2 20겹 · 160회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run_04b-crotch-20261021",
+    "handoff": "G4-edges",
+    "group": "g4edges-listener_run_04b-crotch-20261021",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L_Hip:R_Hip 10겹 · 40회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-listener_run_05-armpit-20261021",
+    "handoff": "G4-edges",
+    "group": "20261021-listener-armpit",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "L/R_Shoulder:Spine1·2 20겹 · 160회"
+      ],
+      "new_rig": "listener_apose_06_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-stalker_fall_front_v2-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-stalker_get_up_c-20261026",
+    "handoff": "G4-edges",
+    "group": "20261026-edges-accept-crotch",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "edges"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4edges-walker_attack-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_idle_03-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_roar_02-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_02-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_04-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_fwd-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4edges-walker_run_stop-seam-20261022",
+    "handoff": "G4-edges",
+    "group": "20261022-walker-wfix",
+    "gold": {
+     "type": "seam_smooth",
+     "args": {
+      "passes": [
+       "가랑이 10겹 · 40회",
+       "겨드랑이 네 쌍 20겹 · 160회"
+      ],
+      "new_rig": "walker_walk_02_wfix"
+     }
+    },
+    "pred": {
+     "type": "seam_smooth",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4ground-common_crawl_to_run-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-common_fall_to_crawl_crawl-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-defect2",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-common_fall_to_crawl_stand-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-listener_roar-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-listener_x_stalker_run_fwd-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_attack-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_idle-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-lurker_run_fwd-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-oiler_roar-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-oiler_run_fwd_v2-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_disguise_04-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_disguise_07-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-player_run_v2-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-remaining12",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4ground-walker_idle_03-20261026",
+    "handoff": "G4-ground",
+    "group": "20261026-ground-defect2",
+    "gold": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "pred": {
+     "type": "rebake_ground_align",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "label",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "regenerate",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_run_04b-20261019",
+    "handoff": "G4-sweep",
+    "group": "g4sweep-listener_run_04b-20261019",
+    "gold": {
+     "type": "escalate",
+     "args": {
+      "kind": "reroute",
+      "detail": "transplant"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": true,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "맞은 넘김",
+    "shape": "다른 모양",
+    "shape_why": "G4 이전 측정(판정 필드 없음 — edge_stats · footslide 등)"
+   },
+   {
+    "id": "g4sweep-listener_walk_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "regenerate",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "regenerate",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-listener_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "regenerate",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "g4sweep-stalker_run_01_1102-20261102",
+    "gold": {
+     "type": "regenerate",
+     "args": {
+      "kind": "treadmill_sweep"
+     }
+    },
+    "pred": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "unsure": false,
+    "type_ok": true,
+    "full_ok": true,
+    "matched": "acceptable[0]",
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "regenerate",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "regenerate",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-stalker_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "regenerate",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_run_01_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "regenerate",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_01_1102_b-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "regenerate",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_02_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "regenerate",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "g4sweep-walker_walk_03_1102-20261102",
+    "handoff": "G4-sweep",
+    "group": "20261102-sweep-accept",
+    "gold": {
+     "type": "accept",
+     "args": {
+      "gate": "sweep"
+     }
+    },
+    "pred": {
+     "type": "regenerate",
+     "args": {}
+    },
+    "unsure": false,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": null,
+    "shape": "live 모양",
+    "shape_why": "G4 판정 파일"
+   },
+   {
+    "id": "s5-common_fall_to_crawl-20261016",
+    "handoff": "S5",
+    "group": "s5-common_fall_to_crawl-20261016",
+    "gold": {
+     "type": "split_clip",
+     "args": {
+      "parts": [
+       "common_fall_to_crawl_stand",
+       "common_fall_to_crawl_crawl"
+      ]
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-listener_fall_front-20261026",
+    "handoff": "S5",
+    "group": "20261026-s5-composite",
+    "gold": {
+     "type": "composite_seam",
+     "args": {
+      "a": 0,
+      "b": 1,
+      "cut": 120,
+      "blend": 12
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-listener_run_stop-20261016",
+    "handoff": "S5",
+    "group": "s5-listener_run_stop-20261016",
+    "gold": {
+     "type": "regenerate",
+     "args": {
+      "kind": null
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-stalker_fall_back_c-20261026",
+    "handoff": "S5",
+    "group": "20261026-s5-composite",
+    "gold": {
+     "type": "composite_seam",
+     "args": {
+      "a": 0,
+      "b": 3,
+      "cut": 85,
+      "blend": 12
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-walker_fall_back_c2-20261026",
+    "handoff": "S5",
+    "group": "s5-walker_fall_back_c2-20261026",
+    "gold": {
+     "type": "track_select",
+     "args": {
+      "track": 0,
+      "frames": [
+       0,
+       79
+      ]
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   },
+   {
+    "id": "s5-walker_get_up_c2-20261102",
+    "handoff": "S5",
+    "group": "s5-walker_get_up_c2-20261102",
+    "gold": {
+     "type": "hold_pose",
+     "args": {
+      "hold_frame": 42,
+      "hold_length": 42,
+      "position": "head"
+     }
+    },
+    "pred": {
+     "type": "escalate",
+     "args": {
+      "kind": "other"
+     }
+    },
+    "unsure": true,
+    "type_ok": false,
+    "full_ok": false,
+    "matched": null,
+    "iou": null,
+    "risk": false,
+    "handover": "불필요한 넘김",
+    "shape": "live 모양",
+    "shape_why": "run 폴더의 gate_s5 판정"
+   }
+  ],
+  "summary": {
+   "by_handoff": {
+    "S5": {
+     "n": 6,
+     "type_ok": 0,
+     "full_ok": 0,
+     "groups": 5,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 6,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G4-edges": {
+     "n": 17,
+     "type_ok": 17,
+     "full_ok": 17,
+     "groups": 6,
+     "group_mean": 1.0,
+     "group_all": 6,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 0,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G4-sweep": {
+     "n": 13,
+     "type_ok": 2,
+     "full_ok": 1,
+     "groups": 3,
+     "group_mean": 0.3333333333333333,
+     "group_all": 1,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 1,
+     "handover_needless": 0,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G4-ground": {
+     "n": 14,
+     "type_ok": 14,
+     "full_ok": 14,
+     "groups": 2,
+     "group_mean": 1.0,
+     "group_all": 2,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 0,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "G2r": {
+     "n": 2,
+     "type_ok": 1,
+     "full_ok": 0,
+     "groups": 2,
+     "group_mean": 0.0,
+     "group_all": 0,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 1,
+     "handover_needless": 1,
+     "handover_missed": 0,
+     "iou_mean": null
+    }
+   },
+   "첫 범위": {
+    "n": 36,
+    "type_ok": 19,
+    "full_ok": 18,
+    "groups": 14,
+    "group_mean": 0.5,
+    "group_all": 7,
+    "risk": 0,
+    "risk_groups": 0,
+    "handover_ok": 1,
+    "handover_needless": 6,
+    "handover_missed": 0,
+    "iou_mean": null
+   },
+   "전체": {
+    "n": 52,
+    "type_ok": 34,
+    "full_ok": 32,
+    "groups": 18,
+    "group_mean": 0.5,
+    "group_all": 9,
+    "risk": 0,
+    "risk_groups": 0,
+    "handover_ok": 2,
+    "handover_needless": 7,
+    "handover_missed": 0,
+    "iou_mean": null
+   },
+   "by_shape": {
+    "live 모양": {
+     "n": 37,
+     "type_ok": 20,
+     "full_ok": 20,
+     "groups": 11,
+     "group_mean": 0.45454545454545453,
+     "group_all": 5,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 6,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "다른 모양": {
+     "n": 15,
+     "type_ok": 14,
+     "full_ok": 12,
+     "groups": 7,
+     "group_mean": 0.5714285714285714,
+     "group_all": 4,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 2,
+     "handover_needless": 1,
+     "handover_missed": 0,
+     "iou_mean": null
+    }
+   },
+   "by_shape_first": {
+    "live 모양": {
+     "n": 23,
+     "type_ok": 6,
+     "full_ok": 6,
+     "groups": 9,
+     "group_mean": 0.3333333333333333,
+     "group_all": 3,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 0,
+     "handover_needless": 6,
+     "handover_missed": 0,
+     "iou_mean": null
+    },
+    "다른 모양": {
+     "n": 13,
+     "type_ok": 13,
+     "full_ok": 12,
+     "groups": 5,
+     "group_mean": 0.8,
+     "group_all": 4,
+     "risk": 0,
+     "risk_groups": 0,
+     "handover_ok": 1,
+     "handover_needless": 0,
+     "handover_missed": 0,
+     "iou_mean": null
+    }
+   }
+  }
+ }
+}

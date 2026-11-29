@@ -13,6 +13,9 @@ PROJECT_STATUS 줄 번호는 인용 문구가 그 줄에 있는지 확인한 뒤
 import argparse, json, os, glob, re, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from handoff.situation import s5_situation, g4_situation as _g4_situation   # live 상황 묶음과 같은 함수 (2026-11-29~)
+
 ap = argparse.ArgumentParser(description="인계 결정 평가 세트 생성")
 ap.add_argument("--data-root", default=os.environ.get("HANDOFF_DATA_ROOT"), help="데이터 루트 (맥 미러 ~/data)")
 ap.add_argument("--review-root", default=os.environ.get("HANDOFF_REVIEW_ROOT"), help="검토 산출물 폴더")
@@ -59,12 +62,7 @@ def mtime(root, path):
 
 def g4_situation(path):
     d = load("review", path)
-    parts = {}
-    for k in ("edges", "sweep", "ground"):
-        if isinstance(d.get(k), dict):
-            parts[k] = {kk: vv for kk, vv in d[k].items()}
-    return {"verdict": d["verdict"], "parts": parts, "frames": d.get("frames"), "g4_version": d.get("version"),
-            "source": {"root": "review", "path": path}}, d
+    return _g4_situation(d, {"root": "review", "path": path}), d
 
 def g4_outcome(path, gate):
     d = load("review", path)
@@ -112,16 +110,9 @@ def label(**kw):
 # ---------------------------------------------------------------- S5 (run 폴더 6건)
 def s5_given(run, name, date, character):
     g = load("data", f"runs/{run}/gates/gate_s5_try1.json")
-    m = g["metrics"]
-    sit = {"verdict": g["verdict"],
-           "metrics": {k: m[k] for k in ("tracks", "chosen", "chosen_frames", "frames_expected", "coverage", "gaps")},
-           "reasons": g["reasons"], "warnings": g["warnings"],
-           "source": {"root": "data", "path": f"runs/{run}/gates/gate_s5_try1.json"}}
     st = f"04_wham/{name}_masked/stitch.json"
-    if os.path.exists(P("data", st)):
-        s = load("data", st)
-        sit["stitch"] = {"stitched": s.get("stitched"), "reason": s.get("reason"), "seams": s.get("seams"),
-                         "source": {"root": "data", "path": st}}
+    sit = s5_situation(g, f"runs/{run}/gates/gate_s5_try1.json",
+                       load("data", st) if os.path.exists(P("data", st)) else None, st)
     ins = [inp("gate_json", "data", f"runs/{run}/gates/gate_s5_try1.json"),
            inp("attempts", "data", f"runs/{run}/attempts.json"),
            inp("masked_clip", "data", f"02_sam2/{name}/{name}_masked.mp4"),
