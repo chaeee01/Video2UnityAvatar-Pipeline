@@ -1,0 +1,36 @@
+{
+ "schema": "handoff_decision/1",
+ "id": "g4edges-listener_get_up_c-20261026",
+ "date": "2026-10-26",
+ "clip": "listener_get_up_c",
+ "character": "listener",
+ "delivered_as": "get_up",
+ "handoff": "G4-edges",
+ "situation": {
+  "verdict": "CHECK",
+  "metrics": {"max10": 105, "longest": 0.1369},
+  "reasons": ["0.10 초과 105 > 10", "최장 0.137 > 0.11"],
+  "source": {"root": "review", "path": "review_1026/05_bake/listener/g4/g4_listener_get_up_c.json"}
+ },
+ "inputs": [
+  {"kind": "g4_json", "root": "review", "path": "review_1026/05_bake/listener/g4/g4_listener_get_up_c.json"},
+  {"kind": "playback_frames", "root": "data", "path": "06_rig/listener_apose_06_wfixc/motions/listener_get_up_c/_playback/"},
+  {"kind": "playback_frames_side", "root": "data", "path": "06_rig/listener_apose_06_wfixc/motions/listener_get_up_c/_playback_side/"},
+  {"kind": "blend", "root": "data", "path": "06_rig/listener_apose_06_wfixc/motions/listener_get_up_c/animated.blend"}
+ ],
+ "action": {"type": "accept", "args": {"gate": "edges"}},
+ "reason": "가랑이 막과 같은 유형, 게임 카메라 거리 허용",
+ "reason_missing": null,
+ "decided_by": "human",
+ "approval": null,
+ "outcome": {
+  "verdict": "ACCEPTED",
+  "source": {"root": "review", "path": "review_1026/12_g4_final98/listener/g4_get_up.json"}
+ },
+ "rule_solvable": false,
+ "evidence": [
+  {"root": "data", "path": "06_rig/listener/clip_roles.json", "key": "clips.get_up.accepted[0]"},
+  {"doc": "docs/PROJECT_STATUS.md", "line": 955}
+ ],
+ "redactions": []
+}
