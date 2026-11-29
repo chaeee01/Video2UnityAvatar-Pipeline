@@ -22,7 +22,7 @@ ROOT = REPO / "eval" / "handoff"
 SCHEMA = json.loads((ROOT / "schema.json").read_text())
 KNOWN = {"$schema", "$id", "title", "type", "const", "enum", "pattern", "required", "properties",
          "additionalProperties", "items"}
-TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
+TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None), "integer": int}
 
 # 결정 뒤에 생기는 파일 — given.inputs 에 있으면 정답이 새어 나간다
 OUTCOME_PATTERNS = [r"track_select\.json$", r"blend_seam\.json$", r"clip_roles\.json", r"/g4_after/",
@@ -168,7 +168,21 @@ def main():
             if not caught:
                 print(f"FAIL 자체 시험 — '{what}' 를 잡지 못했다")
                 n_bad += 1
-    print(f"{len(files)}건 검사 · 불합격 {n_bad}")
+    # 결정 묶음 — size 가 실제 구성원 수와 같고, 둘 이상이면 근거가 있어야 한다
+    groups = {}
+    for f in files:
+        c = json.loads(f.read_text())
+        dg = c["label"]["decision_group"]
+        groups.setdefault(dg["id"], []).append((f.name, dg))
+    for gid, mem in groups.items():
+        sizes = {dg["size"] for _, dg in mem}
+        if sizes != {len(mem)}:
+            print(f"FAIL 묶음 {gid}: size {sorted(sizes)} != 구성원 {len(mem)}")
+            n_bad += 1
+        if len(mem) > 1 and not all(dg["evidence"] for _, dg in mem):
+            print(f"FAIL 묶음 {gid}: 둘 이상 묶었는데 근거(evidence)가 없다")
+            n_bad += 1
+    print(f"{len(files)}건 검사 · 묶음 {len(groups)} · 불합격 {n_bad}")
     return 0 if n_bad == 0 else 1
 
 

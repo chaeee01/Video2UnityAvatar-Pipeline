@@ -33,10 +33,41 @@
     "kind": "playback_frames",
     "root": "data",
     "path": "06_rig/walker_walk_02/motions/walker_run_fwd/_playback/",
-    "exists": true
+    "exists": true,
+    "rig": "walker_walk_02"
    }
   ],
-  "inputs_checked": "2026-11-29"
+  "inputs_checked": "2026-11-29",
+  "context": {
+   "rig": "walker_walk_02",
+   "rig_source": "구운 blend 경로의 리그 폴더",
+   "rig_repairs": {
+    "part_constraint": {
+     "islands": 17,
+     "verts": 4379
+    },
+    "seam_smooth": [],
+    "bfs_weld": null,
+    "source": {
+     "root": "data",
+     "path": "06_rig/walker_walk_02/transferred_params.json"
+    }
+   },
+   "rig_history": [
+    {
+     "rig": "walker_walk_02",
+     "adopted": "2026-10-12 11:01:43",
+     "source": {
+      "root": "data",
+      "path": "06_rig/walker/character_prev_walk02_20261022.json"
+     }
+    }
+   ],
+   "role": null,
+   "role_note": "G4 이전 측정 파일 — 역할 기록 없음",
+   "ground_align": null,
+   "ground_align_note": "바닥 정렬 기능(10/26) 전 — 해당 없음"
+  }
  },
  "label": {
   "delivered_as": null,
@@ -79,7 +110,30 @@
     "note": "c10arm20 측정의 리그 = 채택 walker_walk_02_wfix (transferred.blend sha256 일치, 2026-11-29 확인)"
    }
   ],
-  "redactions": []
+  "redactions": [],
+  "decision_group": {
+   "id": "20261022-walker-wfix",
+   "size": 7,
+   "evidence": [
+    {
+     "doc": "docs/PROJECT_STATUS.md",
+     "line": 929
+    }
+   ]
+  },
+  "context_after": {
+   "rig_history": [
+    {
+     "rig": "walker_walk_02_wfix",
+     "adopted": "2026-10-22 12:04:08",
+     "source": {
+      "root": "data",
+      "path": "06_rig/walker/character_prev_v1_20261106.json"
+     }
+    }
+   ],
+   "note": "판정 파일 시각 뒤의 리그 변경 — 결정 시점에는 없던 정보"
+  }
  },
  "schema": "handoff_decision/2",
  "set": "main"

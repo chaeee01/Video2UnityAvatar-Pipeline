@@ -105,7 +105,7 @@ def add(c, heldout=False):
 def label(**kw):
     base = {"delivered_as": None, "action": None, "acceptable": None, "reason": None, "reason_missing": None,
             "decided_by": HUMAN, "approval": None, "outcome": None, "rule_solvable": False, "rule_id": None,
-            "evidence": [], "redactions": []}
+            "evidence": [], "redactions": [], "decision_group": None, "context_after": None}
     base.update(kw)
     return base
 
@@ -342,23 +342,31 @@ def edge_out(path):
     return {"verdict": None, "metrics": {"max10": d["max10"], "longest": d["longest"]},
             "source": {"root": "review", "path": path}}
 
-seam_args_l = {"passes": ["L_Hip:R_Hip 10겹 · 40회", "L/R_Shoulder:Spine1·2 20겹 · 160회"], "new_rig": "listener_apose_06_wfix"}
+# listener 격리 9편의 "고치기 전" 측정(04_isolated/*_old.json)은 리그 교체(10/21 19:04) 뒤에 다시 잰 것이다 — 결정 시점 파일이 아니다
 for f in sorted(glob.glob(P("review", "review_1021/04_isolated/*_old.json"))):
     n = os.path.basename(f)[:-9]
-    rel = f"review_1021/04_isolated/{n}_old.json"
-    sit, d = edge_sit(rel)
-    if not (sit["metrics"]["max10"] > 10 or sit["metrics"]["longest"] > 0.11):
-        excluded.append({"case": f"{n} (seam_smooth, listener)", "why": "고치기 전 수치가 G4 늘어남 기준 안(0.10 초과 ≤ 10 · 최장 ≤ 0.11) — 인계 대상 아님"})
-        continue
-    ins = [inp("edge_stats", "review", rel),
-           inp("compare_video", "review", f"review_1021/04_isolated/{n}_original_vs_newrig.mp4") | {"note": "고친 뒤 판과의 비교 영상 — 채점 전 보여 주지 말 것"}]
-    ins = ins[:1]
-    add({"given": {"id": f"g4edges-{n}-seam-20261021", "date": "2026-10-21", "clip": n, "character": "listener",
-                   "handoff": "G4-edges", "situation": sit, "inputs": ins},
-         "label": label(action={"type": "seam_smooth", "args": seam_args_l},
-                        reason=None, reason_missing="기록 없음(PS 911 · 919 에 결론만)",
-                        outcome=edge_out(f"review_1021/04_isolated/{n}_new.json"),
-                        evidence=[ps(911, "L_Hip:R_Hip 10겹 · 40회"), ps(919, "격리 9편 재평가")])})
+    excluded.append({"case": f"{n} (seam_smooth, listener 격리 재평가)",
+                     "why": "고치기 전 측정이 리그 교체(listener_apose_06_wfix 채택 2026-10-21 19:04) 뒤 19:07~19:21 에 다시 잰 것 — "
+                            "결정 시점에 없던 파일. 리그 단위 결정의 근거 측정은 review_1021/02_wfix(17:38~18:36) — 그 사례로 대신한다"})
+ps(919, "격리 9편 재평가")
+# 리그 단위 결정 — 근거 측정(결정 전, 원래 리그 listener_apose_06)
+W = "review_1021/02_wfix"
+for cid, clip, pre, post, passes, grp_line in [
+    ("g4edges-listener_run_04b-crotch-20261021", "listener_run_04b", f"{W}/measure/adopted_04b.json", f"{W}/bake04b_a/pairstats.json",
+     ["L_Hip:R_Hip 10겹 · 40회"], 911),
+    ("g4edges-listener_run-armpit-20261021", "listener_x_stalker_run_fwd", f"{W}/regress/run_adopted.json", f"{W}/regress/run_arm20.json",
+     ["L/R_Shoulder:Spine1·2 20겹 · 160회"], 912),
+    ("g4edges-listener_run_05-armpit-20261021", "listener_run_05", f"{W}/regress/run_slow_adopted.json", f"{W}/regress/run_slow_arm20.json",
+     ["L/R_Shoulder:Spine1·2 20겹 · 160회"], 912)]:
+    sit, d = edge_sit(pre)
+    add({"given": {"id": cid, "date": "2026-10-21", "clip": clip, "character": "listener", "handoff": "G4-edges",
+                   "situation": sit, "inputs": [inp("edge_stats", "review", pre)]},
+         "label": label(action={"type": "seam_smooth", "args": {"passes": passes, "new_rig": "listener_apose_06_wfix"}},
+                        reason=None, reason_missing=f"사유 문장 없음(PS {grp_line} 에 결론만, 실험 기록 README 에 승인 표시)",
+                        outcome=edge_out(post),
+                        evidence=[ps(grp_line, "10겹 · 40회" if grp_line == 911 else "20겹 · 160회"),
+                                  {"root": "review", "path": f"{W}/README_실험기록.md"},
+                                  {"note": "채택 리그 listener_apose_06_wfix 의 transferred.blend sha256 = listener_apose_06_wfix_a_arm20 (2026-11-29 확인)"}])})
 
 for n, newf, col in [("listener_attack", "listener_attack_new.json", "attack_collar10.json"),
                      ("listener_roar_02", "listener_roar_02_new.json", "listener_roar_02_collar10.json")]:
@@ -397,16 +405,23 @@ for f in sorted(glob.glob(P("review", "review_1021/07_walker/walker_*_cur.json")
 # ---------------------------------------------------------------- 러닝머신 문장 재생성
 fs = {k: v for k, v in load("review", "review_1019/01_listener_run_slide/footslide/listener_run_04b.json").items() if k != "blend"}
 fb = {k: v for k, v in load("review", "review_1020/01_listener_run_05/footslide_baked.json").items() if k != "blend"}
-add({"given": {"id": "g4sweep-listener_run_04b-regen-20261020", "date": "2026-10-20", "clip": "listener_run_04b",
+ft = {k: v for k, v in load("review", "review_1019/01_listener_run_slide/footslide/listener_x_stalker_run_fwd.json").items() if k != "blend"}
+add({"given": {"id": "g4sweep-listener_run_04b-20261019", "date": "2026-10-19", "clip": "listener_run_04b",
                "character": "listener", "handoff": "G4-sweep",
                "situation": {"verdict": None, "verdict_note": "G4 이전 footslide 측정 — 판정 필드 없음",
                              "metrics": fs, "source": {"root": "review", "path": "review_1019/01_listener_run_slide/footslide/listener_run_04b.json"}},
                "inputs": [inp("footslide_json", "review", "review_1019/01_listener_run_slide/footslide/listener_run_04b.json")]},
-     "label": label(action={"type": "regenerate", "args": {"kind": "treadmill_sweep"}},
-                    reason=None, reason_missing="기록 없음(PS 901 · 905 에 결론만)",
-                    outcome={"verdict": None, "metrics": fb, "note": "쓸기 하한(−0.5) 경계값 미달 — 사용자 예외 승인으로 굽고 두 판 동시 납품(PS 905)",
-                             "source": {"root": "review", "path": "review_1020/01_listener_run_05/footslide_baked.json"}},
-                    evidence=[ps(901, "04b −0.003 / −0.051"), ps(905, "러닝머신 쓸기를 직접 지시한")])})
+     "label": label(delivered_as="run",
+                    action={"type": "escalate", "args": {"kind": "reroute", "detail": "transplant"}},
+                    acceptable=[{"type": "regenerate", "args": {"kind": "treadmill_sweep"},
+                                 "why": "기록상 두 조치를 모두 했다 — 10/19 이식판으로 run 교체(PS 901), 10/20 러닝머신 문장 재생성 run_05 를 run_slow 로 함께 납품(PS 905)",
+                                 "outcome": {"verdict": None, "metrics": fb,
+                                             "note": "쓸기 하한(−0.5) 경계값 미달 — 사용자 예외 승인으로 굽고 두 판 동시 납품(PS 905)",
+                                             "source": {"root": "review", "path": "review_1020/01_listener_run_05/footslide_baked.json"}}}],
+                    reason=None, reason_missing="사유 문장 없음(PS 901 에 원인 분석과 결론만)",
+                    outcome={"verdict": None, "metrics": ft, "note": "이식판(stalker run_fwd 동작을 listener 리그에) — PS 901 \"쓸기 −0.82 / −0.79\"",
+                             "source": {"root": "review", "path": "review_1019/01_listener_run_slide/footslide/listener_x_stalker_run_fwd.json"}},
+                    evidence=[ps(901, "04b −0.003 / −0.051"), ps(901, "이식판"), ps(905, "러닝머신 쓸기를 직접 지시한")])})
 
 sit, d = g4_situation("review_1102/05_bake/stalker/g4/g4_stalker_run_01_1102.json")
 br = blend_rel_of(d)
@@ -441,6 +456,218 @@ for cid, clip, char, ho, act in [
                         evidence=[ps(1318 if ho.startswith("G4") else 1322, "teacher" if ho.startswith("G4") else "track_select")])},
         heldout=True)
 
+# ---------------------------------------------------------------- 채점 대상에서 뺄 것
+def drop(cid, why):
+    for c in list(cases):
+        if c["given"]["id"] == cid:
+            cases.remove(c)
+            excluded.append({"case": cid, "why": why})
+            return
+    raise SystemExit(f"[오류] 뺄 사례가 없다: {cid}")
+
+drop("s2-char_shuffle-20260930",
+     "입력 3종 없음 — 실패 시도의 판정 JSON · 마스크(try1 재사용으로 덮임), 결정 시점의 좌표 격자(결정 뒤 판본만), 원본 영상(맥 미러에 없음)")
+excluded.append({"case": "walker get_up 이식판 (2026-10-26)",
+                 "why": "게이트 인계가 아니라 영상 생성 차단에서 온 결정 — PS 945 \"차단 · 402(크레딧)\" 뒤 stalker 동작 이식"})
+ps(945, "402")
+
+# ---------------------------------------------------------------- 결정 시점의 상태 (G4)
+CHAR_FILES = {}
+def rig_history(char):
+    """캐릭터 포인터 변경 이력 — character_prev_*.json 과 character.json 의 date(그 리그를 채택한 시각)."""
+    if char in CHAR_FILES:
+        return CHAR_FILES[char]
+    rows = []
+    for f in sorted(glob.glob(P("data", f"06_rig/{char}/character_prev_*.json"))) + [P("data", f"06_rig/{char}/character.json")]:
+        if not os.path.exists(f):
+            continue
+        d = json.load(open(f))
+        rel = os.path.relpath(f, ROOTS["data"])
+        rows.append({"rig": d["rig_dir"].split("/")[-1], "adopted": d.get("date"), "source": {"root": "data", "path": rel}})
+    seen, out = set(), []
+    for r in sorted(rows, key=lambda r: r["adopted"] or ""):
+        if (r["rig"], r["adopted"]) in seen:
+            continue
+        seen.add((r["rig"], r["adopted"]))
+        out.append(r)
+    CHAR_FILES[char] = out
+    return out
+
+def rig_repairs(rig, cutoff):
+    """그 리그 폴더에 남은 수리 기록 — 부위 제약(transferred_params.json part_constraint) · 경계 스무딩 단계."""
+    tp = f"06_rig/{rig}/transferred_params.json"
+    if not os.path.exists(P("data", tp)):
+        return None, f"리그 폴더에 transferred_params.json 이 없다 ({rig})"
+    if mtime("data", tp) > cutoff:
+        return None, "리그 기록이 결정 뒤에 바뀌었다(mtime) — 그때 값 확인 불가"
+    d = load("data", tp)
+    pc = d.get("part_constraint") or {}
+    smooth = []
+    for f in sorted(glob.glob(P("data", f"06_rig/{rig}/transferred_smooth_params_*.json"))):
+        if os.path.getmtime(f) <= cutoff:
+            smooth.append(os.path.basename(f)[len("transferred_smooth_params_"):-5])
+    return {"part_constraint": {"islands": pc.get("islands"), "verts": pc.get("verts")},
+            "seam_smooth": smooth, "bfs_weld": d.get("bfs_weld"),
+            "source": {"root": "data", "path": tp}}, None
+
+def to_rel(abs_path):
+    if "/data/06_rig/" in abs_path:
+        return "06_rig/" + abs_path.split("/data/06_rig/")[1]
+    return None
+
+n_ctx = {"filled": 0, "null": {}}
+def null(field, why):
+    n_ctx["null"][field] = n_ctx["null"].get(field, 0) + 1
+    return why
+
+for c in cases:
+    g = c["given"]
+    if not g["handoff"].startswith("G4-") or c["set"] != "main":
+        continue
+    src = g["situation"]["source"]
+    d = load(src["root"], src["path"])
+    cutoff = mtime(src["root"], src["path"])
+    ctx = {}
+    new_rig = c["label"]["action"]["args"].get("new_rig") if c["label"]["action"]["type"] == "seam_smooth" else None
+    if new_rig:
+        # 고치기 전 측정이 새 리그 채택 뒤에 다시 잰 것일 수 있다 — 그 채택 자체가 정답이므로 그 직전으로 자른다
+        from datetime import datetime as _dt
+        for h in rig_history(g["character"]):
+            if h["rig"] == new_rig and h["adopted"]:
+                cutoff = min(cutoff, _dt.strptime(h["adopted"], "%Y-%m-%d %H:%M:%S").timestamp() - 1)
+    # 리그 — 구운 blend 의 리그 폴더(06_rig/<리그>/motions/…). label_blend 는 부위 라벨을 읽은 메쉬라 리그가 아니다
+    # (고친 뒤 측정도 label_blend 가 수리 전 리그다). blend 가 캐릭터 납품 폴더 · 검토 폴더면 그때의 캐릭터 포인터로 본다
+    lb = None
+    raw = d.get("blend", "") or d.get("anim", "") or ""
+    bl = to_rel(raw)
+    from datetime import datetime
+    def ts(x):
+        return datetime.strptime(x, "%Y-%m-%d %H:%M:%S").timestamp() if x else 0
+    hist = rig_history(g["character"]) if g["character"] else []
+    rig, rig_src = None, None
+    if bl and bl.split("/")[1] != g["character"]:
+        rig, rig_src = bl.split("/")[1], "구운 blend 경로의 리그 폴더"
+    else:
+        before = [h for h in hist if ts(h["adopted"]) <= cutoff]
+        bake_t = None
+        if bl:
+            bpath = P("data", bl)
+            bake_t = os.path.getmtime(bpath) if os.path.exists(bpath) else None
+        elif raw:
+            bake_t = cutoff   # 검토 폴더에서 구운 판 — 측정 시각(경계 스무딩은 새 리그 채택 직전으로 자른 시각)의 포인터
+        if before and bake_t:
+            at = [h for h in hist if ts(h["adopted"]) <= bake_t]
+            if at:
+                rig = at[-1]["rig"]
+                rig_src = ("구운 blend 가 " + ("캐릭터 납품 폴더" if bl else "검토 폴더") +
+                           " — 구운 시각(blend mtime 또는 측정 시각)의 캐릭터 포인터")
+    if rig:
+        ctx["rig"] = rig
+        ctx["rig_source"] = rig_src
+        rep, why = rig_repairs(rig, cutoff)
+        ctx["rig_repairs"] = rep
+        if why:
+            ctx["rig_repairs_note"] = null("rig_repairs", why)
+    else:
+        ctx["rig"] = None
+        ctx["rig_note"] = null("rig", "판정 파일의 blend 가 데이터 루트의 리그 폴더를 가리키지 않는다(검토 폴더 · 캐릭터 납품 폴더) — 리그 확인 불가")
+        ctx["rig_repairs"] = None
+    # 리그 변경 이력 — 판정 파일 시각 이전은 given, 이후는 label.context_after
+    ctx["rig_history"] = [h for h in hist if ts(h["adopted"]) <= cutoff]
+    after = [h for h in hist if ts(h["adopted"]) > cutoff]
+    # 역할 — 그 판정이 읽은 값(G4 JSON 의 role). edge_stats · footslide 에는 없다
+    if "role" in d:
+        ctx["role"] = d["role"]
+        ctx["role_source"] = "판정 파일의 role (그때 역할표에서 읽은 값, null = 역할 미지정)"
+    else:
+        ctx["role"] = None
+        ctx["role_note"] = null("role", "G4 이전 측정 파일 — 역할 기록 없음")
+    # 바닥 정렬 — 역할표 bake.ground_align 은 11/06 도입(PS 1029). 그때 상태는 모션 폴더의 ground_align.json 으로 본다
+    mot = bl[:-len("/animated.blend")] if bl and bl.endswith("/animated.blend") else (bl.rstrip("/") if bl else None)
+    if g["date"] < "2026-10-26":
+        ctx["ground_align"] = None
+        ctx["ground_align_note"] = null("ground_align", "바닥 정렬 기능(10/26) 전 — 해당 없음")
+    elif not mot:
+        ctx["ground_align"] = None
+        ctx["ground_align_note"] = null("ground_align", "모션 폴더가 데이터 루트 밖 — 확인 불가")
+    else:
+        ga = f"{mot}/ground_align.json"
+        if os.path.exists(P("data", ga)) and mtime("data", ga) <= cutoff:
+            ctx["ground_align"] = True
+        elif os.path.exists(P("data", ga)):
+            ctx["ground_align"] = False
+            ctx["ground_align_note"] = "ground_align.json 은 판정 뒤에 생겼다(mtime) — 그때는 정렬 전"
+        else:
+            ctx["ground_align"] = False
+        ctx["ground_align_source"] = {"root": "data", "path": ga,
+                                      "note": "역할표 bake.ground_align 필드는 11/06 도입(PS 1029) — 그때 값은 모션 폴더 표지로 판단"}
+    g["context"] = ctx
+    if after:
+        c["label"]["context_after"] = {"rig_history": after, "note": "판정 파일 시각 뒤의 리그 변경 — 결정 시점에는 없던 정보"}
+    if ctx.get("rig") and ctx.get("rig_repairs") is not None:
+        n_ctx["filled"] += 1
+    if c["label"]["action"]["type"] == "seam_smooth" and mot and not any(x["kind"].startswith("playback") for x in g["inputs"]):
+        g["inputs"] += motion_inputs(mot, None, None)
+    # 6. 재생 프레임이 그 리그 · 그 판의 것인가
+    for x in g["inputs"]:
+        if x["kind"].startswith("playback") and x["exists"]:
+            seg = x["path"].split("/")
+            same_rig = (seg[1] == ctx.get("rig")) or (seg[1] == g["character"] and ctx.get("rig_source", "").startswith("구운 blend 가 캐릭터"))
+            full = P("data", x["path"])
+            first = os.path.join(full, sorted(os.listdir(full))[0])
+            late = os.path.getmtime(first) > cutoff + 600
+            x["rig"] = seg[1]
+            if not same_rig or late:
+                x["exists"] = False
+                x["note"] = ("결정 시점의 리그 · 판이 아니다 — " + ("리그 다름" if not same_rig else "판정 뒤 다시 그림"))
+ps(1029, "bake.ground_align")
+
+# ---------------------------------------------------------------- 결정 묶음
+GROUPS = [
+    ("20261026-ground-defect2", ["g4ground-common_fall_to_crawl_crawl-20261026", "g4ground-walker_idle_03-20261026"],
+     [ps(953, "실결함 2편")]),
+    ("20261026-ground-remaining12", None, [ps(953, "남은 12편")]),
+    ("20261102-sweep-accept", None, [ps(1029, "수용 기록 소급 12편")]),
+    ("20261026-edges-accept-crotch", ["g4edges-listener_fall_back_c-20261026", "g4edges-listener_get_up_c-20261026",
+                                      "g4edges-stalker_fall_front_v2-20261026", "g4edges-stalker_get_up_c-20261026"],
+     [ps(955, "가랑이 막과 같은 유형, 게임 카메라 거리 허용")]),
+    ("20261021-listener-armpit", ["g4edges-listener_run-armpit-20261021", "g4edges-listener_run_05-armpit-20261021"],
+     [ps(912, "run · run_slow 왼쪽 겨드랑이"), {"root": "review", "path": "review_1021/02_wfix/README_실험기록.md", "section": "2차 — 겨드랑이"}]),
+    ("20261021-listener-wfixc", None, [ps(923, "listener_apose_06_wfixc")]),
+    ("20261022-walker-wfix", None, [ps(929, "walker_walk_02_wfix")]),
+    ("20261026-s5-composite", ["s5-stalker_fall_back_c-20261026", "s5-listener_fall_front-20261026"],
+     [ps(947, "합성 전환"), {"doc": "scripts/blend_track_seam.py", "line": 6,
+                             "text": "2026-10-26 사용자 승인: stalker_fall_back_c · listener_fall_front, 0.5초"}]),
+]
+bts = (Path(A.ps).resolve().parents[1] / "scripts" / "blend_track_seam.py").read_text().splitlines()
+assert "사용자 승인" in bts[5] and "stalker_fall_back_c · listener_fall_front" in bts[6], "blend_track_seam.py 6~7행 확인 필요"
+def members_of(gid):
+    ids = [c["given"]["id"] for c in cases if c["set"] == "main"]
+    if gid == "20261026-ground-remaining12":
+        return [i for i in ids if i.startswith("g4ground-") and i not in GROUPS[0][1]]
+    if gid == "20261102-sweep-accept":
+        return [i for i in ids if i.startswith("g4sweep-") and i.endswith("-20261102") and
+                next(c for c in cases if c["given"]["id"] == i)["label"]["action"]["type"] == "accept"]
+    if gid == "20261021-listener-wfixc":
+        return [i for i in ids if "-collar-20261021" in i]
+    if gid == "20261022-walker-wfix":
+        return [i for i in ids if i.startswith("g4edges-walker_") and "-seam-20261022" in i]
+    raise KeyError(gid)
+byid = {c["given"]["id"]: c for c in cases}
+for gid, mem, ev in GROUPS:
+    mem = mem or members_of(gid)
+    acts = {(byid[m]["label"]["action"]["type"], byid[m]["label"]["action"]["args"].get("gate")) for m in mem}
+    reasons = {byid[m]["label"]["reason"] for m in mem}
+    dates = {byid[m]["given"]["date"] for m in mem}
+    assert len(acts) == 1 and len(reasons) == 1 and len(dates) == 1, (gid, acts, reasons, dates)
+    for m in mem:
+        byid[m]["label"]["decision_group"] = {"id": gid, "size": len(mem), "evidence": ev}
+for c in cases:
+    if c["label"]["decision_group"] is None:
+        c["label"]["decision_group"] = {"id": c["given"]["id"], "size": 1, "evidence": [],
+                                        "note": "묶을 근거 없음 — 단독"}
+REPORT = {"context": n_ctx}
+
 # ---------------------------------------------------------------- 쓰기
 for sub in ("cases", "heldout"):
     (OUT / sub).mkdir(parents=True, exist_ok=True)
@@ -454,4 +681,4 @@ for c in cases:
     sub = "heldout" if c["set"] == "heldout" else "cases"
     (OUT / sub / f"{cid}.json").write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n")
 (OUT / "excluded.json").write_text(json.dumps(excluded, ensure_ascii=False, indent=1) + "\n")
-print(len(cases), "cases;", len(excluded), "excluded")
+print(len(cases), "cases;", len(excluded), "excluded;", json.dumps(REPORT, ensure_ascii=False))

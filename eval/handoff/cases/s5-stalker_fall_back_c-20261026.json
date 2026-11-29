@@ -117,7 +117,23 @@
     "line": 947
    }
   ],
-  "redactions": []
+  "redactions": [],
+  "decision_group": {
+   "id": "20261026-s5-composite",
+   "size": 2,
+   "evidence": [
+    {
+     "doc": "docs/PROJECT_STATUS.md",
+     "line": 947
+    },
+    {
+     "doc": "scripts/blend_track_seam.py",
+     "line": 6,
+     "text": "2026-10-26 사용자 승인: stalker_fall_back_c · listener_fall_front, 0.5초"
+    }
+   ]
+  },
+  "context_after": null
  },
  "schema": "handoff_decision/2",
  "set": "main"

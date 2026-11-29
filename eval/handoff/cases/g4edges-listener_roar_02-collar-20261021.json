@@ -28,9 +28,73 @@
     "root": "review",
     "path": "review_1021/04_isolated/listener_roar_02_new.json",
     "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/listener_apose_06_wfix/motions/listener_roar_02/_playback/",
+    "exists": true,
+    "rig": "listener_apose_06_wfix"
    }
   ],
-  "inputs_checked": "2026-11-29"
+  "inputs_checked": "2026-11-29",
+  "context": {
+   "rig": "listener_apose_06_wfix",
+   "rig_source": "구운 blend 경로의 리그 폴더",
+   "rig_repairs": {
+    "part_constraint": {
+     "islands": 20,
+     "verts": 221
+    },
+    "seam_smooth": [
+     "armpit",
+     "crotch"
+    ],
+    "bfs_weld": "off",
+    "source": {
+     "root": "data",
+     "path": "06_rig/listener_apose_06_wfix/transferred_params.json"
+    }
+   },
+   "rig_history": [
+    {
+     "rig": "listener_apose_04",
+     "adopted": "2026-10-13 17:58:03",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose04_20261013.json"
+     }
+    },
+    {
+     "rig": "listener_apose_05",
+     "adopted": "2026-10-13 22:48:37",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose05_20261015.json"
+     }
+    },
+    {
+     "rig": "listener_apose_06",
+     "adopted": "2026-10-15 14:58:52",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose06_20261021.json"
+     }
+    },
+    {
+     "rig": "listener_apose_06_wfix",
+     "adopted": "2026-10-21 19:04:16",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose06wfix_20261021.json"
+     }
+    }
+   ],
+   "role": null,
+   "role_note": "G4 이전 측정 파일 — 역할 기록 없음",
+   "ground_align": null,
+   "ground_align_note": "바닥 정렬 기능(10/26) 전 — 해당 없음"
+  }
  },
  "label": {
   "delivered_as": null,
@@ -69,7 +133,30 @@
     "line": 923
    }
   ],
-  "redactions": []
+  "redactions": [],
+  "decision_group": {
+   "id": "20261021-listener-wfixc",
+   "size": 2,
+   "evidence": [
+    {
+     "doc": "docs/PROJECT_STATUS.md",
+     "line": 923
+    }
+   ]
+  },
+  "context_after": {
+   "rig_history": [
+    {
+     "rig": "listener_apose_06_wfixc",
+     "adopted": "2026-10-21 20:29:00",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_v1_20261106.json"
+     }
+    }
+   ],
+   "note": "판정 파일 시각 뒤의 리그 변경 — 결정 시점에는 없던 정보"
+  }
  },
  "schema": "handoff_decision/2",
  "set": "main"

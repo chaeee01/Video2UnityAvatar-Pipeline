@@ -131,7 +131,14 @@
     "line": 947
    }
   ],
-  "redactions": []
+  "redactions": [],
+  "decision_group": {
+   "id": "s5-walker_fall_back_c2-20261026",
+   "size": 1,
+   "evidence": [],
+   "note": "묶을 근거 없음 — 단독"
+  },
+  "context_after": null
  },
  "schema": "handoff_decision/2",
  "set": "main"

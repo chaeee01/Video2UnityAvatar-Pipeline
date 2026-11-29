@@ -59,10 +59,45 @@
     "kind": "playback_frames",
     "root": "data",
     "path": "06_rig/stalker_apose_02/motions/stalker_walk_03_1102/_playback/",
-    "exists": true
+    "exists": true,
+    "rig": "stalker_apose_02"
    }
   ],
-  "inputs_checked": "2026-11-29"
+  "inputs_checked": "2026-11-29",
+  "context": {
+   "rig": "stalker_apose_02",
+   "rig_source": "구운 blend 경로의 리그 폴더",
+   "rig_repairs": {
+    "part_constraint": {
+     "islands": 2,
+     "verts": 62
+    },
+    "seam_smooth": [],
+    "bfs_weld": null,
+    "source": {
+     "root": "data",
+     "path": "06_rig/stalker_apose_02/transferred_params.json"
+    }
+   },
+   "rig_history": [
+    {
+     "rig": "stalker_apose_02",
+     "adopted": "2026-10-13 12:15:08",
+     "source": {
+      "root": "data",
+      "path": "06_rig/stalker/character.json"
+     }
+    }
+   ],
+   "role": "move",
+   "role_source": "판정 파일의 role (그때 역할표에서 읽은 값, null = 역할 미지정)",
+   "ground_align": true,
+   "ground_align_source": {
+    "root": "data",
+    "path": "06_rig/stalker_apose_02/motions/stalker_walk_03_1102/ground_align.json",
+    "note": "역할표 bake.ground_align 필드는 11/06 도입(PS 1029) — 그때 값은 모션 폴더 표지로 판단"
+   }
+  }
  },
  "label": {
   "delivered_as": "walk_slump",
@@ -98,7 +133,18 @@
     "line": 1029
    }
   ],
-  "redactions": []
+  "redactions": [],
+  "decision_group": {
+   "id": "20261102-sweep-accept",
+   "size": 11,
+   "evidence": [
+    {
+     "doc": "docs/PROJECT_STATUS.md",
+     "line": 1029
+    }
+   ]
+  },
+  "context_after": null
  },
  "schema": "handoff_decision/2",
  "set": "main"

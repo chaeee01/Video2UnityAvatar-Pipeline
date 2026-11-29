@@ -121,7 +121,14 @@
     "line": 897
    }
   ],
-  "redactions": []
+  "redactions": [],
+  "decision_group": {
+   "id": "s5-listener_run_stop-20261016",
+   "size": 1,
+   "evidence": [],
+   "note": "묶을 근거 없음 — 단독"
+  },
+  "context_after": null
  },
  "schema": "handoff_decision/2",
  "set": "main"

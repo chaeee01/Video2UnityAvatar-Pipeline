@@ -27,7 +27,13 @@
       {"kind": "gate_json", "root": "data", "path": "…", "exists": true},
       {"kind": "coordinate_grid", "root": "data", "path": "…", "exists": false, "note": "결정 뒤 판본만 남았다"}
     ],
-    "inputs_checked": "2026-11-29"
+    "inputs_checked": "2026-11-29",
+    "context": {                                  // G4 사례만 — 결정 시점의 상태 (아래 "context")
+      "rig": "walker_walk_02", "rig_source": "구운 blend 경로의 리그 폴더",
+      "rig_repairs": {"part_constraint": {"islands": 17, "verts": 4379}, "seam_smooth": [], "bfs_weld": null, "source": {…}},
+      "rig_history": [{"rig": "walker_walk_02", "adopted": "2026-10-12 11:01:43", "source": {…}}],
+      "role": "move", "ground_align": false
+    }
   },
   "label": {                                      // 채점에만 쓰는 것 — 에이전트에게 보여 주지 않는다
     "delivered_as": "fall_back",                  // 결정 뒤 정해진 납품 이름
@@ -40,7 +46,9 @@
     "outcome": {"verdict": "PASS", "source": {"root": "review", "path": "…"}},             // 다음 판정
     "rule_solvable": false, "rule_id": null,      // 5절
     "evidence": [{"root": "data", "path": "…/track_select.json"}, {"doc": "docs/PROJECT_STATUS.md", "line": 947}],
-    "redactions": []                              // 가린 항목 [{"field": "reason", "what": "속도 목표"}]
+    "redactions": [],                             // 가린 항목 [{"field": "reason", "what": "속도 목표"}]
+    "decision_group": {"id": "20261022-walker-wfix", "size": 7, "evidence": [{"doc": "docs/PROJECT_STATUS.md", "line": 929}]},
+    "context_after": {"rig_history": [{"rig": "walker_walk_02_wfix", "adopted": "2026-10-22 12:04:08"}]}   // 결정 뒤의 변경
   }
 }
 ```
@@ -49,6 +57,22 @@
 다음 판정 JSON · 다시 구운 `animated.blend` · 고친 뒤 재생 프레임. 이것들은 `label.outcome` · `label.evidence` 에만 둔다.
 같은 폴더가 결정 뒤 다시 그려졌으면(재생 프레임의 수정 시각이 결과 판정보다 뒤) `exists: false` 와 사유를 적는다.
 G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 한다(시험이 검사한다).
+
+**`context` (G4 사례)** — 결정 시점에 그 클립이 구워진 리그와 그 리그의 상태. 기록에서 확인되는 것만 적고, 못 하면 `null` + `*_note` 사유.
+
+| 필드 | 값을 읽는 곳 | 결정 뒤 값이 아닌지 |
+|---|---|---|
+| `rig` | 판정 파일 `blend`(`anim`) 경로의 `06_rig/<리그>/`. 캐릭터 납품 폴더 · 검토 폴더면 그때의 캐릭터 포인터(`rig_source` 에 적는다). `label_blend` 는 부위 라벨을 읽은 메쉬라 쓰지 않는다 | 포인터는 판정 파일 시각 이전 것만 |
+| `rig_repairs` | 그 리그 폴더 `transferred_params.json` 의 `part_constraint`(부위 제약) · `bfs_weld`, `transferred_smooth_params_<단계>.json`(경계 스무딩 단계) | 파일 시각이 판정 파일보다 뒤면 `null` |
+| `rig_history` | 캐릭터 포인터 이력 — `character_prev_*.json` · `character.json` 의 `date`(그 리그를 채택한 시각) | 판정 파일 시각 이후(경계 스무딩은 새 리그 채택 직전까지)는 `label.context_after` 로 |
+| `role` | 판정 파일의 `role`(G4 가 그때 역할표에서 읽은 값, `null` = 미지정). G4 이전 측정은 `null` | 판정 파일 자체가 결정 시점 값 |
+| `ground_align` | 모션 폴더의 `ground_align.json` 이 판정 파일보다 먼저 있었는가. 역할표 `bake.ground_align` 필드는 11/06 도입(PS 1029)이라 그때 값으로 쓰지 않는다. 10/26 이전은 `null`(기능 전) | 파일 시각 비교 |
+
+수용 사례에 "더 적용할 수 있는 수리가 남아 있었는가" 는 추정하지 않는다 — `rig_history` · `context_after` 의 날짜만 사실로 둔다.
+
+**결정 묶음 `decision_group`** — 같은 날 · 같은 대상 · 같은 조치(type · gate) · 같은 사유로 한 번에 내린 결정. 묶음마다 근거(PS 줄 · 기록 파일)를
+`evidence` 에 적고, 근거가 없거나 사유가 다르면 따로 둔다(`size: 1`). **채점은 건수와 묶음 수를 함께 보고한다** — 묶음 하나가
+여러 건이면 건수만으로는 같은 결정이 반복 계산된다.
 
 **에이전트 결정** — `decided_by`:
 
@@ -89,7 +113,7 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 | `type` | `args` | 명령 (머지 뒤 · 머지 전) | 되돌리기 | 에이전트 등급 |
 |---|---|---|---|---|
 | `accept` | `gate` | `tools/review/accept_clip.py` → `--resume` (같음) | 역할표 `.bak_<일시>` 에서 손으로 복원 | **propose** |
-| `rebake_ground_align` | — | 역할표 `bake.ground_align` 을 `true` 로(손 수정) → `--resume --from BAKE` (머지 전: `GROUND_ALIGN=1 bake_character.sh`, 덮어씀) | 머지 뒤 예 — 이전 판 `_from<일시>` (머지 전 아니오) | **auto** (머지 뒤 · 역할표 수정 포함) |
+| `rebake_ground_align` | — | 역할표 `bake.ground_align` 을 `true` 로(손 수정) → `--resume --from BAKE` (머지 전: `GROUND_ALIGN=1 bake_character.sh`, 덮어씀) | 머지 뒤 예 — 이전 판 `_from<일시>` (머지 전 아니오) | **propose** — 역할표를 손으로 고쳐야 한다. 설정을 백업과 함께 바꾸는 명령이 생기면 auto (백로그) |
 | `seam_smooth` | 본 쌍 · 겹 수 · 반복 수, 새 리그 이름 | 새 이름의 run 으로 리그를 다시 만든다 — 채택 리그에 `--from 5-2~5-4b` 는 종료 코드 1 (머지 전: Blender 스크립트) | 예 — 원래 리그 보존, 포인터를 되돌린다 | **advise** |
 | `set_keyframe` | `frame` (또는 PNG) | `--resume --from S3 --keyframe <png>` — 채택 리그면 종료 코드 1, 새 `--name` 으로 (머지 전: 새 run `--keyframe`) | 예 — `03_trellis2/<이름>_from<일시>` | **auto** (채택 전 리그만) |
 | `set_point` | `point` | `--resume --from S2 --point x,y` (머지 전: S2 가 돌 때만 — S5 뒤에는 안 됨) | 머지 뒤 예 — 마스크 `_from<일시>` (머지 전 아니오, 덮어씀) | **auto** |
@@ -99,7 +123,7 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 | `split_clip` | 나눈 이름 | 방법 기록 없음 | 예 — 새 이름 | **advise** |
 | `regenerate` | `kind` — 바꾼 문장의 종류만(원문 금지) | 파이프라인 밖 | 예 — 새 파일 | **advise** |
 | `choose_seed` | `seed` | `run_trellis2.py --seed` 직접 호출 — 오케스트레이터에 `--seed` 없음(자동 재시도 seed 0 → 1 만) | 예 — 출력 폴더를 따로 | **advise** |
-| `escalate` | `kind` — rule_change · give_up · reroute · other | 사람이 정한다 | — | (정답이 "사람에게") |
+| `escalate` | `kind` — rule_change · give_up · reroute · other, `detail`(선택 — 예: reroute 의 `transplant` = 다른 캐릭터 동작 이식) | 사람이 정한다 | — | (정답이 "사람에게") |
 
 등급: **auto** = 명령 하나 · 되돌릴 수 있음 / **propose** = 명령은 있으나 사람 승인 필요 / **advise** = 명령이 없어 사람이 수행.
 
@@ -121,7 +145,7 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 | `composite_seam` | `{a, b}` 트랙 일치. `cut` · `blend` 는 채점 안 함 | 전환 길이는 사람이 정한 값(0.5초) — 비교 기준 없음 |
 | `hold_pose` · `split_clip` · `choose_seed` | type 만 | 비교 기준 없음 |
 | `regenerate` | type 만 (`kind` 는 기록만) | 어휘가 확정되지 않았다 |
-| `escalate` | `kind` 일치 | 기록이 규칙 변경 · 포기 · 경로 전환을 구별한다 |
+| `escalate` | `kind` 일치 (`detail` 은 기록만) | 기록이 규칙 변경 · 포기 · 경로 전환을 구별한다 |
 
 `acceptable` 에 있는 조치도 정답으로 센다. `acceptable` 이 `null` 인 사례는 "다른 정답 미확인" 이다 — 지어내지 않는다.
 
@@ -134,7 +158,17 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 그 밖은 모두 `false` — 수용(같은 수치라도 게임 맥락), S5 트랙 분할(잘라 쓰기 · 합성 · 재생성 · 나누기), 키프레임 · 좌표 선택.
 규칙을 늘릴 때는 RUNBOOK 의 줄을 출처로 이 표에 먼저 넣는다.
 
-## 6. 민감 정보 (CI 가 검사)
+## 6. 지금 세트의 범위 (2026-11-29)
+
+- **인계 종류 중 S2 · G1a · G2 는 0건이다.** S2 유일 사례(char_shuffle 09/30)는 실패 시도 판정 · 결정 시점 격자 · 원본 영상이 없어
+  `excluded.json` 으로 뺐다. G1a · G2 는 판정 파일과 결정이 함께 남은 사례가 없다.
+- 이식판(다른 캐릭터 동작)은 `escalate {kind: reroute, detail: transplant}` 로 적는다. 10/26 walker `get_up` 이식은 게이트 인계가 아니라
+  영상 생성 차단(PS 945)에서 온 결정이라 뺐다.
+- listener 격리 9편의 "고치기 전" 측정(`review_1021/04_isolated/*_old.json`)은 리그 교체 뒤에 다시 잰 것이라 쓰지 않았다 — 대신 리그 단위
+  결정의 근거 측정(`review_1021/02_wfix`, 결정 전)으로 사례 3건을 만들었다.
+- 다시 만들기: `python3 tools/eval/build_handoff_cases.py --data-root <데이터 루트> --review-root <검토 폴더>` — 같은 입력이면 같은 파일이 나온다.
+
+## 7. 민감 정보 (CI 가 검사)
 
 넣지 않는다 — 원본 사유에 섞여 있으면 그 부분만 `[속도 목표]` 처럼 가리고 `redactions` 에 남긴다.
 
@@ -142,10 +176,10 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 - 개인 절대 경로 — `root` + 상대 경로로 바꾼다(edge_stats · footslide 의 `anim` · `blend` 필드는 옮기지 않는다)
 - 다른 저장소의 자료
 
-`tests/test_handoff_cases.py` 가 모든 사례 파일을 `eval/handoff/schema.json` 으로 검사하고, 위 금지 문자열 · 필드,
+`tests/test_handoff_cases.py` 가 생성 스크립트와 모든 사례 파일을 `eval/handoff/schema.json` 으로 검사하고, 위 금지 문자열 · 필드,
 `given.inputs` 의 결과물 경로, id = 파일 이름 · 중복, `reason` 없음 → `reason_missing` 필수를 본다(표준 라이브러리만).
 
-## 7. 놓는 곳
+## 8. 놓는 곳
 
 | 무엇 | 어디 |
 |---|---|
@@ -154,4 +188,5 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 | 사례 | `eval/handoff/cases/<id>.json` — 글자만 |
 | 보류 묶음 | `eval/handoff/heldout/<id>.json` — 색인만(입력은 볼륨) |
 | 뺀 사례 · 대상 아님 | `eval/handoff/excluded.json` |
+| 만드는 스크립트 | `tools/eval/build_handoff_cases.py` (금지 문자열 검사 대상) |
 | 그림 · 영상 · pkl · blend | 레포에 넣지 않는다 — `inputs` 의 경로만 |

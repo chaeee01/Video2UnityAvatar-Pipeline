@@ -73,7 +73,14 @@
     "path": "runs/run_walker_roar_02_f26_20261012_054028/attempts.json"
    }
   ],
-  "redactions": []
+  "redactions": [],
+  "decision_group": {
+   "id": "g2r-walker_roar_02_f49-20261012",
+   "size": 1,
+   "evidence": [],
+   "note": "묶을 근거 없음 — 단독"
+  },
+  "context_after": null
  },
  "schema": "handoff_decision/2",
  "set": "main"

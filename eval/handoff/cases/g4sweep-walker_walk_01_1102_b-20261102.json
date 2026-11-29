@@ -59,10 +59,56 @@
     "kind": "playback_frames",
     "root": "data",
     "path": "06_rig/walker_walk_02_wfix/motions/walker_walk_01_1102_b/_playback/",
-    "exists": true
+    "exists": true,
+    "rig": "walker_walk_02_wfix"
    }
   ],
-  "inputs_checked": "2026-11-29"
+  "inputs_checked": "2026-11-29",
+  "context": {
+   "rig": "walker_walk_02_wfix",
+   "rig_source": "구운 blend 경로의 리그 폴더",
+   "rig_repairs": {
+    "part_constraint": {
+     "islands": 17,
+     "verts": 4379
+    },
+    "seam_smooth": [
+     "armpit",
+     "crotch"
+    ],
+    "bfs_weld": null,
+    "source": {
+     "root": "data",
+     "path": "06_rig/walker_walk_02_wfix/transferred_params.json"
+    }
+   },
+   "rig_history": [
+    {
+     "rig": "walker_walk_02",
+     "adopted": "2026-10-12 11:01:43",
+     "source": {
+      "root": "data",
+      "path": "06_rig/walker/character_prev_walk02_20261022.json"
+     }
+    },
+    {
+     "rig": "walker_walk_02_wfix",
+     "adopted": "2026-10-22 12:04:08",
+     "source": {
+      "root": "data",
+      "path": "06_rig/walker/character_prev_v1_20261106.json"
+     }
+    }
+   ],
+   "role": "move",
+   "role_source": "판정 파일의 role (그때 역할표에서 읽은 값, null = 역할 미지정)",
+   "ground_align": true,
+   "ground_align_source": {
+    "root": "data",
+    "path": "06_rig/walker_walk_02_wfix/motions/walker_walk_01_1102_b/ground_align.json",
+    "note": "역할표 bake.ground_align 필드는 11/06 도입(PS 1029) — 그때 값은 모션 폴더 표지로 판단"
+   }
+  }
  },
  "label": {
   "delivered_as": "walk_slack",
@@ -98,7 +144,18 @@
     "line": 1029
    }
   ],
-  "redactions": []
+  "redactions": [],
+  "decision_group": {
+   "id": "20261102-sweep-accept",
+   "size": 11,
+   "evidence": [
+    {
+     "doc": "docs/PROJECT_STATUS.md",
+     "line": 1029
+    }
+   ]
+  },
+  "context_after": null
  },
  "schema": "handoff_decision/2",
  "set": "main"

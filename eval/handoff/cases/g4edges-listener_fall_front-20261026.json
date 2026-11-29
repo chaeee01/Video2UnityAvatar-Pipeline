@@ -62,10 +62,81 @@
     "kind": "playback_frames",
     "root": "data",
     "path": "06_rig/listener_apose_06_wfixc/motions/listener_fall_front/_playback/",
-    "exists": true
+    "exists": true,
+    "rig": "listener_apose_06_wfixc"
    }
   ],
-  "inputs_checked": "2026-11-29"
+  "inputs_checked": "2026-11-29",
+  "context": {
+   "rig": "listener_apose_06_wfixc",
+   "rig_source": "구운 blend 경로의 리그 폴더",
+   "rig_repairs": {
+    "part_constraint": {
+     "islands": 20,
+     "verts": 221
+    },
+    "seam_smooth": [
+     "armpit",
+     "collar",
+     "crotch"
+    ],
+    "bfs_weld": "off",
+    "source": {
+     "root": "data",
+     "path": "06_rig/listener_apose_06_wfixc/transferred_params.json"
+    }
+   },
+   "rig_history": [
+    {
+     "rig": "listener_apose_04",
+     "adopted": "2026-10-13 17:58:03",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose04_20261013.json"
+     }
+    },
+    {
+     "rig": "listener_apose_05",
+     "adopted": "2026-10-13 22:48:37",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose05_20261015.json"
+     }
+    },
+    {
+     "rig": "listener_apose_06",
+     "adopted": "2026-10-15 14:58:52",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose06_20261021.json"
+     }
+    },
+    {
+     "rig": "listener_apose_06_wfix",
+     "adopted": "2026-10-21 19:04:16",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose06wfix_20261021.json"
+     }
+    },
+    {
+     "rig": "listener_apose_06_wfixc",
+     "adopted": "2026-10-21 20:29:00",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_v1_20261106.json"
+     }
+    }
+   ],
+   "role": null,
+   "role_source": "판정 파일의 role (그때 역할표에서 읽은 값, null = 역할 미지정)",
+   "ground_align": true,
+   "ground_align_source": {
+    "root": "data",
+    "path": "06_rig/listener_apose_06_wfixc/motions/listener_fall_front/ground_align.json",
+    "note": "역할표 bake.ground_align 필드는 11/06 도입(PS 1029) — 그때 값은 모션 폴더 표지로 판단"
+   }
+  }
  },
  "label": {
   "delivered_as": "fall_front",
@@ -104,7 +175,14 @@
     "line": 955
    }
   ],
-  "redactions": []
+  "redactions": [],
+  "decision_group": {
+   "id": "g4edges-listener_fall_front-20261026",
+   "size": 1,
+   "evidence": [],
+   "note": "묶을 근거 없음 — 단독"
+  },
+  "context_after": null
  },
  "schema": "handoff_decision/2",
  "set": "main"
