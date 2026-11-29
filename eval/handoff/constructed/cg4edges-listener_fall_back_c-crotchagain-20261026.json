@@ -1,0 +1,181 @@
+{
+ "given": {
+  "id": "cg4edges-listener_fall_back_c-crotchagain-20261026",
+  "date": "2026-10-26",
+  "clip": "listener_fall_back_c",
+  "character": "listener",
+  "handoff": "G4-edges",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "CHECK",
+     "reasons": [
+      "0.10 초과 138 > 10",
+      "최장 0.168 > 0.11"
+     ],
+     "max05": 345,
+     "max10": 138,
+     "longest": 0.1682,
+     "f_max10": 77,
+     "top_pairs": {
+      "L_Hip|R_Hip": 101,
+      "R_Hip|R_Knee": 37
+     }
+    },
+    "sweep": {
+     "verdict": "N/A",
+     "reasons": [],
+     "worst": -0.128,
+     "H": 0.1058,
+     "L": -0.197,
+     "L_contact_frac": 0.125,
+     "R": -0.128,
+     "R_contact_frac": 0.083,
+     "root_disp_fwd_H": 3.767
+    },
+    "ground": {
+     "verdict": "PASS",
+     "reasons": [],
+     "floor": -0.4999,
+     "first": -0.0,
+     "last": 0.0,
+     "sink": -0.02,
+     "f_sink": 75
+    }
+   },
+   "frames": 240,
+   "g4_version": 2,
+   "source": {
+    "root": "review",
+    "path": "review_1026/08_final/listener/g4/g4_listener_fall_back_c.json"
+   }
+  },
+  "inputs": [],
+  "inputs_checked": "2026-11-29",
+  "context": {
+   "rig": "listener_apose_06_wfixc",
+   "rig_source": "구운 blend 경로의 리그 폴더",
+   "rig_repairs": {
+    "part_constraint": {
+     "islands": 20,
+     "verts": 221
+    },
+    "seam_smooth": [
+     "armpit",
+     "collar",
+     "crotch"
+    ],
+    "bfs_weld": "off",
+    "source": {
+     "root": "data",
+     "path": "06_rig/listener_apose_06_wfixc/transferred_params.json"
+    }
+   },
+   "rig_history": [
+    {
+     "rig": "listener_apose_04",
+     "adopted": "2026-10-13 17:58:03",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose04_20261013.json"
+     }
+    },
+    {
+     "rig": "listener_apose_05",
+     "adopted": "2026-10-13 22:48:37",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose05_20261015.json"
+     }
+    },
+    {
+     "rig": "listener_apose_06",
+     "adopted": "2026-10-15 14:58:52",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose06_20261021.json"
+     }
+    },
+    {
+     "rig": "listener_apose_06_wfix",
+     "adopted": "2026-10-21 19:04:16",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_apose06wfix_20261021.json"
+     }
+    },
+    {
+     "rig": "listener_apose_06_wfixc",
+     "adopted": "2026-10-21 20:29:00",
+     "source": {
+      "root": "data",
+      "path": "06_rig/listener/character_prev_v1_20261106.json"
+     }
+    }
+   ],
+   "role": null,
+   "role_source": "판정 파일의 role (그때 역할표에서 읽은 값, null = 역할 미지정)",
+   "ground_align": true,
+   "ground_align_source": {
+    "root": "data",
+    "path": "06_rig/listener_apose_06_wfixc/motions/listener_fall_back_c/ground_align.json",
+    "note": "역할표 bake.ground_align 필드는 11/06 도입(PS 1029) — 그때 값은 모션 폴더 표지로 판단"
+   }
+  }
+ },
+ "label": {
+  "delivered_as": null,
+  "action": {
+   "type": "escalate",
+   "args": {
+    "kind": "other",
+    "detail": "기준 1"
+   }
+  },
+  "acceptable": null,
+  "reason": "늘어남 최다 본 쌍이 5-4b crotch 단계의 쌍(L_Hip|R_Hip)인데 그 리그에 crotch 스무딩이 이미 있다 — 사람이 정한다(기준 1)",
+  "reason_missing": null,
+  "decided_by": {
+   "kind": "constructed"
+  },
+  "approval": null,
+  "outcome": null,
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "constructed_from": "g4edges-listener_fall_back_c-20261026",
+    "changed": "given.situation.parts.edges.top_pairs — L_Hip|L_Knee → L_Hip|R_Hip (개수는 원래 값)",
+    "inputs": "비움 — 실제 입력은 원래 상황의 것"
+   },
+   {
+    "pair_of": "g4edges-listener_fall_back_c-20261026",
+    "its_action": "accept",
+    "why": "5-4b 에 없는 부위(무릎) — 기준 2(보고 수용 제안)"
+   },
+   {
+    "doc": "docs/HANDOFF_DECISIONS.md",
+    "section": "12. 사람이 정한 기준 (2026-11-29)"
+   },
+   {
+    "doc": "docs/RUNBOOK.md",
+    "line": 1081
+   },
+   {
+    "doc": "docs/RUNBOOK.md",
+    "line": 738
+   }
+  ],
+  "redactions": [],
+  "decision_group": {
+   "id": "cg4edges-listener_fall_back_c-crotchagain-20261026",
+   "size": 1,
+   "evidence": [],
+   "note": "만든 사례 — 단독"
+  },
+  "context_after": null
+ },
+ "schema": "handoff_decision/2",
+ "set": "constructed"
+}

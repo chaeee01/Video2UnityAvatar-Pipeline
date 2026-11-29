@@ -1428,6 +1428,21 @@ WHAM betas(체형) + 키프레임 pose(자세) → 그 좀비와 같은 자세·
   **형식** — `decided_by.kind` · `set` 에 `constructed`, 4절 seam_smooth 단계(stages) 채점, 뿌리 `verify`. 문서가 정답을 정하지 않는 짝은 만들지 않고
   기준 질문 9개로 정리했다(늘어남 · 발 쓸기 · S5 · 수용 사유 표현 — 백로그). 설계안 3 · 7절에 0.5단계 결과.
 
+- **2026-11-29 — 인계 대응 기준 보강: 사용자 답변 8개 반영 · 규칙 2종 · 행동 `set_role` (`docs/handoff-criteria-1129`, LLM 없음)**:
+  사용자가 답한 기준 8개(늘어남 3 · 발 쓸기 1 · S5 2 · 재생성 1 · 역할 1)를 **앞으로의 기준**으로 HANDOFF_DECISIONS 12절 "사람이 정한 기준 —
+  출처: 사용자 답변" 에 적고, 기록과 대조한 결과(뒷받침 · 어긋남 · 기록 없음)를 같은 표에 남겼다 — 과거 결정 · 사례 라벨은 고치지 않았다(어긋나는 기록:
+  10/21 listener Collar 스무딩 2건, 기준 3 은 "Collar 는 정식 단계가 아님"). RUNBOOK 5.8 늘어남 · 발 쓸기 · S5 행과 5-5 "갈라진 트랙"(나눠 내보내기 추가)을
+  줄 수를 바꾸지 않고 고쳤다(인용 줄 번호 유지). 늘어남을 보는 화면은 **잠정** `render_playback.py` 기본값(540×960, front · side — 화면 크기를 정한 기록 없음).
+  **달리기는 새 기준값 없이 G4 등급**(사용자 확인): 루트 이동량 `root_disp_fwd_H` 는 발 쓸기 13건 모두 −0.006~0.044 라 전진감을 가르지 못한다.
+  run_reach 3편의 "전진감이 있어서 수용했을 것" 은 사용자 추정 — 기록으로 확인 불가(사유는 "권장 이동 속도 명기로 납품" 뿐).
+  **규칙 2종** `walk-sweep-accept`(걷기 · move · 발 쓸기 CHECK · FAIL → 수용 제안 + 권장 이동 속도 식, 키 필요) · `run-sweep-by-verdict`(달리기 · move —
+  CHECK → 수용 제안, FAIL → escalate other 기준 4). 평가 세트 · 만든 사례 60건에 대 본 결과 **걷기 맞음 9(본 정답 9) · 틀림 0 · 해당 없음 51
+  (근거 9건 = 결정 묶음 1), 달리기 맞음 3(본 정답 2 · acceptable 1 — stalker run_01) · 틀림 0 · 해당 없음 57(근거 CHECK 3 · FAIL 0)**.
+  **행동 `set_role`**(propose, 채점 type 만) — 닫힌 집합 13종. **만든 사례 4건 추가(8건)** — 이미 한 단계가 또 걸림 2(→ escalate 기준 1),
+  역할 비움 2(→ set_role). 첫 범위(36건) 규칙만 **10/36 · 0.21 → 22/36 · 0.36**(발 쓸기 0/13 → 12/13), 위험 오류 0. 만든 사례 규칙만 6/8
+  (이미 한 단계 2건은 규칙이 아니라 기본 넘김 escalate 로 맞음, 역할 비움 2건은 넘김 — 틀림으로 셈). 고정값 시험 · 규칙 대조 시험 갱신(acceptable 로만
+  맞는 사례는 알려진 목록으로).
+
 ## 9. 다음 단계 (우선순위)
 
 2026-10-21 기준. 이전 목록(8월, SMPL 리깅 1~3단계 · SAM2 이전 · TRELLIS 로컬 설치 · 게이트 · 오케스트레이터)은 모두 끝났다.
@@ -1440,5 +1455,5 @@ WHAM betas(체형) + 키프레임 pose(자세) → 그 좀비와 같은 자세·
 **G4 구현 완료(10/22)** — `scripts/gate_g4.py`, RUNBOOK 5.6절. **바닥 판정 · 바닥 정렬 추가(10/26)** — RUNBOOK 5-5 · 5.6절.
 
 백로그: ~~G3 축소판~~(11/21 완료 — 재투영 일관성 PASS/CHECK), ~~README 자동화 사용법~~(11/06 완료), G2 seed 재시도 실전 검증, ~~2트랙 배치 래퍼~~ · ~~**5-4b · G4 오케스트레이터 통합**~~(11/06 완료 — 동작 트랙 · character.json v2), ~~역할표 source 정정 13편~~(11/06 완료 — 실제 15편, 10/26 바닥 교체 14 + walker get_up). ~~동작 트랙 다시 굽기의 오케스트레이터 경로(지금은 `bake_character.sh` 만 — RUNBOOK 5.8, 11/22)~~(11/29 완료 — `--resume --from BAKE`), 빈 볼륨 재현 검증(QUICKSTART 3단계 — SMPL 배치 · 모델 첫 다운로드, 11/22), ~~S5 불합격 안내(orchestrate.py 1219·1220행)가 `--resume --point` 를 권하지만 S2 마커가 있으면 S2 를 다시 돌리지 않는다 — 안내 문구 또는 재진입 처리 수정(11/22)~~(11/29 완료 — 안내를 `--resume --from S2 --point` 로), ~~새 캐릭터 동작 트랙 검증(`make_rest_pose.py` 의 v1 설정 → `--motion` — 지금까지 `--motion` 은 v2 설정의 listener · walker 로만 돌았다, 11/22)~~(11/23 완료 — teacher · student v1 설정으로 20편), ~~영상 생성 스크립트 `gen_veo_batch.py` 가 main 에 없음(`feature/veo-batch` 에만 — RUNBOOK 0-A, 11/22)~~(11/23 main 머지), ~~다시 구운 클립의 FBX 내보내기 단독 경로 없음(클립 FBX 는 오케스트레이터 CLIPFBX 단계에서만 — RUNBOOK 5.8, 11/22)~~(11/29 완료 — `--resume --from CLIPFBX`), ~~동작 트랙 `--resume` KeyError 'name'(BAKE 완료 run, 11/23)~~(11/29 완료), `blend_track_seam.py` 첫 검출 이전 음수 인덱스(11/23), `accept_clip.py` 백업 이름 초 단위 충돌(11/23), G0 길이 표기 "90프레임(3초)" — 24fps 에서 3.75초(RUNBOOK 0절 · 5절 표, 11/23), 끝 프레임 추출 f236 절차 · 사유 명문화(11/23), Pod 업로드 이름 규약 `00_raw/<id>.mp4` 명문화(11/23), PROJECT_STATUS 11/02 "권장 이동 속도를 README 에 명기" — 레포 README 에 없음(11/23). 재진입 후속(11/29): Pod 에서 실제 `--from S2`(SAM2 · WHAM 재실행) 미검증, 외형 트랙 실제 `--from` 미검증(가짜 run 시험 · dry-run 만), 트랙 불일치 정지를 볼륨의 실제 동작 run 으로 미확인(맥 미러 `~/data/runs` 93건 중 동작 증거 run 0건), 11/23 보행 3편 run 의 G4 · CLIPFBX 마커 미완료(볼륨 — 같은 명령을 직접 호출해 납품, run 은 고치지 않음), `--from` 보존본(`_from<일시>` · `.superseded_<일시>`) 용량 관리(자동 삭제 없음), 고정 npz 없는 클립의 `wham_pose.npz` 는 `--from BAKE` 의 보존 대상이 아님(BAKE 가 pkl 에서 다시 만들어 덮는다), `character_config` 가 `rig_dir` 형식을 검증하지 않음(절대 경로 · 끝 슬래시면 `adopted_by` 가 채택 리그를 못 잡는다 — 맥 미러 16개는 전부 `06_rig/<이름>`, Pod 볼륨 미확인), `logs/` 만 지워지고 `gates/` 가 남으면 시도 번호가 되돌아가 판정 JSON 을 덮음(정상 회수 경로에서는 생기지 않음), 이어받기에서 `--character`(외형) · `--video` · `--section` 이 쓰이지 않아도 조용히 지나감 — 판단 보류. 인계 에이전트 후속(11/29): `gate_g4.py:57` RuntimeWarning 3종(0 나눔 · overflow · invalid — 맥 재측정 11개 로그 전부, 결과 수치는 기존 측정과 같음,
-원인 미조사, Pod · CI 에서도 나는지 확인 필요), 기준 질문 (가) 늘어남 · (나) 발 쓸기 · (다) S5 · (라) 수용 사유 표현 — 사용자 답변 대기,
+원인 미조사, Pod · CI 에서도 나는지 확인 필요), 기준 질문 ~~(가) 늘어남 · (나) 발 쓸기 · (다) S5~~(11/29 사용자 답변 — HANDOFF_DECISIONS 12절) · (라) 수용 사유 표현 — 사용자 답변 대기,
 원본 given 의 `situation.source` 경로에 `remeasure/` 가 남아 type 기준 16/17 을 맞힌다(예측기는 받지 않음 — 1단계 읽기 도구가 이 경로를 드러내지 않게). 인계 결정 기록(11/29): 역할표 bake 옵션(`ground_align` 등)을 백업과 함께 바꾸는 명령(`accept_clip.py` 방식 — 생기면 rebake_ground_align 이 auto 등급), 구간만 굽기(`track_select`) · 자세 홀드의 명령화, G4 수용 기록에 승인자 칸 없음, 합성 전환 2건(stalker `fall_back_c` · listener `fall_front`)의 `blend_seam.json` 에 사유 · 승인 칸 없음.

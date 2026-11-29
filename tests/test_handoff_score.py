@@ -127,6 +127,36 @@ def main():
     check("늘어남 — G4 이전 모양도 같은 이름으로 맞춰 같은 답", R.apply(edges({"L_Hip|R_Hip": 30}, [], "old"))["action"]["args"] == {"stage": "crotch"})
     check("늘어남 — 개수 없는 본 쌍 목록은 해당 없음", R.apply(edges(["L_Hip|R_Hip"], [], "old")) is None)
 
+    sys.path.insert(0, str(REPO / "scripts"))
+    import g4_rules as GR
+    check("발 쓸기 기준값 = scripts/g4_rules.py (RUNBOOK 5.8 발 쓸기 행)", (R.SWEEP_PASS, R.SWEEP_FAIL) == (GR.SWEEP_PASS, GR.SWEEP_FAIL))
+
+    def sweep(clip, worst, role="move"):
+        verdict = GR.judge_sweep(worst, worst, role, clip)[0]
+        return {"id": "w", "handoff": "G4-sweep", "clip": clip, "context": {"role": role},
+                "situation": {"verdict": verdict, "parts": {"sweep": {"verdict": verdict, "worst": worst, "L": worst, "R": worst}},
+                              "g4_version": 3, "source": {}}}
+    for clip, w, want in [("x_walk_01", -0.05, ("accept", "walk-sweep-accept")), ("x_walk_01", -0.3, ("accept", "walk-sweep-accept")),
+                          ("x_run_01", -0.3, ("accept", "run-sweep-by-verdict")), ("x_run_01", -0.1, ("escalate", "run-sweep-by-verdict"))]:
+        out = R.apply(sweep(clip, w))
+        check(f"발 쓸기 — {clip} {w} → {want[0]} ({want[1]})", out and out["action"]["type"] == want[0]
+              and f"rule:{want[1]}" in out["basis"], out)
+    out = R.apply(sweep("x_run_01", -0.1))
+    check("달리기 FAIL → escalate other · 기준 4", out["action"]["args"]["kind"] == "other" and "기준 4" in out["action"]["args"]["detail"], out)
+    check("발 쓸기 수용 제안은 권장 이동 속도(키 필요)를 적는다", "캐릭터 키" in R.apply(sweep("x_walk_01", -0.05))["reason"])
+    check("발 쓸기 — 역할 비움은 해당 없음", R.apply(sweep("x_run_01", -0.3, None)) is None)
+    check("발 쓸기 — inplace 는 해당 없음", R.apply(sweep("x_walk_01", -0.05, "inplace")) is None)
+    check("발 쓸기 — walker 이름은 걷기가 아니다", R.apply(sweep("walker_idle", -0.05)) is None)
+    check("발 쓸기 — 종류를 모르는 클립은 해당 없음", R.apply(sweep("x_crawl", -0.05)) is None)
+    diff = []
+    for p in sorted((REPO / "eval" / "handoff").glob("*/g4sweep-*.json")) + sorted((REPO / "eval" / "handoff").glob("*/cg4sweep-*.json")):
+        c = json.loads(p.read_text())
+        part = ((c["given"].get("situation") or {}).get("parts") or {}).get("sweep") or {}
+        if part.get("verdict") and (c["given"].get("context") or {}).get("role") == "move":
+            if R._sweep_grade(V.view(c["given"])) != part["verdict"]:
+                diff.append(p.name)
+    check("평가 세트 — 나쁜 발 값으로 다시 가른 등급 = 판정 파일의 발 쓸기 등급 (role move)", not diff, diff)
+
     print("3b. 보여 줄 칸 (view)")
     v_new, v_old = V.view(edges({"L_Hip|R_Hip": 30}, [])), V.view(edges({"L_Hip|R_Hip": 30}, [], "old"))
     check("두 모양이 같은 칸 이름 · 같은 값", v_new == v_old, (v_new, v_old))

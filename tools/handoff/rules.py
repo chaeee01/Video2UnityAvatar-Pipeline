@@ -45,7 +45,51 @@ def _edges_unsmoothed_seam(g):
                       basis=["rule:edges-unsmoothed-seam", "top_pairs", "rig_seam_smooth"])
 
 
-RULES = {"ground-check-rebake": _ground_check_rebake, "edges-unsmoothed-seam": _edges_unsmoothed_seam}
+# 발 쓸기 등급 — RUNBOOK 5.8 발 쓸기 행 "나쁜 발 기준 PASS ≤ −0.45, FAIL > −0.20" (= scripts/g4_rules.py SWEEP_PASS · SWEEP_FAIL,
+# 시험이 대조한다). 보여 줄 칸에 등급 칸이 없어 나쁜 발 값(worst)에서 같은 기준으로 다시 가른다 — 새 기준값이 아니다.
+SWEEP_PASS, SWEEP_FAIL = -0.45, -0.20
+SPEED_NOTE = "권장 이동 속도 = |발 쓸기| × 캐릭터 키 × 리그 비율(머리–발목 ÷ 전체 키) — 캐릭터 키(게임팀 · 기획 값) 필요"
+
+
+def _sweep_grade(g):
+    w = g.get("worst")
+    if w is None:
+        return None
+    return "PASS" if w <= SWEEP_PASS else ("CHECK" if w <= SWEEP_FAIL else "FAIL")
+
+
+def _walk_sweep_accept(g):
+    """걷기 · role = move · 발 쓸기 CHECK · FAIL → accept{sweep} 제안 + 권장 이동 속도 (사람이 정한 기준 4, 2026-11-29).
+    클립 종류는 이름으로만 정한다(보여 줄 칸 clip_kind — 역할표에 종류 필드가 없다)."""
+    if g.get("handoff") != "G4-sweep" or g.get("role") != "move" or g.get("clip_kind") != "walk":
+        return None
+    grade = _sweep_grade(g)
+    if grade not in ("CHECK", "FAIL"):
+        return None
+    return prediction("accept", {"gate": "sweep"},
+                      reason=f"걷기 · 이동용 · 발 쓸기 {grade}({g['worst']}) — 수용을 제안한다(Unity 이동 속도로 맞춘다). {SPEED_NOTE}",
+                      basis=["rule:walk-sweep-accept", "handoff", "role", "clip_kind", "worst"])
+
+
+def _run_sweep_by_verdict(g):
+    """달리기 · role = move — 발 쓸기 CHECK → accept{sweep} 제안 + 권장 이동 속도, FAIL → 수용하지 않고 사람에게
+    (재생성 / set_role inplace / 이식 중 사람이 정한다). G4 의 기존 등급만 쓴다(사람이 정한 기준 4, 2026-11-29 사용자 확인)."""
+    if g.get("handoff") != "G4-sweep" or g.get("role") != "move" or g.get("clip_kind") != "run":
+        return None
+    grade = _sweep_grade(g)
+    if grade == "CHECK":
+        return prediction("accept", {"gate": "sweep"},
+                          reason=f"달리기 · 이동용 · 발 쓸기 CHECK({g['worst']}) — 수용을 제안한다. {SPEED_NOTE}",
+                          basis=["rule:run-sweep-by-verdict", "handoff", "role", "clip_kind", "worst"])
+    if grade == "FAIL":
+        return prediction("escalate", {"kind": "other", "detail": "기준 4 — 달리기 발 쓸기 FAIL: 재생성 / set_role(inplace) / 이식(reroute)"},
+                          reason=f"달리기 · 이동용 · 발 쓸기 FAIL({g['worst']}) — 수용하지 않는다. 재생성 · 역할 inplace · 이식 중 사람이 정한다",
+                          basis=["rule:run-sweep-by-verdict", "handoff", "role", "clip_kind", "worst"])
+    return None
+
+
+RULES = {"ground-check-rebake": _ground_check_rebake, "edges-unsmoothed-seam": _edges_unsmoothed_seam,
+         "walk-sweep-accept": _walk_sweep_accept, "run-sweep-by-verdict": _run_sweep_by_verdict}
 
 
 def apply(given):

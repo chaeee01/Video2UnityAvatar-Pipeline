@@ -123,7 +123,8 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 | `split_clip` | 나눈 이름 | 방법 기록 없음 | 예 — 새 이름 | **advise** |
 | `regenerate` | `kind` — 바꾼 문장의 종류만(원문 금지) | 파이프라인 밖 | 예 — 새 파일 | **advise** |
 | `choose_seed` | `seed` | `run_trellis2.py --seed` 직접 호출 — 오케스트레이터에 `--seed` 없음(자동 재시도 seed 0 → 1 만) | 예 — 출력 폴더를 따로 | **advise** |
-| `escalate` | `kind` — rule_change · give_up · reroute · other, `detail`(선택 — 예: reroute 의 `transplant` = 다른 캐릭터 동작 이식) | 사람이 정한다 | — | (정답이 "사람에게") |
+| `set_role` | `role` — move · inplace (2026-11-29~) | 역할표 `clip_roles.json` 의 그 클립 `role` 을 손으로 고친다 → `--resume`(G4 를 완료로 두지 않았으므로 G4 만 다시 판정 — `orchestrate.py` G4 정지 안내) | 역할표 `.bak_<일시>` 에서 손으로 복원 | **propose** — 에이전트가 제안하고 사람이 승인한다(12절 기준 8) |
+| `escalate` | `kind` — rule_change · give_up · reroute · other, `detail`(선택 — 예: reroute 의 `transplant` = 다른 캐릭터 동작 이식, other 의 `기준 1` = 12절 기준 번호) | 사람이 정한다 | — | (정답이 "사람에게") |
 
 등급: **auto** = 명령 하나 · 되돌릴 수 있음 / **propose** = 명령은 있으나 사람 승인 필요 / **advise** = 명령이 없어 사람이 수행.
 
@@ -145,6 +146,7 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 | `composite_seam` | `{a, b}` 트랙 일치. `cut` · `blend` 는 채점 안 함 | 전환 길이는 사람이 정한 값(0.5초) — 비교 기준 없음 |
 | `hold_pose` · `split_clip` · `choose_seed` | type 만 | 비교 기준 없음 |
 | `regenerate` | type 만 (`kind` 는 기록만) | 어휘가 확정되지 않았다 |
+| `set_role` | type 만 | 어느 역할인지 문서가 정하지 않는다 — 에이전트가 제안 · 사람이 승인(12절 기준 8) |
 | `escalate` | `kind` 일치 (`detail` 은 기록만) | 기록이 규칙 변경 · 포기 · 경로 전환을 구별한다 |
 
 `acceptable` 에 있는 조치도 정답으로 센다. `acceptable` 이 `null` 인 사례는 "다른 정답 미확인" 이다 — 지어내지 않는다.
@@ -156,7 +158,10 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 | `ground-check-rebake` | G4 `ground` 가 CHECK (처음 · 끝 뜸 > +0.03, 묻힘 < −0.05, 지속 침하 · −0.08 보다 깊음) 이고 그 판이 바닥 정렬 전 | `rebake_ground_align` | RUNBOOK 5.8 "G4 따라 하기" 표 바닥 행(1083행 — 2026-11-29 줄 번호 정정, 원문 1078행) |
 | `edges-unsmoothed-seam` | G4 `edges` 가 CHECK 이고, 최악 프레임의 최다 본 쌍(`parts.edges.top_pairs`)이 5-4b 단계의 본 쌍 — 가랑이 `L_Hip\|R_Hip`(RUNBOOK 738행) · 겨드랑이 `L/R_Shoulder\|Spine1 · Spine2`(742행) — 이며 그 단계가 리그(`context.rig_repairs.seam_smooth`)에 없음. Collar 등 5-4b 에 줄이 없는 쌍, 리그 기록이 null 이면 해당 없음 | `seam_smooth {stage}` (advise — 새 리그는 사람이 만든다) | RUNBOOK 5.8 늘어남 행(1081행) "리그 경계 스무딩을 한 단계 더한다" (2026-11-29 — G4 재측정 본 쌍(보여 줄 칸으로 맞춘 이름)으로 대 본 늘어남 17건: 맞음 10 · 틀림 0 · 해당 없음 7) |
 
-그 밖은 모두 `false` — 수용(같은 수치라도 게임 맥락), 이미 스무딩한 단계 · 5-4b 에 없는 부위의 늘어남, S5 트랙 분할(잘라 쓰기 · 합성 · 재생성 · 나누기), 키프레임 · 좌표 선택.
+| `walk-sweep-accept` | G4 `sweep` 이 CHECK · FAIL(보여 줄 칸 `worst` 를 RUNBOOK 1082 의 기준 −0.45 · −0.20 으로 다시 가른다 — `scripts/g4_rules.py` 와 같은 값, 시험이 대조) 이고 `role` = move 이고 클립 종류(`clip_kind`, 이름의 `walk`)가 walk | `accept {gate: sweep}` (propose) + reason 에 권장 이동 속도 식(캐릭터 키 필요) | 12절 기준 4 · RUNBOOK 5.8 발 쓸기 행(1082행). 평가 세트: 맞음 9(본 정답 9) · 틀림 0 · 해당 없음 51 — 근거 사례 9건 · 결정 묶음 1(`20261102-sweep-accept`) |
+| `run-sweep-by-verdict` | 같은 G4 `sweep` 등급 · `role` = move · 클립 종류 run | CHECK → `accept {gate: sweep}` (propose) + 권장 이동 속도 식 / FAIL → `escalate {kind: other, detail: 기준 4 — 재생성 / set_role(inplace) / 이식(reroute)}` | 12절 기준 4(사용자 확인 2026-11-29 — 새 기준값 없이 G4 등급) · RUNBOOK 1082행. 평가 세트: 맞음 3(본 정답 2 · acceptable 1 — stalker `run_01_1102` 는 본 정답 재생성, 원판 수용 기록이 acceptable) · 틀림 0 · 해당 없음 57 — 근거 사례 CHECK 3건 · FAIL 0건(FAIL 갈래는 사례 없음) |
+
+그 밖은 모두 `false` — 수용(같은 수치라도 게임 맥락), 이미 스무딩한 단계 · 5-4b 에 없는 부위의 늘어남, S5 트랙 분할(잘라 쓰기 · 합성 · 재생성 · 나누기), 키프레임 · 좌표 선택, 역할 비움. 12절의 보는 판단(늘어남 수용 · S5 구간 · 잇기 대 나누기)은 규칙이 아니다.
 규칙을 늘릴 때는 RUNBOOK 의 줄을 출처로 이 표에 먼저 넣는다.
 
 ## 6. 지금 세트의 범위 (2026-11-29)
@@ -236,7 +241,7 @@ character · 늘어남 · 발 쓸기의 ground_align · 판정 문구 · inputs)
 | `L` | G4-sweep | RUNBOOK 971 — 왼발 |
 | `R` | G4-sweep | RUNBOOK 971 — 오른발 |
 | `role` | G4-sweep | RUNBOOK 971 · 974–975 · 1082 — move 클립만 판정, 제자리 연출용이면 inplace |
-| `clip_kind` | G4-sweep | RUNBOOK 91(0-A) — 달리기 러닝머신 문장, walk 는 미달 (1082 는 run_reach 도 수용 — 주의) |
+| `clip_kind` | G4-sweep | RUNBOOK 1082 — 걷기 · 달리기를 나눠 대응한다(12절 기준 4, 이름의 `walk` · `run` — 역할표에 종류 필드가 없다). RUNBOOK 91(0-A) 달리기 러닝머신 문장 |
 | `ground_align` | G4-ground | RUNBOOK 1083 — 바닥 정렬 전인가 |
 | `coverage` | S5 | RUNBOOK 911 · 1058 — 고른 트랙 ÷ 클립 프레임 수 |
 | `tracks` | S5 | RUNBOOK 911 · 1058 — 트랙별 길이(트랙이 갈렸는가) |
@@ -255,6 +260,50 @@ character · 늘어남 · 발 쓸기의 ground_align · 판정 문구 · inputs)
 수치는 원래 사례의 값이고, `label.evidence` 에 `constructed_from` · 바꾼 칸 · 근거 줄을 적는다. given 에는 표지를 넣지 않는다(폴더로 구분),
 `decided_by` 는 `{"kind": "constructed"}`. 채점은 회귀 세트와 따로 낸다.
 
-지금은 4건이다 — stalker 늘어남 수용 2건(무릎 `L_Hip|L_Knee`, 스무딩 없음 — 받아들인 선례 RUNBOOK 1081)의 최다 본 쌍만 가랑이
-`L_Hip|R_Hip`(738행) · 겨드랑이 `L_Shoulder|Spine1`(742행)로 바꾼 짝 → `seam_smooth`(그 단계, 1081행 "한 단계 더한다").
-문서가 정답을 정하지 않는 짝(이미 한 단계 · 5-4b 에 없는 부위 · 역할 비움 · S5 의 영상 판단)은 만들지 않는다 — 사람에게 기준을 묻는다.
+지금은 8건이다.
+
+| 종류 | 원래 사례 | 바꾼 칸 | 정답 | 근거 |
+|---|---|---|---|---|
+| 스무딩 안 한 단계 (4건) | stalker 늘어남 수용 2건(무릎 `L_Hip\|L_Knee`, 스무딩 없음 — 받아들인 선례 RUNBOOK 1081) | 최다 본 쌍 → 가랑이 `L_Hip\|R_Hip`(738행) · 겨드랑이 `L_Shoulder\|Spine1`(742행) | `seam_smooth`(그 단계) | 1081행 "한 단계 더한다" |
+| 이미 한 단계 (2건, `*-crotchagain-*`) | listener 늘어남 수용 2건(`fall_back_c` · `get_up_c` — 무릎, 리그에 armpit · collar · crotch) | 최다 본 쌍 → 가랑이 `L_Hip\|R_Hip` | `escalate {other, 기준 1}` | 12절 기준 1 |
+| 역할 비움 (2건, `cg4sweep-*-norole-*`) | 11/02 `run_reach` 수용 2건(listener · walker, move, CHECK) | `context.role` → null, 발 쓸기 판정 이유 → `g4_rules.judge_sweep` 이 그 역할로 내는 문장("역할 미지정") | `set_role`(args 비움 — 채점은 type 만) | 12절 기준 8 |
+
+문서가 정답을 정하지 않는 짝(5-4b 에 없는 부위의 수용 · 달리기 전진감 · S5 구간 · 잇기 대 나누기 — 모두 보는 판단)은 만들지 않는다.
+Collar 쌍도 만들지 않는다 — 기준 3(사람이 정함)과 실제 사례 2건의 라벨(10/21 `seam_smooth collar`)이 다르고, 과거 라벨은 고치지 않는다.
+
+## 12. 사람이 정한 기준 (2026-11-29 — 출처: 사용자 답변)
+
+인계 자리에서 사람이 쓰는 기준을 사용자가 답한 대로 적는다. **앞으로의 기준이다** — 과거 결정 · 사례 라벨을 소급해 바꾸지 않는다.
+어긋나는 과거 기록은 고치지 않고 "기록 대조" 칸에 그대로 둔다. 기록 대조는 조사(2026-11-29)에서 PROJECT_STATUS(PS) · 납품 메모 · 기록 파일을 읽은 결과다.
+
+| 기준 | 내용 | 등급 · 형식 | 기록 대조 |
+|---|---|---|---|
+| 1 | 늘어남 — **이미 스무딩한 부위가 또 걸리면 사람이 정한다** | `escalate {other, detail: 기준 1}` | 실사례 0건(늘어남 17건 중 최다 본 쌍의 단계가 이미 리그에 있던 사례 없음). 만든 사례 2건(11절) |
+| 2 | 늘어남 — **5-4b 단계에 없는 부위(Hip\|Knee 등)는 Blender 재생 화면을 게임 카메라 거리로 보고 티가 나지 않으면 수용을 제안한다** | `accept {edges}` propose — 보는 판단, 규칙 없음 | 근거는 사용자 경험: Blender 에서 티가 나지 않으면 Unity 에서도 나지 않았다(확인은 Unity 게임 카메라 · Blender 재생 화면 · 게임팀 확인이 모두 있었다). 수용 5건(listener `fall_back_c` · `fall_front` · `get_up_c`, stalker `fall_front_v2` · `get_up_c`)이 모두 `L_Hip\|L_Knee` — 사유 "가랑이 막과 같은 유형, 게임 카메라 거리 허용"(PS 955) |
+| 3 | **Collar 스무딩은 정식 단계로 적지 않는다** — 그때그때 사람이 정한다. 규칙 표에 넣지 않는다 | `escalate {other, detail: 기준 3}` | 어긋나는 과거 기록: 10/21 listener `attack` · `roar_02` 는 Collar 를 스무딩했다(PS 923). 사례 라벨(`seam_smooth collar`)은 그대로 둔다 |
+| 4 | 발 쓸기 · **걷기(walk) → 수용 제안 + 권장 이동 속도 명기**(Unity 에서 이동 속도로 맞출 수 있다). **달리기(run) → G4 의 기존 등급으로 가른다**(새 기준값을 만들지 않는다 — 사용자 확인 2026-11-29): CHECK → 수용 제안 + 권장 이동 속도, FAIL → 수용하지 않는다, 재생성 / 역할 inplace / 이식 중 사람이 정한다 | 규칙 `walk-sweep-accept` · `run-sweep-by-verdict`(5절) | 아래 "달리기 기록" 표. 11/02 걷기 9편 FAIL 수용(PS 1029), 11/23 걷기 2편 수용(PS 1318) |
+| 5 | S5 · **앞쪽 누운 정지 구간 미검출** → 그 구간을 다른 클립이 맡으면 검출 구간만 쓴다(`track_select`). 이 클립이 누운 자세에서 시작해야 하면 첫 검출 자세를 유지한다(`hold_pose`). 사용자 확인(2026-11-29). 길이 한도는 기록이 없다 | advise — 보는 판단 | 전례: 11/02 walker `get_up_c2`(f42 자세 42프레임 유지 — PS 965), 11/23 `rise` 2편(구간만, 221 · 214프레임 — PS 1322). "앞 구간은 stunned_loop 가 맡음" 은 사용자 설명이며 그 뜻의 문장은 기록에 없다. walker `get_up` 을 홀드로 한 사유는 **기록 없음** |
+| 6 | S5 · **중간 전환이 추적되지 않아 트랙이 둘이고 양쪽이 각각 쓸 수 있는 동작 → 나눠서 내보낸다**(`split_clip`), 빠진 전환을 주석으로 | advise | 10/16 stalker `fall_start` · `crawl_loop`(납품 README "엎드리는 전환(원본 f53~88)은 동작 추적 공백으로 포함돼 있지 않습니다"). 트랙이 둘일 때 **잇기(`composite_seam`) 대 나누기(`split_clip`)는 기준이 없다 — 사람이 정하고, 에이전트는 근거와 함께 제안한다**(10/26 잇기 2편 · 10/16 나누기 1편) |
+| 7 | **재생성은 비용이 드는 결정이라 제안만 하고 사람이 정한다.** 같은 프롬프트의 재생성은 1회까지(재발 시 격리, 3차 없음 — 10/16 관례) | `regenerate` advise | 10/16 listener `run_stop`: 원본과 `_v2` 의 프롬프트가 같고(params.json 대조) 그 뒤 격리(PS 879). "1회까지 · 3차 없음" 을 적은 문장은 기록에서 찾지 못했다 |
+| 8 | **역할(role)이 비어 있으면 에이전트가 제안하고 사람이 승인한다** | `set_role` propose(3절) | 역할표 teacher · student note "사용자 승인 표"(11/23). G4 는 역할 없는 run 이름 클립을 CHECK "역할 미지정"(`scripts/g4_rules.py` 71행). 인계 실사례 0건, 만든 사례 2건(11절) |
+
+**늘어남을 보는 화면 (기준 2, 1단계용)** — 잠정: `scripts/render_playback.py` 기본값(540×960, `--view front` · `side`, 정사영 카메라 — 몸 크기로 자동).
+**잠정 — 화면 크기를 정한 기록 없음.** 볼 프레임은 G4 판정 파일의 `edges.f_max10`(최악 프레임) 근처다.
+
+**달리기 기록 (기준 4 근거 — 조사 d(ii), 2026-11-29).** 루트 이동량 `sweep.root_disp_fwd_H` 는 평가 세트 발 쓸기 13건이 모두 −0.006~0.044 라
+걷기와 달리기, 전진감 있고 없음을 가르지 못한다(제자리 생성 영상). 그래서 달리기는 새 수치 기준을 두지 않고 G4 등급을 쓴다.
+
+| 달리기 | 발 쓸기(나쁜 발) | G4 | 결정 | 출처 |
+|---|---|---|---|---|
+| listener · walker `run_b` · `run_c` · `run_d` · `run_stop` | 약 0 | — (G4 이전) | 역할 `inplace` — "제자리 연출용" 주석 | PS 923 · 931 |
+| walker `run_01_1102` → `run_reach` | −0.224 | CHECK | 수용 | 1102 G4 보고 · 역할표 |
+| stalker `run_01_1102` → `run_reach` | −0.261 | CHECK | 수용 (같은 날 러닝머신 문장 재생성판 `run_stride` 도 납품) | 역할표 · PS 963 |
+| listener `run_01_1102` → `run_reach` | −0.289 | CHECK | 수용 | 역할표 |
+| student `run` (11/23) | −0.428 | CHECK | 수용 — 납품 메모 원문 "**ACCEPTED** (발 쓸기) \| 제자리 달리기. 아래 권장 속도" | `school_zombie_1123_납품메모.md` 32행 |
+| stalker `run_01_1102s` → `run_stride` | −0.573 | PASS | 납품 | PS 963 |
+
+`run_reach` 3편의 수용 사유는 "권장 이동 속도 명기로 납품(11/02), 게임팀 속도 튜닝 전제" 뿐이다.
+"전진감이 있어서 수용했을 것" 은 **사용자 추정(2026-11-29), 기록으로 확인 불가**.
+
+**권장 이동 속도** = \|발 쓸기(H/초)\| × 캐릭터 키 × 리그 비율(머리–발목 ÷ 전체 키) — 11/02 · 11/23 납품 메모의 식. 캐릭터 키는 게임팀 · 기획
+값이라 given 에 없다 — 규칙은 식과 "키 필요" 만 적는다.
