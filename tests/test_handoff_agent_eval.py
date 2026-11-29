@@ -64,6 +64,9 @@ def main():
             check("전체 점수 — 회귀 세트 52 · 첫 범위", r["score"]["summary"]["전체"]["n"] == 52 and "첫 범위" in r["score"]["summary"], "")
             rep = r["repeat"]
             check("흔들림 — 두 사례 × 2회, 같은 답 비율", len(rep["cases"]) == 2 and all(c["runs"] == 2 for c in rep["cases"]), rep)
+            check("흔들림 — 회차별 도구 순서 · 모델 오류 칸", all(len(c["tools"]) == 2 and c["tools"][0] == ["view", "rules_check", "decide"]
+                  and c["model_errors"] == [None, None] for c in rep["cases"]), rep["cases"][0].get("tools"))
+            check("(다) 모델 호출 오류 칸", "model_errors" in rc_ and "score_excluding_model_errors" in r, list(rc_))
             for sec in ("(가)", "(나)", "(다)", "(라)"):
                 check(f"MD 에 {sec} 절", sec in text)
     with tempfile.TemporaryDirectory() as tmp:
@@ -80,6 +83,13 @@ def main():
               and r["label"].startswith("첫 호출 2회째") and "실행 표지: 첫 호출 2회째" in md
               and r["per_case"][0]["trace"]["tool_calls"], out[-300:])
         check("thinking 칸 — 보고 토큰 · 미보고 횟수", set(r["thinking"]) == {"reported_tokens", "unreported_calls", "note"}, r["thinking"])
+
+    with tempfile.TemporaryDirectory() as tmp:
+        rc, out = run([EVAL, "--model", "fake-rule-policy", "--out", tmp, "--limit-cases", "0", "--repeat", "2",
+                       "--repeat-ids", "g4ground-lurker_idle-20261026"])
+        r = json.loads(next(Path(tmp).glob("agent_*.json")).read_text())
+        check("--limit-cases 0 → 본 평가 0건 · 흔들림 반복만", rc == 0 and r["cases_run"] == 0 and r["repeat"]["cases"][0]["runs"] == 2,
+              out[-300:])
 
     print("2. 금액 상한 — 평가 전체")
     with tempfile.TemporaryDirectory() as tmp:

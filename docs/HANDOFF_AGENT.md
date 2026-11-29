@@ -22,11 +22,16 @@
    실행할 터미널에서 레포 폴더로 가서 **이 한 줄**을 친다(키 값이 화면 · 명령 기록에 남지 않는다 — 파일에서 읽어 넣기만 한다):
 
    ```bash
-   export GEMINI_API_KEY="$(grep '^GEMINI_API_KEY=' .env | cut -d= -f2-)"; unset GOOGLE_API_KEY
-   [ -n "$GEMINI_API_KEY" ] && echo "키 있음" || echo "키 없음"     # 값은 찍지 않는다
+   export GEMINI_API_KEY="$(grep '^GEMINI_API_KEY=' .env | cut -d= -f2-)"
+   unset GOOGLE_API_KEY
+   [ -n "$GEMINI_API_KEY" ] && echo "키 있음" || echo "키 없음"
    ```
 
-   - `echo $GEMINI_API_KEY` 처럼 값을 출력하지 않는다. 끝나면 `unset GEMINI_API_KEY`(터미널을 닫아도 사라진다).
+   셋째 줄은 키가 들어갔는지만 알려 주고 값은 찍지 않는다.
+   - **붙여넣는 블록에는 `#` 주석 줄을 넣지 않는다.** macOS 기본 셸(zsh)의 대화형 창은 `#` 주석을 받지 않아 그 줄을 명령으로
+     읽는다(2026-11-29 관통 때 `zsh: unknown file attribute: ^,` — 주석 속 괄호 때문. 다음 줄은 그대로 실행됐다). 설명은 블록 밖 글로 둔다.
+   - `echo $GEMINI_API_KEY` 처럼 값을 출력하지 않는다. 끝나면 `unset GEMINI_API_KEY` 를 **따로 한 줄**로 친다(주석 · 다른 명령과
+     같은 줄에 두지 않는다). 터미널 창을 닫아도 사라진다.
    - `GOOGLE_API_KEY` 도 설정돼 있으면 에이전트가 거부한다(공식 문서 — 둘 다 있으면 GOOGLE_API_KEY 가 우선 — 어느 키가 쓰였는지 헷갈리지 않게).
    - 무료 등급 키는 쓰지 않는다(가격표의 무료 등급 칸 "Used to improve our products: Yes").
 3. **멈춘 run 하나를 맡긴다 (시험 볼륨 사본에서만 — 5절):**

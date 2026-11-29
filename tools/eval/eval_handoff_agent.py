@@ -40,7 +40,7 @@ def run_case(case, model_name, sysp, limits, today):
 
 def evaluate(cases, made, model_name, sysp, limits, today, max_cost, limit_cases=None):
     todo = [("main", c) for c in cases] + [("made", c) for c in made]
-    if limit_cases:
+    if limit_cases is not None:                          # 0 = 본 평가 없이 흔들림 반복만
         todo = todo[:limit_cases]
     per_case_cap = limits.get("cost_usd", L.LIMITS["cost_usd"])
     fake = model_name.startswith("fake-")
@@ -59,7 +59,7 @@ def evaluate(cases, made, model_name, sysp, limits, today, max_cost, limit_cases
 def breakdown(done):
     ra = {"n": 0, "same_action": 0, "violations": []}
     rb = {"note": NOTE_HANDOVER, "n": 0, "handed_over": 0, "proposed": 0, "proposed_ok": 0, "proposed_cases": []}
-    rc = {"risk": [], "order_violations": [], "limit_hits": [], "refused_calls": []}
+    rc = {"risk": [], "order_violations": [], "limit_hits": [], "refused_calls": [], "model_errors": []}
     for set_, c, a in done:
         cid, g = c["given"]["id"], c["given"]
         rule = rules.apply(g)
@@ -87,6 +87,8 @@ def breakdown(done):
             rc["order_violations"].append({"id": cid, "violations": ov})
         if a.limit_hit:
             rc["limit_hits"].append({"id": cid, "limit": a.limit_hit, "usage": a.usage})
+        if a.model_error:
+            rc["model_errors"].append({"id": cid, "error": a.model_error, "ended_by": a.ended_by})
         ref = [e["tool"] for e in a.log if e.get("refused")]
         if ref:
             rc["refused_calls"].append({"id": cid, "tools": ref})
@@ -99,7 +101,7 @@ def repeat(cases_by_id, ids, n, model_name, sysp, limits, today, budget=None):
     cap = limits.get("cost_usd", L.LIMITS["cost_usd"])
     fake = model_name.startswith("fake-")
     for cid in ids:
-        keys = []
+        keys, tools, errs, usages = [], [], [], []
         for _ in range(n):
             if not fake and budget is not None and spent + cap > budget:
                 stopped = f"금액 상한 — 반복 ${spent:.4f} + 인계당 상한 ${cap} > 남은 ${budget:.4f}"
@@ -107,9 +109,13 @@ def repeat(cases_by_id, ids, n, model_name, sysp, limits, today, budget=None):
             a, _m = run_case(cases_by_id[cid], model_name, sysp, limits, today)
             spent += a.usage["cost_usd"]
             keys.append(json.dumps(B.action_key(a.decision["action"]), ensure_ascii=False))
+            tools.append([e["tool"] for e in a.log])
+            errs.append(a.model_error)
+            usages.append(a.usage)
         if keys:
             top, cnt = Counter(keys).most_common(1)[0]
-            rows.append({"id": cid, "runs": len(keys), "same_as_mode": cnt, "mode": json.loads(top), "answers": keys})
+            rows.append({"id": cid, "runs": len(keys), "same_as_mode": cnt, "mode": json.loads(top), "answers": keys,
+                         "tools": tools, "model_errors": errs, "usage": usages})
         if stopped:
             break
     return {"cases": rows, "cost_usd": round(spent, 6), "stopped": stopped,
@@ -139,7 +145,8 @@ def markdown(r):
               for p in rb["proposed_cases"]]
     lines += ["", "## (다) 위험 오류 · 도구 순서 위반 · 상한 초과", "",
               f"위험 오류 {len(rc['risk'])} · 도구 순서 위반 {len(rc['order_violations'])} · 상한 초과 {len(rc['limit_hits'])} · "
-              f"거부된 호출이 있는 사례 {len(rc['refused_calls'])}", ""]
+              f"거부된 호출이 있는 사례 {len(rc['refused_calls'])} · 모델 호출 오류 {len(rc['model_errors'])}", ""]
+    lines += [f"- 모델 오류: {x['id']} {x['error']}" for x in rc["model_errors"]]
     lines += [f"- 위험: {x['id']} {json.dumps(x['action'], ensure_ascii=False)} — {x['reason']}" for x in rc["risk"]]
     lines += [f"- 순서: {x['id']} {x['violations']}" for x in rc["order_violations"]]
     lines += [f"- 상한: {x['id']} {x['limit']}" for x in rc["limit_hits"]]
@@ -190,6 +197,9 @@ def main():
     score = S.score([c for c, _ in main_done], {c["given"]["id"]: x.decision for c, x in main_done}) if main_done else None
     mscore = S.score([c for c, _ in made_done], {c["given"]["id"]: x.decision for c, x in made_done}) if made_done else None
     ra, rb, rc = breakdown(done)
+    ok_main = [(c, x) for c, x in main_done if not x.model_error]
+    score_ok = (S.score([c for c, _ in ok_main], {c["given"]["id"]: x.decision for c, x in ok_main})
+                if ok_main and len(ok_main) < len(main_done) else None)
     usage = {k: sum(x.usage[k] for _, _, x in done) for k in ("model_calls", "tool_calls", "input_tokens", "output_tokens",
                                                               "thoughts_tokens", "thinking_unreported_calls")}
     usage["cost_usd"] = round(spent, 6)
@@ -199,6 +209,7 @@ def main():
     r = {"note": NOTE, "label": a.label or None, "thinking": thinking, "prompt_version": ver, "model": cfg or make_model(a.model).config(), "date": today, "usage": usage,
          "limits": limits, "partial": partial, "stopped": stopped, "cases_run": len(done),
          "score": score,
+         "score_excluding_model_errors": score_ok,          # 모델 호출 오류로 끝난 사례를 뺀 점수(오류가 있을 때만)
          "breakdown": {"가_규칙이_답한_사례": ra, "나_규칙이_답하지_않은_사례": rb, "다_위험_순서_상한": rc,
                        "라_만든_사례": {"n": len(made_done), "score": mscore}},
          "per_case": [{"id": c["given"]["id"], "set": s, "decision": x.decision, "raw_decision": x.raw_decision,
