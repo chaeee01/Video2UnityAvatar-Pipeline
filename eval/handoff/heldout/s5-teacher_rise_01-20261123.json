@@ -1,0 +1,53 @@
+{
+ "given": {
+  "id": "s5-teacher_rise_01-20261123",
+  "date": "2026-11-23",
+  "clip": "teacher_rise_01",
+  "character": "teacher",
+  "handoff": "S5",
+  "situation": null,
+  "situation_note": "판정 파일이 볼륨에만 있다 — 색인만(Pod 필요)",
+  "inputs": [
+   {
+    "kind": "run_folder",
+    "root": "volume",
+    "path": "runs/ (run_teacher_rise_01_*)",
+    "exists": null,
+    "note": "Pod 필요"
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": null,
+  "action": {
+   "type": "track_select",
+   "args": {
+    "track": 0,
+    "frames": [
+     19,
+     239
+    ]
+   }
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "heldout — 색인만. 원문은 볼륨 · 역할표(게임팀 자료의 수치가 섞여 있어 옮기지 않았다)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": null,
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 1322
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "heldout"
+}

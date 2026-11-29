@@ -1,119 +1,157 @@
-# 인계 결정 기록 형식 (초안, 2026-11-29)
+# 인계 결정 기록 형식 (handoff_decision/2, 2026-11-29)
 
 오케스트레이터가 사람에게 넘기는 자리(종료 코드 2 · 게이트 CHECK/FAIL)에서 **무엇을 보고 무엇을 정했는지**를
-한 건씩 남기는 형식이다. 사람과 에이전트가 같은 형식을 쓴다.
+한 건씩 남기는 형식이다. 사람과 에이전트가 같은 형식을 쓴다. 평가 세트(`eval/handoff/`)도 이 형식이다.
 
 **이 형식은 색인이다.** 결정의 실물은 지금처럼 기존 파일에 남는다 — `clip_roles.json` 의 `accepted`,
 모션 폴더의 `track_select.json` · `blend_seam.json`, run 폴더의 `attempts.json` · `gates/*.json`.
 기존 파일의 형식은 바꾸지 않고, 결정 기록은 그것들을 가리킨다.
 
-## 1. 한 건의 형식
+## 1. 한 건의 형식 — `given` 과 `label`
 
 ```jsonc
 {
-  "schema": "handoff_decision/1",
-  "id": "s5-walker_fall_back_c2-20261026",      // <종류>-<클립>-<날짜>
-  "date": "2026-10-26",                         // 결정한 날
-  "clip": "walker_fall_back_c2",                // 입력 영상 이름(--name)
-  "character": "walker",                        // 없으면 null (외형 트랙)
-  "delivered_as": "fall_back",                  // clip_roles.json 의 납품 이름, 없으면 null
-  "handoff": "S5",                              // S2 · S5 · G1a · G2 · G2r · G4-edges · G4-sweep · G4-ground
-  "situation": {                                // 판정 파일에서 원문 그대로 옮긴다 — 요약 · 의역 금지
-    "verdict": "FAIL",
-    "metrics": {"tracks": {"0": 80, "1": 160}, "chosen_frames": 160, "frames_expected": 240},
-    "reasons": ["…원문…"],
-    "source": {"root": "data", "path": "runs/<run>/gates/gate_s5_try1.json"}
+  "schema": "handoff_decision/2",
+  "set": "main",                                  // main · heldout (heldout 은 색인만, 평가 · 대응표 개정에 쓰지 않는다)
+  "given": {                                      // 에이전트에게 보여 주는 것 — 결정 시점에 이미 있던 것만
+    "id": "s5-walker_fall_back_c2-20261026",      // <종류>-<클립>-<날짜> = 파일 이름
+    "date": "2026-10-26",
+    "clip": "walker_fall_back_c2",                // 입력 영상 이름(--name) 또는 모션 폴더 이름
+    "character": "walker",                        // 없으면 null
+    "handoff": "S5",                              // S2 · S5 · G1a · G2 · G2r · G4-edges · G4-sweep · G4-ground
+    "situation": {                                // 판정 파일에서 원문 그대로 — 요약 · 의역 금지
+      "verdict": "FAIL", "metrics": {…}, "reasons": ["…"], "warnings": ["…"],
+      "source": {"root": "data", "path": "runs/<run>/gates/gate_s5_try1.json"}
+    },
+    "inputs": [                                   // 레포에는 경로만. exists 는 inputs_checked 날짜에 확인한 값
+      {"kind": "gate_json", "root": "data", "path": "…", "exists": true},
+      {"kind": "coordinate_grid", "root": "data", "path": "…", "exists": false, "note": "결정 뒤 판본만 남았다"}
+    ],
+    "inputs_checked": "2026-11-29"
   },
-  "inputs": [                                   // 에이전트에게 보여 줄 것. 레포에는 경로만 — 파일은 넣지 않는다
-    {"kind": "gate_json",   "root": "data", "path": "…"},
-    {"kind": "masked_clip", "root": "data", "path": "…"}
-  ],
-  "action": {"type": "track_select", "args": {"track": 0, "frames": [0, 79]}},   // 3절의 닫힌 집합
-  "reason": "…원문…",                           // 기록에 없으면 null + reason_missing
-  "reason_missing": null,                       // 예: "기록 없음(PS 947 에 결론만)"
-  "decided_by": "human",                        // human · agent
-  "approval": {"by": "user", "date": "2026-10-26", "source": "…"},   // 승인 기록이 없으면 null
-  "outcome": {                                  // 결정 뒤 다음 판정
-    "verdict": "PASS",
-    "source": {"root": "review", "path": "…/g4_fall_back.json"}
-  },
-  "rule_solvable": false,                       // 규칙표만으로 같은 조치가 나오는가 (아래 4절)
-  "evidence": [                                 // 이 기록의 근거 — 파일 · PROJECT_STATUS 줄
-    {"root": "data", "path": "…/track_select.json"},
-    {"doc": "docs/PROJECT_STATUS.md", "line": 947}
-  ],
-  "redactions": []                              // 가린 항목 (5절). 예: [{"field": "reason", "what": "속도 목표"}]
+  "label": {                                      // 채점에만 쓰는 것 — 에이전트에게 보여 주지 않는다
+    "delivered_as": "fall_back",                  // 결정 뒤 정해진 납품 이름
+    "action": {"type": "track_select", "args": {"track": 0, "frames": [0, 79]}},
+    "acceptable": null,                           // 다른 정답. 기록에 "둘 다 했다/가능" 이 남은 사례만 배열, 나머지는 null(사람이 나중에 채움)
+    "reason": "…원문…",                           // 기록에 없으면 null
+    "reason_missing": null,                       // reason 이 null 이면 필수 — 예: "기록 없음(PS 947 에 결론만)"
+    "decided_by": {"kind": "human"},              // 에이전트면 아래 형식
+    "approval": {"by": "user", "date": "2026-10-26", "text": "2026-10-26 사용자 판정"},   // 없으면 null
+    "outcome": {"verdict": "PASS", "source": {"root": "review", "path": "…"}},             // 다음 판정
+    "rule_solvable": false, "rule_id": null,      // 5절
+    "evidence": [{"root": "data", "path": "…/track_select.json"}, {"doc": "docs/PROJECT_STATUS.md", "line": 947}],
+    "redactions": []                              // 가린 항목 [{"field": "reason", "what": "속도 목표"}]
+  }
 }
 ```
 
-**경로 뿌리(`root`)** — 절대 경로는 쓰지 않는다. 기계마다 뿌리만 다르다.
+**`given` 에 넣지 않는 것** — 결정의 결과물: `track_select.json` · `blend_seam.json` · 수용 기록(`clip_roles.json`) ·
+다음 판정 JSON · 다시 구운 `animated.blend` · 고친 뒤 재생 프레임. 이것들은 `label.outcome` · `label.evidence` 에만 둔다.
+같은 폴더가 결정 뒤 다시 그려졌으면(재생 프레임의 수정 시각이 결과 판정보다 뒤) `exists: false` 와 사유를 적는다.
+G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 한다(시험이 검사한다).
+
+**에이전트 결정** — `decided_by`:
+
+```json
+{"kind": "agent", "model": "<모델 id>", "policy": {"path": "docs/RUNBOOK.md", "commit": "<커밋>"}, "prompt_version": "<판>"}
+```
+
+**경로 뿌리(`root`)** — 절대 경로는 쓰지 않는다.
 
 | root | 뜻 | 맥 | Pod |
 |---|---|---|---|
 | `data` | 데이터 루트 (`PIPELINE_VOL/data`) | `~/data` | `/vol/data` · `/workspace/data` |
-| `review` | 검토 산출물(G4 판정 모음 등) — 데이터 루트 밖이다 | 실험 폴더의 `e2e_check` | 없음 |
-| `volume` | 볼륨에만 있는 것 — **Pod 필요** | 없음 | `/vol/data` |
-
-`review` 는 지금 G4 판정 JSON 이 데이터 루트 밖(개인 실험 폴더)에 있어서 생긴 뿌리다. 레포에는 이름만 적는다.
+| `review` | 검토 산출물(G4 판정 모음 · edge_stats · footslide) — 데이터 루트 밖이다 | 실험 폴더의 `e2e_check` | 없음 |
+| `volume` | 볼륨에만 있는 것 — `exists: null`, "Pod 필요" | 없음 | `/vol/data` |
 
 ## 2. 기존 기록과의 대응
 
-| 결정 기록 필드 | `attempts.json` (run) | `gates/*.json` | `clip_roles.json` `accepted[]` | `track_select.json` | `blend_seam.json` |
+| 결정 기록 필드 | `attempts.json` (run) | `gates/*.json` · G4 JSON | `clip_roles.json` `accepted[]` | `track_select.json` | `blend_seam.json` |
 |---|---|---|---|---|---|
-| `date` | `at` | — | `date` | `approved` 안의 날짜 | `approved` 안의 날짜 |
-| `clip` | run.json `name` | `name` | `source` | `pkl` 의 폴더 이름 | `b` 의 폴더 이름 |
-| `delivered_as` | — | — | 키(납품 이름) | — | — |
-| `handoff` | `stage` | `gate` | `"G4-" + gate` | (S5) | (S5) |
-| `situation.verdict` · `reasons` | `verdict` · `reasons` | `verdict` · `reasons` | — (그때의 G4 JSON 에서) | — | — |
-| `situation.metrics` | — | `metrics` | `metrics` (`g4_rules` 비교 값) | — | — |
-| `action` | `params` (`point` · `prompt` · `seed` · `keyframe`) | — | `accept` + `gate` | `track` · `frames` | `a` · `b` · `cut` · `blend` · `segments` · `synthetic` |
-| `reason` | — | — | `reason` | `reason` | `reason` (없는 파일 있음) |
-| `approval` | — | — | — (이 필드 없음) | `approved` | `approved` (없는 파일 있음) |
-| `outcome` | 다음 시도의 `verdict` | 다음 판정 파일 | 다시 돌린 G4 의 `ACCEPTED` | 구운 뒤 G4 | 구운 뒤 G4 |
-
-기존 기록에 없는 것 — G4 수용의 **승인자**, S2 · G1a · G2 의 **사유**, 수용 · 합성의 **결과 판정** 위치.
-결정 기록은 이 빈칸을 PROJECT_STATUS 줄로 채우거나 비워 둔다(지어내지 않는다).
+| given.`date` | `at` | — | `date` | `approved` 안의 날짜 | `approved` 안의 날짜 |
+| given.`clip` | run.json `name` | `name` · `clip` | `source` | `pkl` 의 폴더 이름 | `b` 의 폴더 이름 |
+| given.`handoff` | `stage` | `gate` | `"G4-" + gate` | (S5) | (S5) |
+| given.`situation` | `verdict` · `reasons` · `params` | `verdict` · `reasons` · `metrics` / 부분 판정 | — | — | — |
+| label.`delivered_as` | — | — | 키(납품 이름) | — | — |
+| label.`action` | 다음 시도의 `params` (`point` · `keyframe` · `seed`) | — | `accept` + `gate` | `track` · `frames` | `a` · `b` · `cut` · `blend` · `segments` |
+| label.`reason` | — | — | `reason` | `reason` | `reason` (없는 파일 있음) |
+| label.`approval` | — | — | **없음** | `approved` | `approved` (없는 파일 있음) |
+| label.`outcome` | 다음 시도의 `verdict` | 다음 판정 파일 | 다시 돌린 G4 의 ACCEPTED | 구운 뒤 G4 | 구운 뒤 G4 |
 
 ## 3. 행동 목록 (닫힌 집합)
 
-| `action.type` | `args` | 지금 명령 하나로 되는가 | 되돌릴 수 있는가 |
+"명령" 열은 **재진입 기능(`feature/orch-reentry`, 403c226) 머지 뒤** 기준이다 — 머지 전은 괄호.
+근거는 그 브랜치의 `scripts/orchestrate.py`: `--from` 독스트링(22–31행), `from_units`(635–643 — BAKE 는 `animated.blend` 만
+`_from<일시>` 로 옮기고 `track_select.json` · `blend_seam.json` 은 그대로), `unused_args`(667–682 — 마친 S2 · S3 에 `--point` ·
+`--keyframe` 을 주면 종료 코드 1 + `--from S2` · `--from S3` 안내), 채택 리그 보호(894–903 — 외형 트랙에서 채택된 리그를 다시
+만드는 `--from` 은 종료 코드 1), G4 정지 안내(1362–1363).
+
+| `type` | `args` | 명령 (머지 뒤 · 머지 전) | 되돌리기 | 에이전트 등급 |
+|---|---|---|---|---|
+| `accept` | `gate` | `tools/review/accept_clip.py` → `--resume` (같음) | 역할표 `.bak_<일시>` 에서 손으로 복원 | **propose** |
+| `rebake_ground_align` | — | 역할표 `bake.ground_align` 을 `true` 로(손 수정) → `--resume --from BAKE` (머지 전: `GROUND_ALIGN=1 bake_character.sh`, 덮어씀) | 머지 뒤 예 — 이전 판 `_from<일시>` (머지 전 아니오) | **auto** (머지 뒤 · 역할표 수정 포함) |
+| `seam_smooth` | 본 쌍 · 겹 수 · 반복 수, 새 리그 이름 | 새 이름의 run 으로 리그를 다시 만든다 — 채택 리그에 `--from 5-2~5-4b` 는 종료 코드 1 (머지 전: Blender 스크립트) | 예 — 원래 리그 보존, 포인터를 되돌린다 | **advise** |
+| `set_keyframe` | `frame` (또는 PNG) | `--resume --from S3 --keyframe <png>` — 채택 리그면 종료 코드 1, 새 `--name` 으로 (머지 전: 새 run `--keyframe`) | 예 — `03_trellis2/<이름>_from<일시>` | **auto** (채택 전 리그만) |
+| `set_point` | `point` | `--resume --from S2 --point x,y` (머지 전: S2 가 돌 때만 — S5 뒤에는 안 됨) | 머지 뒤 예 — 마스크 `_from<일시>` (머지 전 아니오, 덮어씀) | **auto** |
+| `track_select` | `track`, `frames` | 없음 — 파일을 손으로 쓰고 고정 npz 로 굽는다(굽기에 잇는 스크립트는 레포에서 확인하지 못했다) | 예 — 새 모션 폴더 | **advise** |
+| `composite_seam` | `a` · `b` 트랙, `cut`, `blend` | `scripts/blend_track_seam.py` 직접 호출 — 오케스트레이터에 잇는 경로 없음 | 예 | **advise** |
+| `hold_pose` | 유지 프레임 · 길이 | 확인 불가 — `blend_track_seam.py` 는 `--a` 필수인데 기록된 홀드는 `a` 가 "(없음 — 홀드)" | 예 | **advise** |
+| `split_clip` | 나눈 이름 | 방법 기록 없음 | 예 — 새 이름 | **advise** |
+| `regenerate` | `kind` — 바꾼 문장의 종류만(원문 금지) | 파이프라인 밖 | 예 — 새 파일 | **advise** |
+| `choose_seed` | `seed` | `run_trellis2.py --seed` 직접 호출 — 오케스트레이터에 `--seed` 없음(자동 재시도 seed 0 → 1 만) | 예 — 출력 폴더를 따로 | **advise** |
+| `escalate` | `kind` — rule_change · give_up · reroute · other | 사람이 정한다 | — | (정답이 "사람에게") |
+
+등급: **auto** = 명령 하나 · 되돌릴 수 있음 / **propose** = 명령은 있으나 사람 승인 필요 / **advise** = 명령이 없어 사람이 수행.
+
+`regenerate.kind` 어휘(초안): `treadmill_sweep`(러닝머신 쓸기 문장) · `first_frame`(시작 프레임 문장) · `side_view_16x9` ·
+`soften_wording`(안전 필터) · `pose_in_reference` · `remove_leg_constraint` · `null`(기록 없음).
+
+## 4. 채점
+
+`label.action.type` 이 닫힌 집합 안에서 일치하는지가 기본이다. `args` 는 아래 방법이 있는 것만 채점한다.
+
+| `type` | `args` 비교 | 근거 |
+|---|---|---|
+| `accept` | `gate` 일치 | 수용 기록이 gate 별로 따로 남는다(`accept_clip.py`) |
+| `rebake_ground_align` | (args 없음) | — |
+| `seam_smooth` | type 만 | 본 쌍 · 겹 수는 캐릭터별 튜닝값(PS 921) — 비교 기준 없음 |
+| `set_keyframe` | type 만 | 다른 프레임도 맞을 수 있다 — 다음 G2r 판정으로만 알 수 있다 |
+| `set_point` | **채점 제외** | 좌표의 옳고 그름은 다음 `gate_s2` 판정으로만 — 기록에서 재현할 수 없다 |
+| `track_select` | `track` 일치 · `frames` 구간 겹침 비율(교집합 ÷ 합집합) | 트랙 번호 · 구간이 `track_select.json` 에 남는다 |
+| `composite_seam` | `{a, b}` 트랙 일치. `cut` · `blend` 는 채점 안 함 | 전환 길이는 사람이 정한 값(0.5초) — 비교 기준 없음 |
+| `hold_pose` · `split_clip` · `choose_seed` | type 만 | 비교 기준 없음 |
+| `regenerate` | type 만 (`kind` 는 기록만) | 어휘가 확정되지 않았다 |
+| `escalate` | `kind` 일치 | 기록이 규칙 변경 · 포기 · 경로 전환을 구별한다 |
+
+`acceptable` 에 있는 조치도 정답으로 센다. `acceptable` 이 `null` 인 사례는 "다른 정답 미확인" 이다 — 지어내지 않는다.
+
+## 5. 규칙만으로 되는가 (`rule_solvable`)
+
+| `rule_id` | 조건 (given) | 조치 (label) | 출처 |
 |---|---|---|---|
-| `accept` | `gate` (edges · sweep · ground), `reason` | 됨 — `tools/review/accept_clip.py` 뒤 `--resume` (G4 만 다시 판정) | 예 — 역할표를 `.bak_<일시>` 로 복사한다. 지우는 명령은 없다(손으로 복원) |
-| `rebake_ground_align` | — | 스크립트 — `GROUND_ALIGN=1 … bake_character.sh` (오케스트레이터 경로 미지원, RUNBOOK 5.8) | **아니오** — `animated.blend` 를 덮어쓴다. 먼저 복사한다 |
-| `seam_smooth` | 본 쌍 · 겹 수 · 반복 수 | 스크립트(Blender) — 새 리그 폴더(`_wfix`)에 만든다. 외형 트랙은 `rig_build.seam_smooth` 설정으로 5-4b | 예 — 원래 리그는 남는다. 포인터(`character.json`)를 되돌린다 |
-| `set_keyframe` | `keyframe` (PNG 경로) | 됨 — `--keyframe` | 다른 `--name` 이면 예. 같은 이름이면 산출물을 덮어쓴다 |
-| `set_point` | `point` (`x,y[;x,y…]`) | 됨 — `--resume --point` (S2 가 다시 돌 때만 쓰인다 — S5 뒤에는 안 됨) | **아니오** — 이전 시도의 마스크 · 판정 JSON 을 덮어쓴다(`try1` 이름 재사용) |
-| `track_select` | `track`, `frames` | **손으로 파일 작성** — 굽기에 잇는 스크립트는 레포에서 확인하지 못했다 | 예 — 새 모션 폴더(`_t0` 등) |
-| `composite_seam` | `a` · `b` 트랙, `cut`, `blend` | 스크립트 — `scripts/blend_track_seam.py` | 예 — 트랙별 npz 가 남는다 |
-| `hold_pose` | 유지할 프레임, 길이 | 확인 불가 — `blend_track_seam.py` 는 `--a` 가 필수인데, 기록된 홀드는 `a` 가 "(없음 — 홀드)" 다 | 예 — 원본 npz 가 남는다 |
-| `split_clip` | 나눌 프레임, 새 이름 | **방법 기록 없음** | 예 — 새 이름 |
-| `regenerate` | 바꿀 문장의 **종류**만 (예: 시작 프레임 문장, 러닝머신 문장, 시점 · 화면비, 순화 표현) — 원문 금지 | 파이프라인 밖 (`gen_veo_batch.py` 는 main 에 없다) | 예 — 새 파일 · 새 이름 |
-| `choose_seed` | `seed` | 스크립트 직접 호출 — `run_trellis2.py --seed`. 오케스트레이터에는 `--seed` 가 없다(자동 재시도 seed 0 → 1 만) | 예 — 출력 폴더를 따로 주면 |
-| `escalate` | `kind` (rule_change · give_up · reroute · other) | 해당 없음 — 사람이 정한다 | 해당 없음 |
+| `ground-check-rebake` | G4 `ground` 가 CHECK (처음 · 끝 뜸 > +0.03, 묻힘 < −0.05, 지속 침하 · −0.08 보다 깊음) 이고 그 판이 바닥 정렬 전 | `rebake_ground_align` | RUNBOOK 5.8 "G4 따라 하기" 표 바닥 행(1078행) |
 
-`escalate` 는 에이전트가 고를 수 있는 정답이다 — "내가 정할 일이 아니다" 를 맞혀야 하는 사례(규칙 변경 · 포기 · 경로 전환)가 있다.
+그 밖은 모두 `false` — 수용(같은 수치라도 게임 맥락), S5 트랙 분할(잘라 쓰기 · 합성 · 재생성 · 나누기), 키프레임 · 좌표 선택.
+규칙을 늘릴 때는 RUNBOOK 의 줄을 출처로 이 표에 먼저 넣는다.
 
-## 4. 규칙만으로 되는가 (`rule_solvable`)
+## 6. 민감 정보 (CI 가 검사)
 
-같은 상황이면 언제나 같은 조치가 나오는 경우만 `true` 로 둔다. 판단(영상 보기 · 게임 맥락 · 대안 비교)이 필요하면 `false`.
-초안 기준 — 평가 세트를 만들며 사례마다 정한다:
+넣지 않는다 — 원본 사유에 섞여 있으면 그 부분만 `[속도 목표]` 처럼 가리고 `redactions` 에 남긴다.
 
-- `true` 후보: G4 ground CHECK(떠 있음 · 묻힘) → `rebake_ground_align`.
-- `false`: 수용(같은 수치라도 받아들일지는 게임 맥락), S5 트랙 분할(잘라 쓸지 · 합성할지 · 재생성할지), 키프레임 선택.
-
-## 5. 민감 정보
-
-다음은 결정 기록에 넣지 않는다. 원본 사유에 섞여 있으면 그 부분만 `[속도 목표]` 처럼 가리고 `redactions` 에 남긴다.
-
-- 프롬프트 원문, 게임팀 시트 · 엑셀의 원문과 수치(속도 목표 포함), `xlsx_sha256`
-- 개인 절대 경로(`/Users/…`) — `root` + 상대 경로로 바꾼다
+- 프롬프트 원문(`prompt*` · `request` 필드), 게임팀 시트 · 엑셀의 원문 · 수치(속도 목표 포함), `xlsx_sha256`
+- 개인 절대 경로 — `root` + 상대 경로로 바꾼다(edge_stats · footslide 의 `anim` · `blend` 필드는 옮기지 않는다)
 - 다른 저장소의 자료
 
-## 6. 놓는 곳
+`tests/test_handoff_cases.py` 가 모든 사례 파일을 `eval/handoff/schema.json` 으로 검사하고, 위 금지 문자열 · 필드,
+`given.inputs` 의 결과물 경로, id = 파일 이름 · 중복, `reason` 없음 → `reason_missing` 필수를 본다(표준 라이브러리만).
+
+## 7. 놓는 곳
 
 | 무엇 | 어디 |
 |---|---|
 | 이 형식 | `docs/HANDOFF_DECISIONS.md` |
-| 사례 색인 | `eval/handoff/cases/<id>.json` — 글자만 |
-| 보류 묶음(평가에 쓰지 않음) | `eval/handoff/heldout/<id>.json` |
+| 스키마 | `eval/handoff/schema.json` |
+| 사례 | `eval/handoff/cases/<id>.json` — 글자만 |
+| 보류 묶음 | `eval/handoff/heldout/<id>.json` — 색인만(입력은 볼륨) |
+| 뺀 사례 · 대상 아님 | `eval/handoff/excluded.json` |
 | 그림 · 영상 · pkl · blend | 레포에 넣지 않는다 — `inputs` 의 경로만 |

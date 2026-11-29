@@ -1,0 +1,107 @@
+{
+ "given": {
+  "id": "g4ground-common_fall_to_crawl_crawl-20261026",
+  "date": "2026-10-26",
+  "clip": "common_fall_to_crawl_crawl",
+  "character": "stalker",
+  "handoff": "G4-ground",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "ACCEPTED",
+     "reasons": [
+      "0.10 초과 106 > 10",
+      "최장 0.133 > 0.11",
+      "수용: 네발 구간 무릎 늘어남(0.10 초과 106~111) 수용 — 반복 재생용 후보 납품 (2026-10-16)"
+     ],
+     "max10": 106,
+     "max05": 253,
+     "longest": 0.1326
+    },
+    "sweep": {
+     "verdict": "N/A",
+     "reasons": [],
+     "worst": -0.053,
+     "L": -0.053,
+     "R": -0.078
+    },
+    "ground": {
+     "verdict": "CHECK",
+     "reasons": [
+      "시작 떠 있음 +0.157 (≤ +0.03)",
+      "끝 떠 있음 +0.175 (≤ +0.03)"
+     ],
+     "first": 0.1574,
+     "last": 0.1749,
+     "sink": 0.1531,
+     "f_sink": 7,
+     "deep_run": 0
+    }
+   },
+   "frames": 103,
+   "g4_version": 3,
+   "source": {
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/stalker/g4_crawl_loop.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/stalker/g4_crawl_loop.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/stalker_apose_02/motions/common_fall_to_crawl_crawl/_playback/",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": "crawl_loop",
+  "action": {
+   "type": "rebake_ground_align",
+   "args": {}
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 953 에 결론만 — 사례별 사유 없음)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "ACCEPTED",
+   "part": "ground",
+   "part_verdict": "PASS",
+   "source": {
+    "root": "review",
+    "path": "review_1026/09_ga_replace/g4_after/stalker/g4_crawl_loop.json"
+   }
+  },
+  "rule_solvable": true,
+  "rule_id": "ground-check-rebake",
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 953
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 1035
+   },
+   {
+    "root": "review",
+    "path": "review_1026/09_ga_replace/g4_after/stalker/g4_crawl_loop.json"
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

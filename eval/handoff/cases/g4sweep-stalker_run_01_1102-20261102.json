@@ -1,0 +1,116 @@
+{
+ "given": {
+  "id": "g4sweep-stalker_run_01_1102-20261102",
+  "date": "2026-11-02",
+  "clip": "stalker_run_01_1102",
+  "character": "stalker",
+  "handoff": "G4-sweep",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "PASS",
+     "reasons": [],
+     "max05": 36,
+     "max10": 0,
+     "longest": 0.0594,
+     "f_max10": null,
+     "top_pairs": {}
+    },
+    "sweep": {
+     "verdict": "CHECK",
+     "reasons": [
+      "발 쓸기 -0.261 (PASS ≤ -0.45)"
+     ],
+     "worst": -0.261,
+     "H": 0.8326,
+     "L": -0.261,
+     "L_contact_frac": 0.933,
+     "R": -0.272,
+     "R_contact_frac": 0.939,
+     "root_disp_fwd_H": 0.001
+    },
+    "ground": {
+     "verdict": "PASS",
+     "reasons": [],
+     "floor": -0.4998,
+     "first": -0.0004,
+     "last": 0.0004,
+     "sink": -0.0058,
+     "f_sink": 193,
+     "deep_run": 0
+    }
+   },
+   "frames": 203,
+   "g4_version": 3,
+   "source": {
+    "root": "review",
+    "path": "review_1102/05_bake/stalker/g4/g4_stalker_run_01_1102.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1102/05_bake/stalker/g4/g4_stalker_run_01_1102.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/stalker_apose_02/motions/stalker_run_01_1102/_playback/",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": "run_reach",
+  "action": {
+   "type": "regenerate",
+   "args": {
+    "kind": "treadmill_sweep"
+   }
+  },
+  "acceptable": [
+   {
+    "type": "accept",
+    "args": {
+     "gate": "sweep"
+    },
+    "why": "기록상 두 조치를 모두 했다 — 원판은 run_reach 로 수용 납품(역할표), 재생성판은 run_stride 로 추가(PS 963)"
+   }
+  ],
+  "reason": null,
+  "reason_missing": "재생성의 사유 문장 없음(PS 963 에 결론만). 원판 수용 사유는 역할표 run_reach.accepted[0]",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "PASS",
+   "part": "sweep",
+   "part_verdict": "PASS",
+   "source": {
+    "root": "review",
+    "path": "review_1102/09_sweeptest/g4/g4_stalker_run_01_1102s.json"
+   }
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 963
+   },
+   {
+    "root": "data",
+    "path": "06_rig/stalker/clip_roles.json",
+    "key": "clips.run_reach.accepted[0]"
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

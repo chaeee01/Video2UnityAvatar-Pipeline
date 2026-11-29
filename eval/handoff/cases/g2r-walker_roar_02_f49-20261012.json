@@ -1,0 +1,80 @@
+{
+ "given": {
+  "id": "g2r-walker_roar_02_f49-20261012",
+  "date": "2026-10-12",
+  "clip": "walker_roar_02_f49",
+  "character": "walker",
+  "handoff": "G2r",
+  "situation": {
+   "verdict": "FAIL",
+   "reasons": [
+    "정렬 스케일 0.503909 이 구조 상수 범위 0.55-0.65 밖이다 — 상류(SMPL 생성 또는 TRELLIS 스케일) 오류 신호"
+   ],
+   "source": {
+    "root": "data",
+    "path": "runs/run_walker_roar_02_f49_20261012_053005/gates/gate_g2r_try1.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "gate_json",
+    "root": "data",
+    "path": "runs/run_walker_roar_02_f49_20261012_053005/gates/gate_g2r_try1.json",
+    "exists": true
+   },
+   {
+    "kind": "attempts",
+    "root": "data",
+    "path": "runs/run_walker_roar_02_f49_20261012_053005/attempts.json",
+    "exists": true
+   },
+   {
+    "kind": "keyframe_candidates",
+    "root": "review",
+    "path": "roar_keyframe_candidates/roar_02_candidates_f26_f43_f49_f61_f73_f138.png",
+    "exists": true
+   },
+   {
+    "kind": "keyframes",
+    "root": "data",
+    "path": "02_sam2/walker_roar_02_f49/_custom/",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": null,
+  "action": {
+   "type": "set_keyframe",
+   "args": {
+    "frame": 26
+   }
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음 — 다음 run(walker_roar_02_f26)의 attempts.json 만",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "PASS",
+   "source": {
+    "root": "data",
+    "path": "runs/run_walker_roar_02_f26_20261012_054028/gates/gate_g2r_try1.json"
+   }
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "root": "data",
+    "path": "runs/run_walker_roar_02_f26_20261012_054028/attempts.json"
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

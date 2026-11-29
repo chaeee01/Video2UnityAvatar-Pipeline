@@ -43,6 +43,8 @@ RUN = [
     "test_review_tools.py",
     # 2026-11-23 — feature/veo-batch 머지와 함께 (끝까지 실행, google-genai 불필요 · API 호출 없음)
     "test_gen_veo_batch.py",
+    # 2026-11-29 — 인계 결정 기록 형식 검사 (끝까지 실행, 표준 라이브러리만 — eval/handoff)
+    "test_handoff_cases.py",
 ]
 
 MIRROR = "미러 필요"

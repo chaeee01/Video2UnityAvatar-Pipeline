@@ -1,0 +1,87 @@
+{
+ "given": {
+  "id": "g4edges-walker_roar_02-seam-20261022",
+  "date": "2026-10-22",
+  "clip": "walker_roar_02",
+  "character": "walker",
+  "handoff": "G4-edges",
+  "situation": {
+   "verdict": null,
+   "verdict_note": "G4 이전 edge_stats 측정 — 판정 필드 없음. G4 늘어남 기준은 0.10 초과 > 10 · 최장 > 0.11",
+   "metrics": {
+    "max10": 357,
+    "max05": 833,
+    "longest": 0.2038,
+    "top10_at_f_max10": {
+     "R_Shoulder|Spine1": 351,
+     "R_Shoulder|Spine2": 6
+    }
+   },
+   "frames": 192,
+   "source": {
+    "root": "review",
+    "path": "review_1021/07_walker/walker_roar_02_cur.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "edge_stats",
+    "root": "review",
+    "path": "review_1021/07_walker/walker_roar_02_cur.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/walker/motions/roar_02/_playback/",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": null,
+  "action": {
+   "type": "seam_smooth",
+   "args": {
+    "passes": [
+     "가랑이 10겹 · 40회",
+     "겨드랑이 네 쌍 20겹 · 160회"
+    ],
+    "new_rig": "walker_walk_02_wfix"
+   }
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 929 에 결론만)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": null,
+   "metrics": {
+    "max10": 0,
+    "longest": 0.0296
+   },
+   "source": {
+    "root": "review",
+    "path": "review_1021/07_walker/walker_roar_02_c10arm20.json"
+   }
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 929
+   },
+   {
+    "note": "c10arm20 측정의 리그 = 채택 walker_walk_02_wfix (transferred.blend sha256 일치, 2026-11-29 확인)"
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

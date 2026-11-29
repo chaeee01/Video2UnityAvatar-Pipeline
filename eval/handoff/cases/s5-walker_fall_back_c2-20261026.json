@@ -1,39 +1,138 @@
 {
- "schema": "handoff_decision/1",
- "id": "s5-walker_fall_back_c2-20261026",
- "date": "2026-10-26",
- "clip": "walker_fall_back_c2",
- "character": "walker",
- "delivered_as": "fall_back",
- "handoff": "S5",
- "situation": {
-  "verdict": "FAIL",
-  "metrics": {"tracks": {"0": 80, "1": 160}, "chosen": "1", "chosen_frames": 160, "frames_expected": 240, "coverage": 0.6667, "gaps": 0},
-  "reasons": ["고른 트랙이 160/240프레임(66.7%) < 95% — 추적이 끊겼다. 마스크가 몸 전체를 담았는지(S2) 확인할 것"],
-  "warnings": ["트랙이 2개다 — 가장 긴 것(1, 160프레임)을 쓴다. 나머지: {'0': 80}"],
-  "stitch": {"stitched": false, "reason": "이음매에서 자세가 튄다: f79→f80 주변의 7.67배 (> 3.0)"},
-  "source": {"root": "data", "path": "runs/run_walker_fall_back_c2_20261026_095448/gates/gate_s5_try1.json"}
+ "given": {
+  "id": "s5-walker_fall_back_c2-20261026",
+  "date": "2026-10-26",
+  "clip": "walker_fall_back_c2",
+  "character": "walker",
+  "handoff": "S5",
+  "situation": {
+   "verdict": "FAIL",
+   "metrics": {
+    "tracks": {
+     "0": 80,
+     "1": 160
+    },
+    "chosen": "1",
+    "chosen_frames": 160,
+    "frames_expected": 240,
+    "coverage": 0.6667,
+    "gaps": 0
+   },
+   "reasons": [
+    "고른 트랙이 160/240프레임(66.7%) < 95% — 추적이 끊겼다. 마스크가 몸 전체를 담았는지(S2) 확인할 것"
+   ],
+   "warnings": [
+    "트랙이 2개다 — 가장 긴 것(1, 160프레임)을 쓴다. 나머지: {'0': 80}"
+   ],
+   "source": {
+    "root": "data",
+    "path": "runs/run_walker_fall_back_c2_20261026_095448/gates/gate_s5_try1.json"
+   },
+   "stitch": {
+    "stitched": false,
+    "reason": "이음매에서 자세가 튄다: f79→f80 주변의 7.67배 (> 3.0)",
+    "seams": [
+     {
+      "after": 79,
+      "before": 80,
+      "gap": 0,
+      "seam_deg": 10.64,
+      "near_deg": 1.39,
+      "jump": 7.67
+     }
+    ],
+    "source": {
+     "root": "data",
+     "path": "04_wham/walker_fall_back_c2_masked/stitch.json"
+    }
+   }
+  },
+  "inputs": [
+   {
+    "kind": "gate_json",
+    "root": "data",
+    "path": "runs/run_walker_fall_back_c2_20261026_095448/gates/gate_s5_try1.json",
+    "exists": true
+   },
+   {
+    "kind": "attempts",
+    "root": "data",
+    "path": "runs/run_walker_fall_back_c2_20261026_095448/attempts.json",
+    "exists": true
+   },
+   {
+    "kind": "stitch_json",
+    "root": "data",
+    "path": "04_wham/walker_fall_back_c2_masked/stitch.json",
+    "exists": true
+   },
+   {
+    "kind": "masked_clip",
+    "root": "data",
+    "path": "02_sam2/walker_fall_back_c2/walker_fall_back_c2_masked.mp4",
+    "exists": true
+   },
+   {
+    "kind": "wham_pkl",
+    "root": "data",
+    "path": "04_wham/walker_fall_back_c2_masked/wham_output.pkl",
+    "exists": true
+   },
+   {
+    "kind": "original_video",
+    "root": "data",
+    "path": "00_raw/walker_fall_back_c2__omni-ref.mp4",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
  },
- "inputs": [
-  {"kind": "gate_json", "root": "data", "path": "runs/run_walker_fall_back_c2_20261026_095448/gates/gate_s5_try1.json"},
-  {"kind": "attempts", "root": "data", "path": "runs/run_walker_fall_back_c2_20261026_095448/attempts.json"},
-  {"kind": "stitch_json", "root": "data", "path": "04_wham/walker_fall_back_c2_masked/stitch.json"},
-  {"kind": "masked_clip", "root": "data", "path": "02_sam2/walker_fall_back_c2/walker_fall_back_c2_masked.mp4"},
-  {"kind": "wham_pkl", "root": "data", "path": "04_wham/walker_fall_back_c2_masked/wham_output.pkl"}
- ],
- "action": {"type": "track_select", "args": {"track": 0, "frames": [0, 79]}},
- "reason": "S5 트랙이 f79/f80 에서 갈림(이음매 7.67배로 잇기 거부). 트랙 0 만으로 넘어짐이 끝난다(골반 기울기 4° → 99°). 누움 유지는 게임에서 마지막 프레임 유지.",
- "reason_missing": null,
- "decided_by": "human",
- "approval": {"by": "user", "date": "2026-10-26", "text": "2026-10-26 사용자 판정"},
- "outcome": {
-  "verdict": "PASS",
-  "source": {"root": "review", "path": "review_1026/12_g4_final98/walker/g4_fall_back.json"}
+ "label": {
+  "delivered_as": "fall_back",
+  "action": {
+   "type": "track_select",
+   "args": {
+    "track": 0,
+    "frames": [
+     0,
+     79
+    ]
+   }
+  },
+  "acceptable": null,
+  "reason": "S5 트랙이 f79/f80 에서 갈림(이음매 7.67배로 잇기 거부). 트랙 0 만으로 넘어짐이 끝난다(골반 기울기 4° → 99°). 누움 유지는 게임에서 마지막 프레임 유지.",
+  "reason_missing": null,
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": {
+   "by": "user",
+   "date": "2026-10-26",
+   "text": "2026-10-26 사용자 판정"
+  },
+  "outcome": {
+   "verdict": "PASS",
+   "part": "ground",
+   "part_verdict": "PASS",
+   "source": {
+    "root": "review",
+    "path": "review_1026/12_g4_final98/walker/g4_fall_back.json"
+   }
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "root": "data",
+    "path": "06_rig/walker_walk_02_wfix/motions/walker_fall_back_c2_t0/track_select.json"
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 947
+   }
+  ],
+  "redactions": []
  },
- "rule_solvable": false,
- "evidence": [
-  {"root": "data", "path": "06_rig/walker_walk_02_wfix/motions/walker_fall_back_c2_t0/track_select.json"},
-  {"doc": "docs/PROJECT_STATUS.md", "line": 947}
- ],
- "redactions": []
+ "schema": "handoff_decision/2",
+ "set": "main"
 }

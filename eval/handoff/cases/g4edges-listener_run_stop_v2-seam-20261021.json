@@ -1,0 +1,81 @@
+{
+ "given": {
+  "id": "g4edges-listener_run_stop_v2-seam-20261021",
+  "date": "2026-10-21",
+  "clip": "listener_run_stop_v2",
+  "character": "listener",
+  "handoff": "G4-edges",
+  "situation": {
+   "verdict": null,
+   "verdict_note": "G4 이전 edge_stats 측정 — 판정 필드 없음. G4 늘어남 기준은 0.10 초과 > 10 · 최장 > 0.11",
+   "metrics": {
+    "max10": 344,
+    "max05": 1570,
+    "longest": 0.1507,
+    "top10_at_f_max10": {
+     "L_Hip|R_Hip": 344
+    }
+   },
+   "frames": 192,
+   "source": {
+    "root": "review",
+    "path": "review_1021/04_isolated/listener_run_stop_v2_old.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "edge_stats",
+    "root": "review",
+    "path": "review_1021/04_isolated/listener_run_stop_v2_old.json",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": null,
+  "action": {
+   "type": "seam_smooth",
+   "args": {
+    "passes": [
+     "L_Hip:R_Hip 10겹 · 40회",
+     "L/R_Shoulder:Spine1·2 20겹 · 160회"
+    ],
+    "new_rig": "listener_apose_06_wfix"
+   }
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 911 · 919 에 결론만)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": null,
+   "metrics": {
+    "max10": 1,
+    "longest": 0.1
+   },
+   "source": {
+    "root": "review",
+    "path": "review_1021/04_isolated/listener_run_stop_v2_new.json"
+   }
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 911
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 919
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

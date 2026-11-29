@@ -1,0 +1,117 @@
+{
+ "given": {
+  "id": "g4edges-listener_fall_back_c-20261026",
+  "date": "2026-10-26",
+  "clip": "listener_fall_back_c",
+  "character": "listener",
+  "handoff": "G4-edges",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "CHECK",
+     "reasons": [
+      "0.10 초과 138 > 10",
+      "최장 0.168 > 0.11"
+     ],
+     "max05": 345,
+     "max10": 138,
+     "longest": 0.1682,
+     "f_max10": 77,
+     "top_pairs": {
+      "L_Hip|L_Knee": 101,
+      "R_Hip|R_Knee": 37
+     }
+    },
+    "sweep": {
+     "verdict": "N/A",
+     "reasons": [],
+     "worst": -0.128,
+     "H": 0.1058,
+     "L": -0.197,
+     "L_contact_frac": 0.125,
+     "R": -0.128,
+     "R_contact_frac": 0.083,
+     "root_disp_fwd_H": 3.767
+    },
+    "ground": {
+     "verdict": "PASS",
+     "reasons": [],
+     "floor": -0.4999,
+     "first": -0.0,
+     "last": 0.0,
+     "sink": -0.02,
+     "f_sink": 75
+    }
+   },
+   "frames": 240,
+   "g4_version": 2,
+   "source": {
+    "root": "review",
+    "path": "review_1026/08_final/listener/g4/g4_listener_fall_back_c.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1026/08_final/listener/g4/g4_listener_fall_back_c.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/listener_apose_06_wfixc/motions/listener_fall_back_c/_playback/",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames_side",
+    "root": "data",
+    "path": "06_rig/listener_apose_06_wfixc/motions/listener_fall_back_c/_playback_side/",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": "fall_back",
+  "action": {
+   "type": "accept",
+   "args": {
+    "gate": "edges"
+   }
+  },
+  "acceptable": null,
+  "reason": "가랑이 막과 같은 유형, 게임 카메라 거리 허용",
+  "reason_missing": null,
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "ACCEPTED",
+   "part": "edges",
+   "part_verdict": "ACCEPTED",
+   "source": {
+    "root": "review",
+    "path": "review_1026/08_final/g4_final/listener/g4_fall_back.json"
+   }
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "root": "data",
+    "path": "06_rig/listener/clip_roles.json",
+    "key": "clips.fall_back.accepted[0]"
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 955
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

@@ -1,0 +1,103 @@
+{
+ "given": {
+  "id": "g4ground-player_run_v2-20261026",
+  "date": "2026-10-26",
+  "clip": "player_run_v2",
+  "character": "player",
+  "handoff": "G4-ground",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "PASS",
+     "reasons": [],
+     "max10": 0,
+     "max05": 199,
+     "longest": 0.087
+    },
+    "sweep": {
+     "verdict": "PASS",
+     "reasons": [],
+     "worst": -1.072,
+     "L": -1.072,
+     "R": -1.094
+    },
+    "ground": {
+     "verdict": "CHECK",
+     "reasons": [
+      "끝 묻힘 -0.071 (≥ −0.05)",
+      "순간 침하 허용 — f102 -0.079, 연속 6프레임 (≤ 6, ≥ −0.08)"
+     ],
+     "first": -0.0011,
+     "last": -0.071,
+     "sink": -0.0789,
+     "f_sink": 102,
+     "deep_run": 6
+    }
+   },
+   "frames": 192,
+   "g4_version": 3,
+   "source": {
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/player/g4_run.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/player/g4_run.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/player_apose/motions/player_run_v2/_playback/",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": "run",
+  "action": {
+   "type": "rebake_ground_align",
+   "args": {}
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 953 에 결론만 — 사례별 사유 없음)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "PASS",
+   "part": "ground",
+   "part_verdict": "PASS",
+   "source": {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/player/g4_run.json"
+   }
+  },
+  "rule_solvable": true,
+  "rule_id": "ground-check-rebake",
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 953
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 1035
+   },
+   {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/player/g4_run.json"
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

@@ -1,0 +1,96 @@
+{
+ "given": {
+  "id": "g4ground-walker_idle_03-20261026",
+  "date": "2026-10-26",
+  "clip": "walker_idle_03",
+  "character": "walker",
+  "handoff": "G4-ground",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "PASS",
+     "reasons": [],
+     "max10": 0,
+     "max05": 0,
+     "longest": 0.0349
+    },
+    "sweep": {
+     "verdict": "N/A",
+     "reasons": [],
+     "worst": 0.036,
+     "L": -0.023,
+     "R": 0.036
+    },
+    "ground": {
+     "verdict": "CHECK",
+     "reasons": [
+      "f75 바닥 아래 -0.142 (≥ −0.08)"
+     ],
+     "first": 0.0028,
+     "last": 0.0043,
+     "sink": -0.1421,
+     "f_sink": 75,
+     "deep_run": 23
+    }
+   },
+   "frames": 192,
+   "g4_version": 3,
+   "source": {
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/walker/g4_idle_lurch.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/walker/g4_idle_lurch.json",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": "idle_lurch",
+  "action": {
+   "type": "rebake_ground_align",
+   "args": {}
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 953 에 결론만 — 사례별 사유 없음)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "PASS",
+   "part": "ground",
+   "part_verdict": "PASS",
+   "source": {
+    "root": "review",
+    "path": "review_1026/09_ga_replace/g4_after/walker/g4_idle_lurch.json"
+   }
+  },
+  "rule_solvable": true,
+  "rule_id": "ground-check-rebake",
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 953
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 1035
+   },
+   {
+    "root": "review",
+    "path": "review_1026/09_ga_replace/g4_after/walker/g4_idle_lurch.json"
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

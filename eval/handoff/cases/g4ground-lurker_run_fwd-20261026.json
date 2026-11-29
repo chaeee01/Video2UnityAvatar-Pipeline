@@ -1,0 +1,103 @@
+{
+ "given": {
+  "id": "g4ground-lurker_run_fwd-20261026",
+  "date": "2026-10-26",
+  "clip": "lurker_run_fwd",
+  "character": "lurker",
+  "handoff": "G4-ground",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "PASS",
+     "reasons": [],
+     "max10": 0,
+     "max05": 0,
+     "longest": 0.0421
+    },
+    "sweep": {
+     "verdict": "PASS",
+     "reasons": [],
+     "worst": -1.128,
+     "L": -1.15,
+     "R": -1.128
+    },
+    "ground": {
+     "verdict": "CHECK",
+     "reasons": [
+      "끝 묻힘 -0.052 (≥ −0.05)",
+      "순간 침하 허용 — f167 -0.057, 연속 3프레임 (≤ 6, ≥ −0.08)"
+     ],
+     "first": 0.0018,
+     "last": -0.0519,
+     "sink": -0.0565,
+     "f_sink": 167,
+     "deep_run": 3
+    }
+   },
+   "frames": 192,
+   "g4_version": 3,
+   "source": {
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/lurker/g4_run_fwd.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/lurker/g4_run_fwd.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/lurker_apose/motions/lurker_run_fwd/_playback/",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": "run_fwd",
+  "action": {
+   "type": "rebake_ground_align",
+   "args": {}
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 953 에 결론만 — 사례별 사유 없음)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "PASS",
+   "part": "ground",
+   "part_verdict": "PASS",
+   "source": {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/lurker/g4_run_fwd.json"
+   }
+  },
+  "rule_solvable": true,
+  "rule_id": "ground-check-rebake",
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 953
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 1035
+   },
+   {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/lurker/g4_run_fwd.json"
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

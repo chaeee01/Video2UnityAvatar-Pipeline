@@ -1,0 +1,137 @@
+{
+ "given": {
+  "id": "s2-char_shuffle-20260930",
+  "date": "2026-09-30",
+  "clip": "char_shuffle",
+  "character": null,
+  "handoff": "S2",
+  "situation": {
+   "verdict": "FAIL",
+   "attempts": [
+    {
+     "n": 1,
+     "params": {
+      "point": "960,540"
+     },
+     "reasons": [
+      "커버리지 평균 2.927% < 7.0% — 대상의 일부만 잡혔을 가능성이 높다",
+      "조각 수 평균 1.849 > 1.5 — 마스크가 여러 조각으로 갈라져 있다 (부분 선택 신호)"
+     ]
+    },
+    {
+     "n": 2,
+     "params": {
+      "point": "960,410"
+     },
+     "reasons": [
+      "커버리지 평균 0.145% < 7.0% — 대상의 일부만 잡혔을 가능성이 높다",
+      "빈 프레임 192개 — 추적이 끊겼다"
+     ]
+    },
+    {
+     "n": 3,
+     "params": {
+      "point": "960,669"
+     },
+     "reasons": [
+      "조각 수 평균 1.781 > 1.5 — 마스크가 여러 조각으로 갈라져 있다 (부분 선택 신호)"
+     ]
+    }
+   ],
+   "source": {
+    "root": "data",
+    "path": "runs/run_char_shuffle_20260930_102429/attempts.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "attempts",
+    "root": "data",
+    "path": "runs/run_char_shuffle_20260930_102429/attempts.json",
+    "exists": true
+   },
+   {
+    "kind": "gate_log_try2",
+    "root": "data",
+    "path": "runs/run_char_shuffle_20260930_102429/logs/S2_try2_gate.log",
+    "exists": true
+   },
+   {
+    "kind": "gate_log_try3",
+    "root": "data",
+    "path": "runs/run_char_shuffle_20260930_102429/logs/S2_try3_gate.log",
+    "exists": true
+   },
+   {
+    "kind": "gate_json_failed_tries",
+    "root": "data",
+    "path": "runs/run_char_shuffle_20260930_102429/gates/gate_s2_try1.json",
+    "exists": false,
+    "note": "실패 시도의 판정 JSON 은 뒤의 PASS 실행(try1 이름 재사용)이 덮었다"
+   },
+   {
+    "kind": "failed_masks",
+    "root": "data",
+    "path": "02_sam2/char_shuffle/masks/",
+    "exists": false,
+    "note": "실패 시도의 마스크는 남지 않았다 — 지금 폴더는 PASS 판"
+   },
+   {
+    "kind": "coordinate_grid",
+    "root": "data",
+    "path": "02_sam2/char_shuffle/_grid.png",
+    "exists": false,
+    "note": "격자 그림은 결정(11:15 PASS) 뒤 09/30 20:43 에 만든 판만 남았다 — 결정 시점 판본 없음"
+   },
+   {
+    "kind": "original_video",
+    "root": "data",
+    "path": "00_raw/char_shuffle__*.mp4",
+    "exists": false,
+    "note": "맥 미러 00_raw 에 없다"
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": null,
+  "action": {
+   "type": "set_point",
+   "args": {
+    "point": "900,720"
+   }
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 420 · 429 에 결론만)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "PASS",
+   "metrics": {
+    "coverage_pct": 9.103
+   },
+   "source": {
+    "root": "data",
+    "path": "runs/run_char_shuffle_20260930_102429/gates/gate_s2_try1.json"
+   }
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 420
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 429
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

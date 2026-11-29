@@ -1,36 +1,117 @@
 {
- "schema": "handoff_decision/1",
- "id": "g4edges-listener_get_up_c-20261026",
- "date": "2026-10-26",
- "clip": "listener_get_up_c",
- "character": "listener",
- "delivered_as": "get_up",
- "handoff": "G4-edges",
- "situation": {
-  "verdict": "CHECK",
-  "metrics": {"max10": 105, "longest": 0.1369},
-  "reasons": ["0.10 초과 105 > 10", "최장 0.137 > 0.11"],
-  "source": {"root": "review", "path": "review_1026/05_bake/listener/g4/g4_listener_get_up_c.json"}
+ "given": {
+  "id": "g4edges-listener_get_up_c-20261026",
+  "date": "2026-10-26",
+  "clip": "listener_get_up_c",
+  "character": "listener",
+  "handoff": "G4-edges",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "CHECK",
+     "reasons": [
+      "0.10 초과 105 > 10",
+      "최장 0.137 > 0.11"
+     ],
+     "max05": 545,
+     "max10": 105,
+     "longest": 0.1369,
+     "f_max10": 135,
+     "top_pairs": {
+      "L_Hip|L_Knee": 80,
+      "R_Hip|R_Knee": 25
+     }
+    },
+    "sweep": {
+     "verdict": "N/A",
+     "reasons": [],
+     "worst": 0.036,
+     "H": 0.267,
+     "L": 0.036,
+     "L_contact_frac": 0.171,
+     "R": 0.023,
+     "R_contact_frac": 0.171,
+     "root_disp_fwd_H": -1.23
+    },
+    "ground": {
+     "verdict": "PASS",
+     "reasons": [],
+     "floor": -0.4999,
+     "first": 0.0006,
+     "last": -0.0,
+     "sink": -0.02,
+     "f_sink": 63
+    }
+   },
+   "frames": 240,
+   "g4_version": 2,
+   "source": {
+    "root": "review",
+    "path": "review_1026/08_final/listener/g4/g4_listener_get_up_c.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1026/08_final/listener/g4/g4_listener_get_up_c.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/listener_apose_06_wfixc/motions/listener_get_up_c/_playback/",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames_side",
+    "root": "data",
+    "path": "06_rig/listener_apose_06_wfixc/motions/listener_get_up_c/_playback_side/",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
  },
- "inputs": [
-  {"kind": "g4_json", "root": "review", "path": "review_1026/05_bake/listener/g4/g4_listener_get_up_c.json"},
-  {"kind": "playback_frames", "root": "data", "path": "06_rig/listener_apose_06_wfixc/motions/listener_get_up_c/_playback/"},
-  {"kind": "playback_frames_side", "root": "data", "path": "06_rig/listener_apose_06_wfixc/motions/listener_get_up_c/_playback_side/"},
-  {"kind": "blend", "root": "data", "path": "06_rig/listener_apose_06_wfixc/motions/listener_get_up_c/animated.blend"}
- ],
- "action": {"type": "accept", "args": {"gate": "edges"}},
- "reason": "가랑이 막과 같은 유형, 게임 카메라 거리 허용",
- "reason_missing": null,
- "decided_by": "human",
- "approval": null,
- "outcome": {
-  "verdict": "ACCEPTED",
-  "source": {"root": "review", "path": "review_1026/12_g4_final98/listener/g4_get_up.json"}
+ "label": {
+  "delivered_as": "get_up",
+  "action": {
+   "type": "accept",
+   "args": {
+    "gate": "edges"
+   }
+  },
+  "acceptable": null,
+  "reason": "가랑이 막과 같은 유형, 게임 카메라 거리 허용",
+  "reason_missing": null,
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "ACCEPTED",
+   "part": "edges",
+   "part_verdict": "ACCEPTED",
+   "source": {
+    "root": "review",
+    "path": "review_1026/08_final/g4_final/listener/g4_get_up.json"
+   }
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "root": "data",
+    "path": "06_rig/listener/clip_roles.json",
+    "key": "clips.get_up.accepted[0]"
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 955
+   }
+  ],
+  "redactions": []
  },
- "rule_solvable": false,
- "evidence": [
-  {"root": "data", "path": "06_rig/listener/clip_roles.json", "key": "clips.get_up.accepted[0]"},
-  {"doc": "docs/PROJECT_STATUS.md", "line": 955}
- ],
- "redactions": []
+ "schema": "handoff_decision/2",
+ "set": "main"
 }

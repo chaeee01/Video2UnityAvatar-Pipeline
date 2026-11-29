@@ -1,0 +1,108 @@
+{
+ "given": {
+  "id": "g4ground-common_crawl_to_run-20261026",
+  "date": "2026-10-26",
+  "clip": "common_crawl_to_run",
+  "character": "stalker",
+  "handoff": "G4-ground",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "ACCEPTED",
+     "reasons": [
+      "0.10 초과 111 > 10",
+      "최장 0.136 > 0.11",
+      "수용: 네발 구간 무릎 늘어남(0.10 초과 106~111) 수용 — 평균 신장 대체 · 공통 동작 납품 (2026-10-16)"
+     ],
+     "max10": 111,
+     "max05": 400,
+     "longest": 0.1363
+    },
+    "sweep": {
+     "verdict": "EXEMPT",
+     "reasons": [
+      "제자리 연출용 — 면제"
+     ],
+     "worst": -0.141,
+     "L": -0.141,
+     "R": -0.271
+    },
+    "ground": {
+     "verdict": "CHECK",
+     "reasons": [
+      "지속 침하 — f46 바닥 아래 -0.061, −0.05 아래 연속 7프레임 (> 6)"
+     ],
+     "first": -0.0063,
+     "last": -0.0428,
+     "sink": -0.061,
+     "f_sink": 46,
+     "deep_run": 7
+    }
+   },
+   "frames": 192,
+   "g4_version": 3,
+   "source": {
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/stalker/g4_crawl_to_run.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/stalker/g4_crawl_to_run.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/stalker_apose_02/motions/common_crawl_to_run/_playback/",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": "crawl_to_run",
+  "action": {
+   "type": "rebake_ground_align",
+   "args": {}
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 953 에 결론만 — 사례별 사유 없음)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "ACCEPTED",
+   "part": "ground",
+   "part_verdict": "PASS",
+   "source": {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/stalker/g4_crawl_to_run.json"
+   }
+  },
+  "rule_solvable": true,
+  "rule_id": "ground-check-rebake",
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 953
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 1035
+   },
+   {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/stalker/g4_crawl_to_run.json"
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

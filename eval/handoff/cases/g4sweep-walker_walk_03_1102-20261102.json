@@ -1,0 +1,105 @@
+{
+ "given": {
+  "id": "g4sweep-walker_walk_03_1102-20261102",
+  "date": "2026-11-02",
+  "clip": "walker_walk_03_1102",
+  "character": "walker",
+  "handoff": "G4-sweep",
+  "situation": {
+   "verdict": "FAIL",
+   "parts": {
+    "edges": {
+     "verdict": "PASS",
+     "reasons": [],
+     "max05": 0,
+     "max10": 0,
+     "longest": 0.0077,
+     "f_max10": null,
+     "top_pairs": {}
+    },
+    "sweep": {
+     "verdict": "FAIL",
+     "reasons": [
+      "발 쓸기 0.004 > -0.2 — 게임 이동 시 미끄러짐"
+     ],
+     "worst": 0.004,
+     "H": 0.8571,
+     "L": 0.004,
+     "L_contact_frac": 1.0,
+     "R": -0.001,
+     "R_contact_frac": 1.0,
+     "root_disp_fwd_H": 0.013
+    },
+    "ground": {
+     "verdict": "PASS",
+     "reasons": [],
+     "floor": -0.5004,
+     "first": 0.0,
+     "last": -0.0001,
+     "sink": -0.0094,
+     "f_sink": 23,
+     "deep_run": 0
+    }
+   },
+   "frames": 182,
+   "g4_version": 3,
+   "source": {
+    "root": "review",
+    "path": "review_1102/05_bake/walker/g4/g4_walker_walk_03_1102.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1102/05_bake/walker/g4/g4_walker_walk_03_1102.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/walker_walk_02_wfix/motions/walker_walk_03_1102/_playback/",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": "walk_slump",
+  "action": {
+   "type": "accept",
+   "args": {
+    "gate": "sweep"
+   }
+  },
+  "acceptable": null,
+  "reason": "권장 이동 속도 명기로 납품(11/02), 게임팀 속도 튜닝 전제",
+  "reason_missing": null,
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "ACCEPTED",
+   "part": "sweep",
+   "source": null,
+   "note": "다시 판정한 G4 파일이 맥에 없다 — PS 1029 \"재판정 12/12 ACCEPTED\""
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "root": "data",
+    "path": "06_rig/walker/clip_roles.json",
+    "key": "clips.walk_slump.accepted[0]"
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 1029
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

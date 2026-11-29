@@ -1,0 +1,82 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "handoff_decision/2",
+ "title": "인계 결정 기록 (docs/HANDOFF_DECISIONS.md)",
+ "type": "object",
+ "required": ["schema", "set", "given", "label"],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {"const": "handoff_decision/2"},
+  "set": {"enum": ["main", "heldout"]},
+  "given": {
+   "type": "object",
+   "required": ["id", "date", "clip", "character", "handoff", "situation", "inputs", "inputs_checked"],
+   "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+-[A-Za-z0-9_.-]+-[0-9]{8}$"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "clip": {"type": "string"},
+    "character": {"type": ["string", "null"]},
+    "handoff": {"enum": ["S2", "S5", "G1a", "G2", "G2r", "G4-edges", "G4-sweep", "G4-ground"]},
+    "situation": {"type": ["object", "null"]},
+    "situation_note": {"type": "string"},
+    "inputs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": ["kind", "root", "path", "exists"],
+      "additionalProperties": false,
+      "properties": {
+       "kind": {"type": "string"},
+       "root": {"enum": ["data", "review", "volume"]},
+       "path": {"type": "string"},
+       "exists": {"type": ["boolean", "null"]},
+       "note": {"type": "string"}
+      }
+     }
+    },
+    "inputs_checked": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+   }
+  },
+  "label": {
+   "type": "object",
+   "required": ["delivered_as", "action", "acceptable", "reason", "reason_missing", "decided_by", "approval",
+                "outcome", "rule_solvable", "rule_id", "evidence", "redactions"],
+   "additionalProperties": false,
+   "properties": {
+    "delivered_as": {"type": ["string", "null"]},
+    "action": {
+     "type": "object",
+     "required": ["type", "args"],
+     "additionalProperties": false,
+     "properties": {
+      "type": {"enum": ["accept", "rebake_ground_align", "seam_smooth", "set_keyframe", "set_point", "track_select",
+                        "composite_seam", "hold_pose", "split_clip", "regenerate", "choose_seed", "escalate"]},
+      "args": {"type": "object"}
+     }
+    },
+    "acceptable": {"type": ["array", "null"]},
+    "reason": {"type": ["string", "null"]},
+    "reason_missing": {"type": ["string", "null"]},
+    "decided_by": {
+     "type": "object",
+     "required": ["kind"],
+     "additionalProperties": false,
+     "properties": {
+      "kind": {"enum": ["human", "agent"]},
+      "model": {"type": "string"},
+      "policy": {"type": "object", "required": ["path", "commit"], "additionalProperties": false,
+                 "properties": {"path": {"type": "string"}, "commit": {"type": "string"}}},
+      "prompt_version": {"type": "string"}
+     }
+    },
+    "approval": {"type": ["object", "null"]},
+    "outcome": {"type": ["object", "null"]},
+    "rule_solvable": {"type": "boolean"},
+    "rule_id": {"type": ["string", "null"]},
+    "evidence": {"type": "array", "items": {"type": "object"}},
+    "redactions": {"type": "array", "items": {"type": "object", "required": ["field", "what"]}}
+   }
+  }
+ }
+}

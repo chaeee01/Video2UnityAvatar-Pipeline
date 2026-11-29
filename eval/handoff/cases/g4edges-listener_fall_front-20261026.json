@@ -1,0 +1,111 @@
+{
+ "given": {
+  "id": "g4edges-listener_fall_front-20261026",
+  "date": "2026-10-26",
+  "clip": "listener_fall_front",
+  "character": "listener",
+  "handoff": "G4-edges",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "CHECK",
+     "reasons": [
+      "0.10 초과 139 > 10",
+      "최장 0.167 > 0.11"
+     ],
+     "max05": 486,
+     "max10": 139,
+     "longest": 0.1666,
+     "f_max10": 108,
+     "top_pairs": {
+      "L_Hip|L_Knee": 102,
+      "R_Hip|R_Knee": 37
+     }
+    },
+    "sweep": {
+     "verdict": "N/A",
+     "reasons": [],
+     "worst": -0.051,
+     "H": 0.2907,
+     "L": -0.057,
+     "L_contact_frac": 0.12,
+     "R": -0.051,
+     "R_contact_frac": 0.106,
+     "root_disp_fwd_H": -0.595
+    },
+    "ground": {
+     "verdict": "PASS",
+     "reasons": [],
+     "floor": -0.4999,
+     "first": 0.0,
+     "last": -0.0,
+     "sink": -0.02,
+     "f_sink": 96
+    }
+   },
+   "frames": 240,
+   "g4_version": 2,
+   "source": {
+    "root": "review",
+    "path": "review_1026/08_final/g4_final/listener/g4_fall_front.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1026/08_final/g4_final/listener/g4_fall_front.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/listener_apose_06_wfixc/motions/listener_fall_front/_playback/",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": "fall_front",
+  "action": {
+   "type": "accept",
+   "args": {
+    "gate": "edges"
+   }
+  },
+  "acceptable": null,
+  "reason": "가랑이 막과 같은 유형 139, 바닥 PASS, 전환 0.3초 지연 육안 허용 — 사용자 영상 확인 완료",
+  "reason_missing": null,
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "ACCEPTED",
+   "part": "edges",
+   "part_verdict": "ACCEPTED",
+   "source": {
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/listener/g4_fall_front.json"
+   }
+  },
+  "rule_solvable": false,
+  "rule_id": null,
+  "evidence": [
+   {
+    "root": "data",
+    "path": "06_rig/listener/clip_roles.json",
+    "key": "clips.fall_front.accepted[0]"
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 955
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}

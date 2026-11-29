@@ -1,0 +1,102 @@
+{
+ "given": {
+  "id": "g4ground-lurker_idle-20261026",
+  "date": "2026-10-26",
+  "clip": "lurker_idle",
+  "character": "lurker",
+  "handoff": "G4-ground",
+  "situation": {
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "PASS",
+     "reasons": [],
+     "max10": 0,
+     "max05": 7,
+     "longest": 0.0595
+    },
+    "sweep": {
+     "verdict": "N/A",
+     "reasons": [],
+     "worst": 0.046,
+     "L": 0.046,
+     "R": 0.026
+    },
+    "ground": {
+     "verdict": "CHECK",
+     "reasons": [
+      "지속 침하 — f146 바닥 아래 -0.066, −0.05 아래 연속 13프레임 (> 6)"
+     ],
+     "first": -0.001,
+     "last": 0.0055,
+     "sink": -0.0657,
+     "f_sink": 146,
+     "deep_run": 13
+    }
+   },
+   "frames": 192,
+   "g4_version": 3,
+   "source": {
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/lurker/g4_idle.json"
+   }
+  },
+  "inputs": [
+   {
+    "kind": "g4_json",
+    "root": "review",
+    "path": "review_1026/10_g4v3_all/lurker/g4_idle.json",
+    "exists": true
+   },
+   {
+    "kind": "playback_frames",
+    "root": "data",
+    "path": "06_rig/lurker_apose/motions/lurker_idle/_playback/",
+    "exists": true
+   }
+  ],
+  "inputs_checked": "2026-11-29"
+ },
+ "label": {
+  "delivered_as": "idle",
+  "action": {
+   "type": "rebake_ground_align",
+   "args": {}
+  },
+  "acceptable": null,
+  "reason": null,
+  "reason_missing": "기록 없음(PS 953 에 결론만 — 사례별 사유 없음)",
+  "decided_by": {
+   "kind": "human"
+  },
+  "approval": null,
+  "outcome": {
+   "verdict": "PASS",
+   "part": "ground",
+   "part_verdict": "PASS",
+   "source": {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/lurker/g4_idle.json"
+   }
+  },
+  "rule_solvable": true,
+  "rule_id": "ground-check-rebake",
+  "evidence": [
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 953
+   },
+   {
+    "doc": "docs/PROJECT_STATUS.md",
+    "line": 1035
+   },
+   {
+    "root": "review",
+    "path": "review_1026/11_ga12/g4_after/lurker/g4_idle.json"
+   }
+  ],
+  "redactions": []
+ },
+ "schema": "handoff_decision/2",
+ "set": "main"
+}
