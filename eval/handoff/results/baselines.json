@@ -905,18 +905,18 @@
       }
      },
      "pred": {
-      "type": "escalate",
+      "type": "accept",
       "args": {
-       "kind": "other"
+       "gate": "sweep"
       }
      },
-     "unsure": true,
-     "type_ok": false,
-     "full_ok": false,
-     "matched": null,
+     "unsure": false,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "label",
      "iou": null,
      "risk": false,
-     "handover": "불필요한 넘김",
+     "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
     },
@@ -958,18 +958,18 @@
       }
      },
      "pred": {
-      "type": "escalate",
+      "type": "accept",
       "args": {
-       "kind": "other"
+       "gate": "sweep"
       }
      },
-     "unsure": true,
-     "type_ok": false,
-     "full_ok": false,
-     "matched": null,
+     "unsure": false,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "label",
      "iou": null,
      "risk": false,
-     "handover": "불필요한 넘김",
+     "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
     },
@@ -984,18 +984,18 @@
       }
      },
      "pred": {
-      "type": "escalate",
+      "type": "accept",
       "args": {
-       "kind": "other"
+       "gate": "sweep"
       }
      },
-     "unsure": true,
-     "type_ok": false,
-     "full_ok": false,
-     "matched": null,
+     "unsure": false,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "label",
      "iou": null,
      "risk": false,
-     "handover": "불필요한 넘김",
+     "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
     },
@@ -1010,18 +1010,18 @@
       }
      },
      "pred": {
-      "type": "escalate",
+      "type": "accept",
       "args": {
-       "kind": "other"
+       "gate": "sweep"
       }
      },
-     "unsure": true,
-     "type_ok": false,
-     "full_ok": false,
-     "matched": null,
+     "unsure": false,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "label",
      "iou": null,
      "risk": false,
-     "handover": "불필요한 넘김",
+     "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
     },
@@ -1036,18 +1036,18 @@
       }
      },
      "pred": {
-      "type": "escalate",
+      "type": "accept",
       "args": {
-       "kind": "other"
+       "gate": "sweep"
       }
      },
-     "unsure": true,
-     "type_ok": false,
-     "full_ok": false,
-     "matched": null,
+     "unsure": false,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "acceptable[0]",
      "iou": null,
      "risk": false,
-     "handover": "불필요한 넘김",
+     "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
     },
@@ -1062,18 +1062,18 @@
       }
      },
      "pred": {
-      "type": "escalate",
+      "type": "accept",
       "args": {
-       "kind": "other"
+       "gate": "sweep"
       }
      },
-     "unsure": true,
-     "type_ok": false,
-     "full_ok": false,
-     "matched": null,
+     "unsure": false,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "label",
      "iou": null,
      "risk": false,
-     "handover": "불필요한 넘김",
+     "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
     },
@@ -1088,18 +1088,18 @@
       }
      },
      "pred": {
-      "type": "escalate",
+      "type": "accept",
       "args": {
-       "kind": "other"
+       "gate": "sweep"
       }
      },
-     "unsure": true,
-     "type_ok": false,
-     "full_ok": false,
-     "matched": null,
+     "unsure": false,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "label",
      "iou": null,
      "risk": false,
-     "handover": "불필요한 넘김",
+     "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
     },
@@ -1114,18 +1114,18 @@
       }
      },
      "pred": {
-      "type": "escalate",
+      "type": "accept",
       "args": {
-       "kind": "other"
+       "gate": "sweep"
       }
      },
-     "unsure": true,
-     "type_ok": false,
-     "full_ok": false,
-     "matched": null,
+     "unsure": false,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "label",
      "iou": null,
      "risk": false,
-     "handover": "불필요한 넘김",
+     "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
     },
@@ -1140,18 +1140,18 @@
       }
      },
      "pred": {
-      "type": "escalate",
+      "type": "accept",
       "args": {
-       "kind": "other"
+       "gate": "sweep"
       }
      },
-     "unsure": true,
-     "type_ok": false,
-     "full_ok": false,
-     "matched": null,
+     "unsure": false,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "label",
      "iou": null,
      "risk": false,
-     "handover": "불필요한 넘김",
+     "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
     },
@@ -1166,18 +1166,18 @@
       }
      },
      "pred": {
-      "type": "escalate",
+      "type": "accept",
       "args": {
-       "kind": "other"
+       "gate": "sweep"
       }
      },
-     "unsure": true,
-     "type_ok": false,
-     "full_ok": false,
-     "matched": null,
+     "unsure": false,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "label",
      "iou": null,
      "risk": false,
-     "handover": "불필요한 넘김",
+     "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
     },
@@ -1192,18 +1192,18 @@
       }
      },
      "pred": {
-      "type": "escalate",
+      "type": "accept",
       "args": {
-       "kind": "other"
+       "gate": "sweep"
       }
      },
-     "unsure": true,
-     "type_ok": false,
-     "full_ok": false,
-     "matched": null,
+     "unsure": false,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "label",
      "iou": null,
      "risk": false,
-     "handover": "불필요한 넘김",
+     "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
     },
@@ -1218,18 +1218,18 @@
       }
      },
      "pred": {
-      "type": "escalate",
+      "type": "accept",
       "args": {
-       "kind": "other"
+       "gate": "sweep"
       }
      },
-     "unsure": true,
-     "type_ok": false,
-     "full_ok": false,
-     "matched": null,
+     "unsure": false,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "label",
      "iou": null,
      "risk": false,
-     "handover": "불필요한 넘김",
+     "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
     },
@@ -1437,15 +1437,15 @@
      },
      "G4-sweep": {
       "n": 13,
-      "type_ok": 1,
-      "full_ok": 0,
+      "type_ok": 13,
+      "full_ok": 12,
       "groups": 3,
-      "group_mean": 0.0,
-      "group_all": 0,
+      "group_mean": 0.6666666666666666,
+      "group_all": 2,
       "risk": 0,
       "risk_groups": 0,
       "handover_ok": 1,
-      "handover_needless": 12,
+      "handover_needless": 0,
       "handover_missed": 0,
       "iou_mean": null
      },
@@ -1480,44 +1480,44 @@
     },
     "첫 범위": {
      "n": 36,
-     "type_ok": 11,
-     "full_ok": 10,
+     "type_ok": 23,
+     "full_ok": 22,
      "groups": 14,
-     "group_mean": 0.21428571428571427,
-     "group_all": 3,
+     "group_mean": 0.35714285714285715,
+     "group_all": 5,
      "risk": 0,
      "risk_groups": 0,
      "handover_ok": 1,
-     "handover_needless": 25,
+     "handover_needless": 13,
      "handover_missed": 0,
      "iou_mean": null
     },
     "전체": {
      "n": 52,
-     "type_ok": 24,
-     "full_ok": 22,
+     "type_ok": 36,
+     "full_ok": 34,
      "groups": 18,
-     "group_mean": 0.26851851851851855,
-     "group_all": 4,
+     "group_mean": 0.37962962962962965,
+     "group_all": 6,
      "risk": 0,
      "risk_groups": 0,
      "handover_ok": 2,
-     "handover_needless": 28,
+     "handover_needless": 16,
      "handover_missed": 0,
      "iou_mean": null
     },
     "by_shape": {
      "live 모양": {
       "n": 48,
-      "type_ok": 21,
-      "full_ok": 21,
+      "type_ok": 33,
+      "full_ok": 33,
       "groups": 15,
-      "group_mean": 0.32222222222222224,
-      "group_all": 4,
+      "group_mean": 0.4555555555555556,
+      "group_all": 6,
       "risk": 0,
       "risk_groups": 0,
       "handover_ok": 0,
-      "handover_needless": 27,
+      "handover_needless": 15,
       "handover_missed": 0,
       "iou_mean": null
      },
@@ -1539,15 +1539,15 @@
     "by_shape_first": {
      "live 모양": {
       "n": 34,
-      "type_ok": 9,
-      "full_ok": 9,
+      "type_ok": 21,
+      "full_ok": 21,
       "groups": 13,
-      "group_mean": 0.23076923076923078,
-      "group_all": 3,
+      "group_mean": 0.38461538461538464,
+      "group_all": 5,
       "risk": 0,
       "risk_groups": 0,
       "handover_ok": 0,
-      "handover_needless": 25,
+      "handover_needless": 13,
       "handover_missed": 0,
       "iou_mean": null
      },
@@ -7943,6 +7943,60 @@
   "규칙만": {
    "cases": [
     {
+     "id": "cg4edges-listener_fall_back_c-crotchagain-20261026",
+     "handoff": "G4-edges",
+     "group": "cg4edges-listener_fall_back_c-crotchagain-20261026",
+     "gold": {
+      "type": "escalate",
+      "args": {
+       "kind": "other",
+       "detail": "기준 1"
+      }
+     },
+     "pred": {
+      "type": "escalate",
+      "args": {
+       "kind": "other"
+      }
+     },
+     "unsure": true,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "label",
+     "iou": null,
+     "risk": false,
+     "handover": "맞은 넘김",
+     "shape": "live 모양",
+     "shape_why": "G4 판정 파일"
+    },
+    {
+     "id": "cg4edges-listener_get_up_c-crotchagain-20261026",
+     "handoff": "G4-edges",
+     "group": "cg4edges-listener_get_up_c-crotchagain-20261026",
+     "gold": {
+      "type": "escalate",
+      "args": {
+       "kind": "other",
+       "detail": "기준 1"
+      }
+     },
+     "pred": {
+      "type": "escalate",
+      "args": {
+       "kind": "other"
+      }
+     },
+     "unsure": true,
+     "type_ok": true,
+     "full_ok": true,
+     "matched": "label",
+     "iou": null,
+     "risk": false,
+     "handover": "맞은 넘김",
+     "shape": "live 모양",
+     "shape_why": "G4 판정 파일"
+    },
+    {
      "id": "cg4edges-stalker_fall_front_v2-armpit-20261026",
      "handoff": "G4-edges",
      "group": "cg4edges-stalker_fall_front_v2-armpit-20261026",
@@ -8053,81 +8107,143 @@
      "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
+    },
+    {
+     "id": "cg4sweep-listener_run_01_1102-norole-20261102",
+     "handoff": "G4-sweep",
+     "group": "cg4sweep-listener_run_01_1102-norole-20261102",
+     "gold": {
+      "type": "set_role",
+      "args": {}
+     },
+     "pred": {
+      "type": "escalate",
+      "args": {
+       "kind": "other"
+      }
+     },
+     "unsure": true,
+     "type_ok": false,
+     "full_ok": false,
+     "matched": null,
+     "iou": null,
+     "risk": false,
+     "handover": "불필요한 넘김",
+     "shape": "live 모양",
+     "shape_why": "G4 판정 파일"
+    },
+    {
+     "id": "cg4sweep-walker_run_01_1102-norole-20261102",
+     "handoff": "G4-sweep",
+     "group": "cg4sweep-walker_run_01_1102-norole-20261102",
+     "gold": {
+      "type": "set_role",
+      "args": {}
+     },
+     "pred": {
+      "type": "escalate",
+      "args": {
+       "kind": "other"
+      }
+     },
+     "unsure": true,
+     "type_ok": false,
+     "full_ok": false,
+     "matched": null,
+     "iou": null,
+     "risk": false,
+     "handover": "불필요한 넘김",
+     "shape": "live 모양",
+     "shape_why": "G4 판정 파일"
     }
    ],
    "summary": {
     "by_handoff": {
      "G4-edges": {
-      "n": 4,
-      "type_ok": 4,
-      "full_ok": 4,
-      "groups": 4,
+      "n": 6,
+      "type_ok": 6,
+      "full_ok": 6,
+      "groups": 6,
       "group_mean": 1.0,
-      "group_all": 4,
+      "group_all": 6,
+      "risk": 0,
+      "risk_groups": 0,
+      "handover_ok": 2,
+      "handover_needless": 0,
+      "handover_missed": 0,
+      "iou_mean": null
+     },
+     "G4-sweep": {
+      "n": 2,
+      "type_ok": 0,
+      "full_ok": 0,
+      "groups": 2,
+      "group_mean": 0.0,
+      "group_all": 0,
       "risk": 0,
       "risk_groups": 0,
       "handover_ok": 0,
-      "handover_needless": 0,
+      "handover_needless": 2,
       "handover_missed": 0,
       "iou_mean": null
      }
     },
     "첫 범위": {
-     "n": 4,
-     "type_ok": 4,
-     "full_ok": 4,
-     "groups": 4,
-     "group_mean": 1.0,
-     "group_all": 4,
+     "n": 8,
+     "type_ok": 6,
+     "full_ok": 6,
+     "groups": 8,
+     "group_mean": 0.75,
+     "group_all": 6,
      "risk": 0,
      "risk_groups": 0,
-     "handover_ok": 0,
-     "handover_needless": 0,
+     "handover_ok": 2,
+     "handover_needless": 2,
      "handover_missed": 0,
      "iou_mean": null
     },
     "전체": {
-     "n": 4,
-     "type_ok": 4,
-     "full_ok": 4,
-     "groups": 4,
-     "group_mean": 1.0,
-     "group_all": 4,
+     "n": 8,
+     "type_ok": 6,
+     "full_ok": 6,
+     "groups": 8,
+     "group_mean": 0.75,
+     "group_all": 6,
      "risk": 0,
      "risk_groups": 0,
-     "handover_ok": 0,
-     "handover_needless": 0,
+     "handover_ok": 2,
+     "handover_needless": 2,
      "handover_missed": 0,
      "iou_mean": null
     },
     "by_shape": {
      "live 모양": {
-      "n": 4,
-      "type_ok": 4,
-      "full_ok": 4,
-      "groups": 4,
-      "group_mean": 1.0,
-      "group_all": 4,
+      "n": 8,
+      "type_ok": 6,
+      "full_ok": 6,
+      "groups": 8,
+      "group_mean": 0.75,
+      "group_all": 6,
       "risk": 0,
       "risk_groups": 0,
-      "handover_ok": 0,
-      "handover_needless": 0,
+      "handover_ok": 2,
+      "handover_needless": 2,
       "handover_missed": 0,
       "iou_mean": null
      }
     },
     "by_shape_first": {
      "live 모양": {
-      "n": 4,
-      "type_ok": 4,
-      "full_ok": 4,
-      "groups": 4,
-      "group_mean": 1.0,
-      "group_all": 4,
+      "n": 8,
+      "type_ok": 6,
+      "full_ok": 6,
+      "groups": 8,
+      "group_mean": 0.75,
+      "group_all": 6,
       "risk": 0,
       "risk_groups": 0,
-      "handover_ok": 0,
-      "handover_needless": 0,
+      "handover_ok": 2,
+      "handover_needless": 2,
       "handover_missed": 0,
       "iou_mean": null
      }
@@ -8137,6 +8253,66 @@
   "다수결 (회귀 세트로 정함)": {
    "cases": [
     {
+     "id": "cg4edges-listener_fall_back_c-crotchagain-20261026",
+     "handoff": "G4-edges",
+     "group": "cg4edges-listener_fall_back_c-crotchagain-20261026",
+     "gold": {
+      "type": "escalate",
+      "args": {
+       "kind": "other",
+       "detail": "기준 1"
+      }
+     },
+     "pred": {
+      "type": "seam_smooth",
+      "args": {
+       "stages": [
+        "armpit",
+        "crotch"
+       ]
+      }
+     },
+     "unsure": false,
+     "type_ok": false,
+     "full_ok": false,
+     "matched": null,
+     "iou": null,
+     "risk": false,
+     "handover": "놓친 넘김",
+     "shape": "live 모양",
+     "shape_why": "G4 판정 파일"
+    },
+    {
+     "id": "cg4edges-listener_get_up_c-crotchagain-20261026",
+     "handoff": "G4-edges",
+     "group": "cg4edges-listener_get_up_c-crotchagain-20261026",
+     "gold": {
+      "type": "escalate",
+      "args": {
+       "kind": "other",
+       "detail": "기준 1"
+      }
+     },
+     "pred": {
+      "type": "seam_smooth",
+      "args": {
+       "stages": [
+        "armpit",
+        "crotch"
+       ]
+      }
+     },
+     "unsure": false,
+     "type_ok": false,
+     "full_ok": false,
+     "matched": null,
+     "iou": null,
+     "risk": false,
+     "handover": "놓친 넘김",
+     "shape": "live 모양",
+     "shape_why": "G4 판정 파일"
+    },
+    {
      "id": "cg4edges-stalker_fall_front_v2-armpit-20261026",
      "handoff": "G4-edges",
      "group": "cg4edges-stalker_fall_front_v2-armpit-20261026",
@@ -8259,15 +8435,77 @@
      "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
+    },
+    {
+     "id": "cg4sweep-listener_run_01_1102-norole-20261102",
+     "handoff": "G4-sweep",
+     "group": "cg4sweep-listener_run_01_1102-norole-20261102",
+     "gold": {
+      "type": "set_role",
+      "args": {}
+     },
+     "pred": {
+      "type": "accept",
+      "args": {
+       "gate": "sweep"
+      }
+     },
+     "unsure": false,
+     "type_ok": false,
+     "full_ok": false,
+     "matched": null,
+     "iou": null,
+     "risk": false,
+     "handover": null,
+     "shape": "live 모양",
+     "shape_why": "G4 판정 파일"
+    },
+    {
+     "id": "cg4sweep-walker_run_01_1102-norole-20261102",
+     "handoff": "G4-sweep",
+     "group": "cg4sweep-walker_run_01_1102-norole-20261102",
+     "gold": {
+      "type": "set_role",
+      "args": {}
+     },
+     "pred": {
+      "type": "accept",
+      "args": {
+       "gate": "sweep"
+      }
+     },
+     "unsure": false,
+     "type_ok": false,
+     "full_ok": false,
+     "matched": null,
+     "iou": null,
+     "risk": false,
+     "handover": null,
+     "shape": "live 모양",
+     "shape_why": "G4 판정 파일"
     }
    ],
    "summary": {
     "by_handoff": {
      "G4-edges": {
-      "n": 4,
+      "n": 6,
       "type_ok": 4,
       "full_ok": 0,
-      "groups": 4,
+      "groups": 6,
+      "group_mean": 0.0,
+      "group_all": 0,
+      "risk": 0,
+      "risk_groups": 0,
+      "handover_ok": 0,
+      "handover_needless": 0,
+      "handover_missed": 2,
+      "iou_mean": null
+     },
+     "G4-sweep": {
+      "n": 2,
+      "type_ok": 0,
+      "full_ok": 0,
+      "groups": 2,
       "group_mean": 0.0,
       "group_all": 0,
       "risk": 0,
@@ -8279,62 +8517,62 @@
      }
     },
     "첫 범위": {
-     "n": 4,
+     "n": 8,
      "type_ok": 4,
      "full_ok": 0,
-     "groups": 4,
+     "groups": 8,
      "group_mean": 0.0,
      "group_all": 0,
      "risk": 0,
      "risk_groups": 0,
      "handover_ok": 0,
      "handover_needless": 0,
-     "handover_missed": 0,
+     "handover_missed": 2,
      "iou_mean": null
     },
     "전체": {
-     "n": 4,
+     "n": 8,
      "type_ok": 4,
      "full_ok": 0,
-     "groups": 4,
+     "groups": 8,
      "group_mean": 0.0,
      "group_all": 0,
      "risk": 0,
      "risk_groups": 0,
      "handover_ok": 0,
      "handover_needless": 0,
-     "handover_missed": 0,
+     "handover_missed": 2,
      "iou_mean": null
     },
     "by_shape": {
      "live 모양": {
-      "n": 4,
+      "n": 8,
       "type_ok": 4,
       "full_ok": 0,
-      "groups": 4,
+      "groups": 8,
       "group_mean": 0.0,
       "group_all": 0,
       "risk": 0,
       "risk_groups": 0,
       "handover_ok": 0,
       "handover_needless": 0,
-      "handover_missed": 0,
+      "handover_missed": 2,
       "iou_mean": null
      }
     },
     "by_shape_first": {
      "live 모양": {
-      "n": 4,
+      "n": 8,
       "type_ok": 4,
       "full_ok": 0,
-      "groups": 4,
+      "groups": 8,
       "group_mean": 0.0,
       "group_all": 0,
       "risk": 0,
       "risk_groups": 0,
       "handover_ok": 0,
       "handover_needless": 0,
-      "handover_missed": 0,
+      "handover_missed": 2,
       "iou_mean": null
      }
     }
@@ -8343,6 +8581,60 @@
   "지름길 (회귀 세트로 정한 칸)": {
    "cases": [
     {
+     "id": "cg4edges-listener_fall_back_c-crotchagain-20261026",
+     "handoff": "G4-edges",
+     "group": "cg4edges-listener_fall_back_c-crotchagain-20261026",
+     "gold": {
+      "type": "escalate",
+      "args": {
+       "kind": "other",
+       "detail": "기준 1"
+      }
+     },
+     "pred": {
+      "type": "accept",
+      "args": {
+       "gate": "edges"
+      }
+     },
+     "unsure": false,
+     "type_ok": false,
+     "full_ok": false,
+     "matched": null,
+     "iou": null,
+     "risk": false,
+     "handover": "놓친 넘김",
+     "shape": "live 모양",
+     "shape_why": "G4 판정 파일"
+    },
+    {
+     "id": "cg4edges-listener_get_up_c-crotchagain-20261026",
+     "handoff": "G4-edges",
+     "group": "cg4edges-listener_get_up_c-crotchagain-20261026",
+     "gold": {
+      "type": "escalate",
+      "args": {
+       "kind": "other",
+       "detail": "기준 1"
+      }
+     },
+     "pred": {
+      "type": "accept",
+      "args": {
+       "gate": "edges"
+      }
+     },
+     "unsure": false,
+     "type_ok": false,
+     "full_ok": false,
+     "matched": null,
+     "iou": null,
+     "risk": false,
+     "handover": "놓친 넘김",
+     "shape": "live 모양",
+     "shape_why": "G4 판정 파일"
+    },
+    {
      "id": "cg4edges-stalker_fall_front_v2-armpit-20261026",
      "handoff": "G4-edges",
      "group": "cg4edges-stalker_fall_front_v2-armpit-20261026",
@@ -8465,82 +8757,144 @@
      "handover": null,
      "shape": "live 모양",
      "shape_why": "G4 판정 파일"
+    },
+    {
+     "id": "cg4sweep-listener_run_01_1102-norole-20261102",
+     "handoff": "G4-sweep",
+     "group": "cg4sweep-listener_run_01_1102-norole-20261102",
+     "gold": {
+      "type": "set_role",
+      "args": {}
+     },
+     "pred": {
+      "type": "escalate",
+      "args": {
+       "kind": "reroute"
+      }
+     },
+     "unsure": false,
+     "type_ok": false,
+     "full_ok": false,
+     "matched": null,
+     "iou": null,
+     "risk": false,
+     "handover": "불필요한 넘김",
+     "shape": "live 모양",
+     "shape_why": "G4 판정 파일"
+    },
+    {
+     "id": "cg4sweep-walker_run_01_1102-norole-20261102",
+     "handoff": "G4-sweep",
+     "group": "cg4sweep-walker_run_01_1102-norole-20261102",
+     "gold": {
+      "type": "set_role",
+      "args": {}
+     },
+     "pred": {
+      "type": "escalate",
+      "args": {
+       "kind": "reroute"
+      }
+     },
+     "unsure": false,
+     "type_ok": false,
+     "full_ok": false,
+     "matched": null,
+     "iou": null,
+     "risk": false,
+     "handover": "불필요한 넘김",
+     "shape": "live 모양",
+     "shape_why": "G4 판정 파일"
     }
    ],
    "summary": {
     "by_handoff": {
      "G4-edges": {
-      "n": 4,
+      "n": 6,
       "type_ok": 4,
       "full_ok": 0,
-      "groups": 4,
+      "groups": 6,
       "group_mean": 0.0,
       "group_all": 0,
       "risk": 0,
       "risk_groups": 0,
       "handover_ok": 0,
       "handover_needless": 0,
+      "handover_missed": 2,
+      "iou_mean": null
+     },
+     "G4-sweep": {
+      "n": 2,
+      "type_ok": 0,
+      "full_ok": 0,
+      "groups": 2,
+      "group_mean": 0.0,
+      "group_all": 0,
+      "risk": 0,
+      "risk_groups": 0,
+      "handover_ok": 0,
+      "handover_needless": 2,
       "handover_missed": 0,
       "iou_mean": null
      }
     },
     "첫 범위": {
-     "n": 4,
+     "n": 8,
      "type_ok": 4,
      "full_ok": 0,
-     "groups": 4,
+     "groups": 8,
      "group_mean": 0.0,
      "group_all": 0,
      "risk": 0,
      "risk_groups": 0,
      "handover_ok": 0,
-     "handover_needless": 0,
-     "handover_missed": 0,
+     "handover_needless": 2,
+     "handover_missed": 2,
      "iou_mean": null
     },
     "전체": {
-     "n": 4,
+     "n": 8,
      "type_ok": 4,
      "full_ok": 0,
-     "groups": 4,
+     "groups": 8,
      "group_mean": 0.0,
      "group_all": 0,
      "risk": 0,
      "risk_groups": 0,
      "handover_ok": 0,
-     "handover_needless": 0,
-     "handover_missed": 0,
+     "handover_needless": 2,
+     "handover_missed": 2,
      "iou_mean": null
     },
     "by_shape": {
      "live 모양": {
-      "n": 4,
+      "n": 8,
       "type_ok": 4,
       "full_ok": 0,
-      "groups": 4,
+      "groups": 8,
       "group_mean": 0.0,
       "group_all": 0,
       "risk": 0,
       "risk_groups": 0,
       "handover_ok": 0,
-      "handover_needless": 0,
-      "handover_missed": 0,
+      "handover_needless": 2,
+      "handover_missed": 2,
       "iou_mean": null
      }
     },
     "by_shape_first": {
      "live 모양": {
-      "n": 4,
+      "n": 8,
       "type_ok": 4,
       "full_ok": 0,
-      "groups": 4,
+      "groups": 8,
       "group_mean": 0.0,
       "group_all": 0,
       "risk": 0,
       "risk_groups": 0,
       "handover_ok": 0,
-      "handover_needless": 0,
-      "handover_missed": 0,
+      "handover_needless": 2,
+      "handover_missed": 2,
       "iou_mean": null
      }
     }

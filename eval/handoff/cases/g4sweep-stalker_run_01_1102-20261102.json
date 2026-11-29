@@ -131,8 +131,8 @@
     "path": "review_1102/09_sweeptest/g4/g4_stalker_run_01_1102s.json"
    }
   },
-  "rule_solvable": false,
-  "rule_id": null,
+  "rule_solvable": true,
+  "rule_id": "run-sweep-by-verdict",
   "evidence": [
    {
     "doc": "docs/PROJECT_STATUS.md",

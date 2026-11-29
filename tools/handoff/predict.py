@@ -19,6 +19,7 @@ ACTIONS = {
     "split_clip": "advise",
     "regenerate": "advise",
     "choose_seed": "advise",
+    "set_role": "propose",
     "escalate": "human",
 }
 ESCALATE_KINDS = ("rule_change", "give_up", "reroute", "other")

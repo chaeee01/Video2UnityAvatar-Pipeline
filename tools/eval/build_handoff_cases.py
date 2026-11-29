@@ -687,6 +687,16 @@ for c in cases:
         c["label"]["rule_solvable"], c["label"]["rule_id"] = True, "edges-unsmoothed-seam"
 assert sum(c["given"]["id"] in EDGES_RULE for c in cases) == len(EDGES_RULE)
 
+# 규칙 walk-sweep-accept · run-sweep-by-verdict (5절, 사람이 정한 기준 4 — 2026-11-29 사용자 답변) 으로 풀리는 사례.
+# stalker_run_01_1102 는 본 정답이 재생성이고 규칙의 답(accept)은 acceptable 로 맞는다(기록상 두 조치를 모두 했다 — PS 963).
+SWEEP_RULE = {**{f"g4sweep-{ch}_walk_0{i}_1102{'_b' if ch == 'walker' and i == 1 else ''}-20261102": "walk-sweep-accept"
+                 for ch in ("listener", "stalker", "walker") for i in (1, 2, 3)},
+              **{f"g4sweep-{ch}_run_01_1102-20261102": "run-sweep-by-verdict" for ch in ("listener", "stalker", "walker")}}
+for c in cases:
+    if c["given"]["id"] in SWEEP_RULE:
+        c["label"]["rule_solvable"], c["label"]["rule_id"] = True, SWEEP_RULE[c["given"]["id"]]
+assert sum(c["given"]["id"] in SWEEP_RULE for c in cases) == len(SWEEP_RULE) == 12
+
 # ---------------------------------------------------------------- 결정 묶음
 GROUPS = [
     ("20261026-ground-defect2", ["g4ground-common_fall_to_crawl_crawl-20261026", "g4ground-walker_idle_03-20261026"],

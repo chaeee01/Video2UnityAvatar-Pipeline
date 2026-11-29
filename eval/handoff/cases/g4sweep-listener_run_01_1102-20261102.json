@@ -156,8 +156,8 @@
    "source": null,
    "note": "다시 판정한 G4 파일이 맥에 없다 — PS 1029 \"재판정 12/12 ACCEPTED\""
   },
-  "rule_solvable": false,
-  "rule_id": null,
+  "rule_solvable": true,
+  "rule_id": "run-sweep-by-verdict",
   "evidence": [
    {
     "root": "data",
