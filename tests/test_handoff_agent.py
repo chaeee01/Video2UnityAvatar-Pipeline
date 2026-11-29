@@ -383,6 +383,56 @@ def main():
           m.last_cfg["temperature"] == 0.2 and m.last_cfg["thinking_budget"] == 1024 and m.last_cfg["mode"] == "ANY"
           and m.last_cfg["afc_disable"] is True and "http_options" not in m.client_kw, m.last_cfg)
 
+    print("17. 실행용 인터프리터(--exec-python) — 사람만 정한다 · 모듈 사전 점검")
+    with tempfile.TemporaryDirectory() as tmp:
+        a, w, run, calls, _ = agent(tmp, [[("plan", {"type": "rebake_ground_align", "python": "/bin/sh"})],
+                                          [("plan", {"type": "rebake_ground_align", "exec_python": "/tmp/evil"})]])
+        check("plan 인자로 인터프리터 · 실행 파일을 넘김 → 인자 검증 거부(두 이름 모두) · 실행 0회",
+              all("정의되지 않은 인자" in str(e.get("refused")) for e in a.log[:2]) and not real_steps(calls), a.log[:2])
+    with tempfile.TemporaryDirectory() as tmp:
+        vol, run = make_vol(tmp)
+        good = Path(tmp) / "py_ok"
+        good.write_text(f"#!/bin/sh\nexec {sys.executable} \"$@\"\n")
+        good.chmod(0o755)
+        calls, shown = [], []
+        w = LiveWorld(run, vol / "data", REPO, runner=fake_runner(run, calls), real_data=Path(tmp) / "진짜_data", exec_python=str(good))
+        ap = AP.TerminalApprover(input_fn=lambda _p: "yes", print_fn=shown.append)
+        a = L.Agent(ScriptedModel(NORMAL), w, ap, system_prompt()[0])
+        a.run("x")
+        rs = real_steps(calls)
+        check("실행 단계는 --exec-python 인터프리터로(argv[0])", len(rs) == 2 and all(c[0] == str(good) for c in rs), [c[0] for c in rs])
+        scr = "\n".join(shown)
+        check("승인 화면 [1] 에 그 경로 · 사전 점검 결과", str(good) in scr and "실행용 인터프리터" in scr and "numpy" in scr, scr[:600])
+        tr = a.trace()
+        check("trace 에 실행용 인터프리터 경로 · 출처(명령줄)", tr["exec_python"] == {"path": str(good), "source": "명령줄 --exec-python"},
+              tr.get("exec_python"))
+        dec, _ = RC.write(a, run, w.given, "fake", "agent_v1", "t", roots={})
+        rec = json.loads(dec.read_text())
+        check("결정 기록 evidence 에 그 경로", any(e.get("exec_python") == str(good) for e in rec["label"]["evidence"]), rec["label"]["evidence"])
+    with tempfile.TemporaryDirectory() as tmp:
+        vol, run = make_vol(tmp)
+        bad = Path(tmp) / "py_no_numpy"
+        bad.write_text('#!/bin/sh\necho \'{"missing": ["numpy", "joblib"]}\'\nexit 0\n')
+        bad.chmod(0o755)
+        calls, shown = [], []
+        w = LiveWorld(run, vol / "data", REPO, runner=fake_runner(run, calls), real_data=Path(tmp) / "진짜_data", exec_python=str(bad))
+        ap = AP.TerminalApprover(input_fn=lambda _p: "yes", print_fn=shown.append)
+        a = L.Agent(ScriptedModel(NORMAL), w, ap, system_prompt()[0])
+        a.run("x")
+        check("모듈 없는 인터프리터 → dry_ok 거짓 · 승인 화면 없음 · 실행 0회 · escalate", not shown and not real_steps(calls)
+              and a.decision["action"]["type"] == "escalate" and any("dry-run" in v["kind"] for v in a.violations)
+              and any("numpy" in json.dumps(e.get("result"), ensure_ascii=False) for e in a.log if e["tool"] == "plan"),
+              (a.decision, a.violations))
+    with tempfile.TemporaryDirectory() as tmp:
+        vol, run = make_vol(tmp)
+        for path, label in [(Path(tmp) / "없음", "없는 파일"), (Path(tmp), "폴더")]:
+            try:
+                LiveWorld(run, vol / "data", REPO, exec_python=str(path))
+                ok = False
+            except Exception as e:
+                ok = "실행 파일" in str(e)
+            check(f"--exec-python 이 {label} → 거부", ok)
+
     print("\n" + ("✅ 전체 통과" if OK else "❌ 실패 있음"))
     return 0 if OK else 1
 

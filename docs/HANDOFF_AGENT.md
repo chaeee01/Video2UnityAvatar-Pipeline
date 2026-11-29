@@ -33,7 +33,7 @@
 
    ```bash
    ~/.venvs/veo-batch/bin/python tools/handoff/agent/main.py --run <볼륨>/data/runs/<run> --data-root <볼륨>/data \
-       --character <캐릭터> --model gemini-3.8-flash
+       --character <캐릭터> --model gemini-3.8-flash --exec-python /usr/bin/python3
    ```
 
    승인 화면이 뜨면 [1] 명령 · [2] dry-run 계획을 읽고, 실행하려면 정확히 `yes`. 그 밖은 모두 거절이다.
@@ -65,6 +65,14 @@
 | `rebake_ground_align` | `tools/review/set_clip_option.py --set bake.ground_align=true` → `orchestrate.py --motion --character <c> --name <n> --resume --from BAKE` |
 | `accept {gate}` | `tools/review/accept_clip.py --gate <gate> --g4 <그 run 의 G4 판정>` → `orchestrate.py … --resume` |
 | `set_role {role}` | `set_clip_option.py --set role=<move\|inplace>` → `orchestrate.py … --resume` |
+
+**실행용 인터프리터(`--exec-python`)를 따로 두는 이유.** 에이전트는 SDK(`google-genai`)가 있는 가상 환경에서 돌고, 실행 단계(역할표 도구 ·
+`orchestrate.py`)는 Blender(mac) 구간 모듈(numpy · joblib — `orchestrate.py` 의 `MAC_PY_MODULES`)이 있는 인터프리터에서 돌아야 한다.
+오케스트레이터는 `python3` 을 자기 인터프리터로 바꾸고(`orchestrate.py` 305행) `bake_clip.py` 도 npz 변환을 `sys.executable` 로 돌려서,
+실행 명령을 가상 환경 python 으로 부르면 BAKE 의 변환이 numpy 없이 돈다(2026-11-29 확인 — `~/.venvs/veo-batch` 에 numpy · joblib 없음).
+그래서 실행 단계만 `--exec-python`(절대 경로의 실행 파일, 명령줄에서만 — 모델의 어떤 인자로도 바뀌지 않는다)으로 돈다. 맥에서는
+`/usr/bin/python3`(11/26 재진입 실측 · 관통 준비 단계와 같은 인터프리터). `plan` 이 그 인터프리터로 `MAC_PY_MODULES` 를 불러올 수 있는지
+점검하고, 안 되면 dry-run 실패와 같은 길로 승인 화면에 올리지 않고 넘긴다. 경로는 승인 화면 [1] · 결정 기록 evidence · trace 에 남는다.
 
 역할표 도구 두 개(`accept_clip.py` · `set_clip_option.py`)는 `orchestrate.py` 밖이다 — 오케스트레이터가 G4 정지 때 스스로 안내하는 명령이고,
 2026-11-29 승인된 예외다. 사유 문장은 코드가 정한 문구("인계 에이전트 제안 · 사람 승인 — <인계>")이고 모델의 글은 argv 에 들어가지 않는다.

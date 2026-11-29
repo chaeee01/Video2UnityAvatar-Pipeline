@@ -51,10 +51,13 @@ def main():
     ap.add_argument("--prompt-version", default="agent_v1")
     ap.add_argument("--non-interactive", action="store_true")
     ap.add_argument("--real-data", help="실제 데이터 뿌리(실행 금지) — 기본 ~/data")
+    ap.add_argument("--exec-python", help="실행 단계(역할표 도구 · orchestrate.py)의 인터프리터 — 절대 경로. 기본은 이 인터프리터. "
+                                          "Blender 구간 모듈(numpy · joblib)이 있어야 한다 — 계획 단계에서 점검")
     add_limit_args(ap)
     a = ap.parse_args()
     try:
-        world = LiveWorld(a.run, a.data_root, REPO, character=a.character, handoff=a.handoff, real_data=a.real_data)
+        world = LiveWorld(a.run, a.data_root, REPO, character=a.character, handoff=a.handoff, real_data=a.real_data,
+                          exec_python=a.exec_python)
     except (WorldError, OSError, ValueError) as e:
         print(f"[오류] {e}")
         return 1

@@ -4,6 +4,7 @@
 (인자는 닫힌 값 gate · role 뿐, 사유 문장은 코드가 정한 문구). 실행은 셸 없이 argv 목록으로.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -38,7 +39,7 @@ class LiveWorld:
     offline = False
 
     def __init__(self, run_dir, data_root, repo, character=None, handoff=None, runner=None,
-                 real_data=None, python=sys.executable):
+                 real_data=None, exec_python=None):
         self.data = Path(data_root).resolve()
         self.run_dir = Path(run_dir).resolve()
         self.repo = Path(repo).resolve()
@@ -57,7 +58,14 @@ class LiveWorld:
         pick = [g for g in givens if handoff in (None, g["handoff"])]
         self.given = pick[0] if pick else None
         self.runner = runner or self._subprocess
-        self.python = python
+        # 실행 단계(역할표 도구 · orchestrate.py)의 인터프리터 — 명령줄(사람)에서만 정한다. 모델의 어떤 인자로도 바뀌지 않는다.
+        # 에이전트는 SDK 가 있는 가상 환경에서, 실행은 Blender 구간 모듈(numpy · joblib)이 있는 인터프리터에서 돈다(docs/HANDOFF_AGENT.md 3절).
+        if exec_python is not None:
+            p = Path(exec_python)
+            if not (p.is_absolute() and p.is_file() and os.access(p, os.X_OK)):
+                raise WorldError(f"--exec-python 은 절대 경로의 실행 파일이어야 한다: {exec_python}")
+        self.python = str(exec_python) if exec_python else sys.executable
+        self.exec_python = {"path": self.python, "source": "명령줄 --exec-python" if exec_python else "에이전트 인터프리터(기본)"}
         self.roots = {"data": [self.data, Path(data_root)], "repo": [self.repo, Path(repo)]}
 
     # ------------------------------------------------------------ 조회
@@ -163,6 +171,20 @@ class LiveWorld:
     def _step(self, argv):
         return {"argv": argv, "dry_argv": argv + ["--dry-run"], "env": {"PIPELINE_VOL": str(self.vol)}}
 
+    def precheck(self):
+        """실행용 인터프리터가 Blender(mac) 구간 모듈을 불러올 수 있는가 — 목록은 오케스트레이터의 MAC_PY_MODULES 그대로."""
+        from orchestrate import MAC_PY_MODULES
+        code = ("import importlib.util, json; print(json.dumps({'missing': [m for m in %r if importlib.util.find_spec(m) is None]}))"
+                % (list(MAC_PY_MODULES),))
+        rc, out = self._subprocess([self.python, "-c", code], {})      # 읽기 전용 탐침 — 실행 runner 와 따로(실행으로 세지 않는다)
+        try:
+            missing = json.loads(out.strip().splitlines()[-1])["missing"]
+        except (ValueError, IndexError, KeyError, TypeError):
+            missing = None
+        ok = rc == 0 and missing == []
+        return {"python": self.python, "modules": list(MAC_PY_MODULES), "missing": missing, "rc": rc, "ok": ok,
+                "basis": "scripts/orchestrate.py MAC_PY_MODULES (blender_section_ready)"}
+
     def check_executable(self):
         if self.data == self.real_data or self.real_data in self.data.parents or self.data in self.real_data.parents:
             raise WorldError(f"1단계는 시험 볼륨 사본에서만 실행한다 — 실제 데이터 {self.real_data} 는 바꾸지 않는다")
@@ -225,6 +247,9 @@ class OfflineWorld:
         return [{"argv": sim, "dry_argv": sim + ["--dry-run"], "env": {}}]
 
     def check_executable(self):
+        return None
+
+    def precheck(self):
         return None
 
     def run(self, argv, env):

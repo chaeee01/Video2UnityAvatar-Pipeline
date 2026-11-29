@@ -56,6 +56,9 @@ def decision_record(agent, given, model_id, prompt_version, commit):
     }
     if d.get("unsure"):
         rec["label"]["evidence"].append({"unsure": True})
+    ep = getattr(agent.world, "exec_python", None)
+    if ep:
+        rec["label"]["evidence"].append({"exec_python": ep["path"], "source": ep["source"]})
     return rec
 
 

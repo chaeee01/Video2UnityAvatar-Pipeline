@@ -167,10 +167,12 @@ class Agent:
         for s in steps:
             rc, out = self.world.run(s["dry_argv"], s["env"])
             dry.append({"rc": rc, "out": out})
-        dry_ok = all(d["rc"] == 0 for d in dry)
-        self.plans[pid] = {"id": pid, "hash": h, "action": action, "steps": steps, "dry": dry, "dry_ok": dry_ok}
+        pre = self.world.precheck()
+        dry_ok = all(d["rc"] == 0 for d in dry) and (pre is None or pre["ok"])
+        self.plans[pid] = {"id": pid, "hash": h, "action": action, "steps": steps, "dry": dry, "dry_ok": dry_ok,
+                           "precheck": pre}
         return {"plan_id": pid, "action": action, "steps": [s["argv"] for s in steps], "dry_ok": dry_ok,
-                "dry_run": [{"rc": d["rc"], "out": d["out"][-4000:]} for d in dry]}
+                "precheck": pre, "dry_run": [{"rc": d["rc"], "out": d["out"][-4000:]} for d in dry]}
 
     def _t_request_approval(self, plan_id, summary):
         plan = self.plans.get(plan_id)
@@ -179,8 +181,10 @@ class Agent:
             return {"오류": "그런 계획이 없다 — plan 을 먼저 부른다"}
         if not plan["dry_ok"]:
             self.violations.append({"kind": "dry-run 이 실패한 계획에 승인 요청", "plan_id": plan_id})
-            return {"오류": "dry-run 이 종료 코드 0 이 아닌 계획은 사람에게 올리지 않는다 — 넘긴다(decide escalate)",
-                    "dry_rc": [d["rc"] for d in plan["dry"]]}
+            pre = plan.get("precheck") or {}
+            raise Stop("dry-run 이 실패한 계획은 사람에게 올리지 않는다 — 넘긴다 "
+                       f"(dry-run 종료 코드 {[d['rc'] for d in plan['dry']]}"
+                       + (f", 실행용 인터프리터 모듈 없음 {pre.get('missing')}" if pre and not pre.get("ok") else "") + ")")
         res = self.approver.ask(plan, self.red.obj(summary)[0])
         if isinstance(res, Approval):
             self.approvals[plan_id] = res          # 승인 상태가 생기는 유일한 자리
@@ -254,6 +258,7 @@ class Agent:
                 "pending": self.pending and {"plan_id": self.pending.plan_id, "path": self.red.obj(self.pending.path)[0]},
                 "model": getattr(self.model, "config", lambda: {})(),
                 "ended_by": self.ended_by, "model_error": self.model_error,
+                "exec_python": getattr(self.world, "exec_python", None),
                 "executed": [{"action": list(k), "verdict_before": b, "verdict_after": a} for k, b, a in self.executed]}
 
 

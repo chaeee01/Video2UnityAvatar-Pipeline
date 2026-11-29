@@ -48,6 +48,10 @@ def screen(plan, model_summary):
     for i, s in enumerate(plan["steps"], 1):
         env = " ".join(f"{k}={shlex.quote(v)}" for k, v in s["env"].items())
         lines.append(f"  {i}. {env + ' ' if env else ''}{shlex.join(s['argv'])}")
+    pre = plan.get("precheck")
+    if pre:
+        lines += [f"  실행용 인터프리터: {pre['python']}  — 모듈 점검({' · '.join(pre['modules'])}, {pre['basis']}): "
+                  f"{'통과' if pre['ok'] else '실패 — 없음 ' + str(pre['missing'])}"]
     lines += ["", "[2] --dry-run 계획 (명령 출력 그대로 — 무효화할 마커 · 옮길 산출물 · 백업될 파일)"]
     for i, d in enumerate(plan["dry"], 1):
         lines.append(f"  --- {i}. 종료 코드 {d['rc']} ---")
