@@ -35,6 +35,8 @@
 6. **[`docs/HANDOFF_AGENT_DESIGN.md`](docs/HANDOFF_AGENT_DESIGN.md)** — 그 자리에서 조치를 제안하는 에이전트 설계안(0 · 0.5단계 완료 — LLM 없는 비교 기준, 규칙 층 2개, 보여 줄 칸).
    점수표 [`eval/handoff/results/baselines.md`](eval/handoff/results/baselines.md) — 지금 세트로 판단력을 잴 수 있는 범위는 S5 뿐이다(G4 늘어남의 스무딩은 규칙으로 옮겼고,
    0단계에서 찾은 지름길은 보여 줄 칸으로 좁혀 17/17 → 3/17 — 설계안 7절). 보여 줄 칸 · 만든 사례는 [`HANDOFF_DECISIONS.md`](docs/HANDOFF_DECISIONS.md) 10 · 11절
+7. **[`docs/HANDOFF_AGENT.md`](docs/HANDOFF_AGENT.md)** — 인계 처리 에이전트 1단계(2026-11-29~): 사용법(키 · 실행) · 도구 · 상한 · 사람 승인 · 구조상 보장 · 평가.
+   관통 재현 사례 1건 성공(G4 바닥 CHECK → PASS), 오프라인 평가 v1 요약 [`eval/handoff/results/agent_v1_offline_gemini-3.8-flash_2026-11-29.md`](eval/handoff/results/agent_v1_offline_gemini-3.8-flash_2026-11-29.md) — 평가 세트 점수는 성능 주장이 아니다
 
 참고: [`docs/ROADMAP.md`](docs/ROADMAP.md) 일정 · 마일스톤, [`docs/ORCHESTRATOR_DESIGN.md`](docs/ORCHESTRATOR_DESIGN.md) 오케스트레이터 설계,
 [`docs/VISION.md`](docs/VISION.md) 제품 방향. `docs/HANDOFF.md` · `docs/2026-09-22_발표준비_중_발견한_불일치.md` 는 9월 시점의 기록 문서다.

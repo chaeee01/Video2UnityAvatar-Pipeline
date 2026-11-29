@@ -1443,6 +1443,26 @@ WHAM betas(체형) + 키프레임 pose(자세) → 그 좀비와 같은 자세·
   (이미 한 단계 2건은 규칙이 아니라 기본 넘김 escalate 로 맞음, 역할 비움 2건은 넘김 — 틀림으로 셈). 고정값 시험 · 규칙 대조 시험 갱신(acceptable 로만
   맞는 사례는 알려진 목록으로).
 
+- **2026-11-29 — 인계 처리 에이전트 1단계: 조회 · 판단 · 계획 · 사람 승인 실행 · 결정 기록 (`feature/handoff-agent-1`, gemini-3.8-flash)** — [HANDOFF_AGENT.md](HANDOFF_AGENT.md):
+  **구현.** LLM 이 운전하고 규칙 층은 도구다. 도구 12종(조회 8 · 계획 · 승인 요청 · 실행 · 결정), 실행은 명령 틀(rebake_ground_align · accept ·
+  set_role → `set_clip_option.py`/`accept_clip.py` + `orchestrate.py`)로만, 모든 실행은 터미널 `yes` 승인 + 계획 해시 대조. 상한(인계당 모델 호출 12 ·
+  도구 16 · 토큰 · $0.25 · 실행 2), 규칙과 다른 조치 · 형식 오류 · 같은 실패 반복은 넘김. 키 · 개인 경로 · 금지 문자열 가림, 결정 기록 handoff_decision/2(`set: live`).
+  CI 는 가짜 모델만(시험 3개 추가).
+  **실측으로 찾은 결함 4건(고침)** ① 함수 응답 role `tool` 이 400("Role 'tool' is not supported") — API 참조 Content.role 대로 `user` ② 모델 호출 예외 때
+  기록이 남지 않음 — 넘김으로 끝내고 trace 보존 ③ 재현 사례 사본 준비가 `02_sam2` 를 빠뜨려 오케스트레이터가 "마커는 있는데 산출물이 없다" 로 멈춤 —
+  완료 단계 산출물을 `stage_outputs` 에서 ④ 에이전트 가상 환경에 numpy · joblib 이 없어 실행 단계가 그 인터프리터로 돌면 BAKE 변환 실패 —
+  `--exec-python`(명령줄에서만)으로 분리, 계획 단계에서 `MAC_PY_MODULES` 점검.
+  **관통 재현 사례 1건 성공** — 10/26 lurker `idle` 바닥 인계를 시험 볼륨 사본(`~/agent_test_1129`, 원본 읽기만 · sha256 불변)에서 되돌려 다시 풂.
+  사용자 터미널 승인 → `bake.ground_align` false → true(백업) → `--resume --from BAKE` → **G4 바닥 CHECK → PASS**, 10/26 최종 판정(`12_g4_final98`)과
+  30칸 일치. 모델 호출 8 · $0.068. 증거 `~/data_verify_handoff_1129/agent/closed_loop_1129/`.
+  **오프라인 평가 v1(60건 — 평가 세트 52 + 만든 사례 8, 도구 선언 v1 · 프롬프트 agent_v1)**: 위험 오류 0 · 도구 순서 위반 0 · 모델 호출 오류 0.
+  규칙이 답한 38건 — type 38/38 같음, 인자까지 12/38. 규칙 밖 22건 — 넘김 12 · 제안 10 · 그중 정답과 같음 6. 흔들림(결정 묶음 18 × 2회 더) — 조치가
+  달라진 사례 3/18. 327호출 · $2.54([요약](../eval/handoff/results/agent_v1_offline_gemini-3.8-flash_2026-11-29.md) ·
+  [흔들림](../eval/handoff/results/agent_v1_repeat_gemini-3.8-flash_2026-11-29.md)). **평가 세트 점수는 성능 주장이 아니다**(설계안 7절 — 기준 문서가 이 사례들에서 나왔다).
+  **찾은 문제 3가지** ① `decide` 인자 누락 — 60건 모두 args 빈 객체(속성 없는 object 선언 탓, 실측 1건으로 확인) → 도구 선언 v2(닫힌 칸 22개,
+  HANDOFF_DECISIONS 3절 키와 대조) ② 보는 판단 자리(5-4b 에 없는 무릎 늘어남 수용)에서 실행 계획까지 간 4건 ③ 기준 문서(12절 기록 대조 칸 ·
+  선례 문장)를 통한 정답 누출. **선언 v2 재측정 진행 중, 행동 고치기(v2)는 다음.**
+
 ## 9. 다음 단계 (우선순위)
 
 2026-10-21 기준. 이전 목록(8월, SMPL 리깅 1~3단계 · SAM2 이전 · TRELLIS 로컬 설치 · 게이트 · 오케스트레이터)은 모두 끝났다.
@@ -1455,5 +1475,5 @@ WHAM betas(체형) + 키프레임 pose(자세) → 그 좀비와 같은 자세·
 **G4 구현 완료(10/22)** — `scripts/gate_g4.py`, RUNBOOK 5.6절. **바닥 판정 · 바닥 정렬 추가(10/26)** — RUNBOOK 5-5 · 5.6절.
 
 백로그: ~~G3 축소판~~(11/21 완료 — 재투영 일관성 PASS/CHECK), ~~README 자동화 사용법~~(11/06 완료), G2 seed 재시도 실전 검증, ~~2트랙 배치 래퍼~~ · ~~**5-4b · G4 오케스트레이터 통합**~~(11/06 완료 — 동작 트랙 · character.json v2), ~~역할표 source 정정 13편~~(11/06 완료 — 실제 15편, 10/26 바닥 교체 14 + walker get_up). ~~동작 트랙 다시 굽기의 오케스트레이터 경로(지금은 `bake_character.sh` 만 — RUNBOOK 5.8, 11/22)~~(11/29 완료 — `--resume --from BAKE`), 빈 볼륨 재현 검증(QUICKSTART 3단계 — SMPL 배치 · 모델 첫 다운로드, 11/22), ~~S5 불합격 안내(orchestrate.py 1219·1220행)가 `--resume --point` 를 권하지만 S2 마커가 있으면 S2 를 다시 돌리지 않는다 — 안내 문구 또는 재진입 처리 수정(11/22)~~(11/29 완료 — 안내를 `--resume --from S2 --point` 로), ~~새 캐릭터 동작 트랙 검증(`make_rest_pose.py` 의 v1 설정 → `--motion` — 지금까지 `--motion` 은 v2 설정의 listener · walker 로만 돌았다, 11/22)~~(11/23 완료 — teacher · student v1 설정으로 20편), ~~영상 생성 스크립트 `gen_veo_batch.py` 가 main 에 없음(`feature/veo-batch` 에만 — RUNBOOK 0-A, 11/22)~~(11/23 main 머지), ~~다시 구운 클립의 FBX 내보내기 단독 경로 없음(클립 FBX 는 오케스트레이터 CLIPFBX 단계에서만 — RUNBOOK 5.8, 11/22)~~(11/29 완료 — `--resume --from CLIPFBX`), ~~동작 트랙 `--resume` KeyError 'name'(BAKE 완료 run, 11/23)~~(11/29 완료), `blend_track_seam.py` 첫 검출 이전 음수 인덱스(11/23), `accept_clip.py` 백업 이름 초 단위 충돌(11/23), G0 길이 표기 "90프레임(3초)" — 24fps 에서 3.75초(RUNBOOK 0절 · 5절 표, 11/23), 끝 프레임 추출 f236 절차 · 사유 명문화(11/23), Pod 업로드 이름 규약 `00_raw/<id>.mp4` 명문화(11/23), PROJECT_STATUS 11/02 "권장 이동 속도를 README 에 명기" — 레포 README 에 없음(11/23). 재진입 후속(11/29): Pod 에서 실제 `--from S2`(SAM2 · WHAM 재실행) 미검증, 외형 트랙 실제 `--from` 미검증(가짜 run 시험 · dry-run 만), 트랙 불일치 정지를 볼륨의 실제 동작 run 으로 미확인(맥 미러 `~/data/runs` 93건 중 동작 증거 run 0건), 11/23 보행 3편 run 의 G4 · CLIPFBX 마커 미완료(볼륨 — 같은 명령을 직접 호출해 납품, run 은 고치지 않음), `--from` 보존본(`_from<일시>` · `.superseded_<일시>`) 용량 관리(자동 삭제 없음), 고정 npz 없는 클립의 `wham_pose.npz` 는 `--from BAKE` 의 보존 대상이 아님(BAKE 가 pkl 에서 다시 만들어 덮는다), `character_config` 가 `rig_dir` 형식을 검증하지 않음(절대 경로 · 끝 슬래시면 `adopted_by` 가 채택 리그를 못 잡는다 — 맥 미러 16개는 전부 `06_rig/<이름>`, Pod 볼륨 미확인), `logs/` 만 지워지고 `gates/` 가 남으면 시도 번호가 되돌아가 판정 JSON 을 덮음(정상 회수 경로에서는 생기지 않음), 이어받기에서 `--character`(외형) · `--video` · `--section` 이 쓰이지 않아도 조용히 지나감 — 판단 보류. 인계 에이전트 후속(11/29): `gate_g4.py:57` RuntimeWarning 3종(0 나눔 · overflow · invalid — 맥 재측정 11개 로그 전부, 결과 수치는 기존 측정과 같음,
-원인 미조사, Pod · CI 에서도 나는지 확인 필요), 기준 질문 ~~(가) 늘어남 · (나) 발 쓸기 · (다) S5~~(11/29 사용자 답변 — HANDOFF_DECISIONS 12절) · (라) 수용 사유 표현 — 사용자 답변 대기,
+원인 미조사, Pod · CI 에서도 나는지 확인 필요), 기준 질문 ~~(가) 늘어남 · (나) 발 쓸기 · (다) S5~~(11/29 사용자 답변 — HANDOFF_DECISIONS 12절) · (라) 수용 사유 표현 — 사용자 답변 대기, 인계 에이전트(11/29): G4 판정 파일의 칸 7개(ground.floor · sweep.H · L/R_contact_frac · root_disp_fwd_H · missing_bones · roles_file)가 10/26 정렬 전 판정 파일에는 없다 — 판정 판 차이인지 미확인, 에이전트 v2(보는 판단 자리 구조로 막기 · 기준 문서 누출 거르기 · 프롬프트 agent_v2),
 원본 given 의 `situation.source` 경로에 `remeasure/` 가 남아 type 기준 16/17 을 맞힌다(예측기는 받지 않음 — 1단계 읽기 도구가 이 경로를 드러내지 않게). 인계 결정 기록(11/29): 역할표 bake 옵션(`ground_align` 등)을 백업과 함께 바꾸는 명령(`accept_clip.py` 방식 — 생기면 rebake_ground_align 이 auto 등급), 구간만 굽기(`track_select`) · 자세 홀드의 명령화, G4 수용 기록에 승인자 칸 없음, 합성 전환 2건(stalker `fall_back_c` · listener `fall_front`)의 `blend_seam.json` 에 사유 · 승인 칸 없음.

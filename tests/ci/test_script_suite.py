@@ -50,6 +50,9 @@ RUN = [
     "test_handoff_score.py",        # 채점기 · 예측 형식 · 규칙 층 (가짜 사례 손계산)
     "test_handoff_situation.py",    # live 상황 묶음 (가짜 run)
     "test_handoff_baselines.py",    # 비교 기준 점수 고정값 — 세트가 바뀌면 먼저 실패
+    "test_set_clip_option.py",      # 역할표 옵션 도구 — 허용 키 2개 · 백업 · dry-run · 거부
+    "test_handoff_agent.py",        # 인계 에이전트 루프 — 가짜 모델 대본(승인 · 상한 · 규칙 · 인자 · 키 누출)
+    "test_handoff_agent_eval.py",   # 에이전트 CLI · 오프라인 평가 실행기 · 재현 사례 사본 준비 (가짜 모델)
 ]
 
 MIRROR = "미러 필요"
