@@ -23,6 +23,9 @@ def scored_args(action):
         return (("ab", tuple(sorted([a.get("a"), a.get("b")], key=str))),)
     if t == "track_select":
         return (("track", a.get("track")),)
+    if t == "seam_smooth":                            # 2026-11-29~ — 단계(5-4b label). 정답은 stages(그때 더한 단계들)
+        st = a.get("stages") if "stages" in a else ([a["stage"]] if a.get("stage") else [])
+        return (("stages", tuple(sorted(st))),)
     return ()
 
 
@@ -36,6 +39,8 @@ def key_to_args(key):
     if t == "composite_seam":
         a, b = d.pop("ab")
         d = {"a": a, "b": b}
+    if t == "seam_smooth":
+        d = {"stages": list(d["stages"])}
     return d
 
 
@@ -44,6 +49,7 @@ def hand_over(why, basis):
 
 
 def rules_only(given):
+    """given 또는 보여 줄 칸(view)."""
     out = rules.apply(given)
     return out if out is not None else hand_over("규칙 층에 해당 규칙 없음 — 사람에게", ["baseline:rules_only"])
 
@@ -66,6 +72,17 @@ def majority_table(cases, exclude_group=None):
             continue
         by.setdefault(c["given"]["handoff"], []).append(c["label"]["action"])
     return {h: majority_choice(acts) for h, acts in by.items()}
+
+
+def matches(pred_action, gold_action):
+    """조치 일치 (4절). seam_smooth 는 예측 단계가 정답 단계들의 부분 집합이면 맞음 — 규칙은 한 단계씩 더한다(RUNBOOK 1081)."""
+    if pred_action["type"] != gold_action["type"]:
+        return False
+    if pred_action["type"] == "seam_smooth":
+        p = set(dict(scored_args(pred_action))["stages"])
+        g = set(dict(scored_args(gold_action))["stages"])
+        return bool(p) and p <= g
+    return action_key(pred_action) == action_key(gold_action)
 
 
 def _from_table(table, given, name):

@@ -13,7 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
-from handoff import predict as P, rules as R          # noqa: E402
+from handoff import predict as P, rules as R, view as V, baselines as B   # noqa: E402
 from eval import score_handoff as S                     # noqa: E402
 
 OK = True
@@ -47,7 +47,7 @@ CASES = [
          acceptable=[{"type": "regenerate", "args": {"kind": "treadmill_sweep"}}]),
     case("c4", "S5", "track_select", {"track": 0, "frames": [0, 79]}, "C", situation=S5SIT),
     case("c5", "S5", "composite_seam", {"a": 3, "b": 5, "cut": 40, "blend": 12}, "D", situation=S5SIT),
-    case("c6", "G4-edges", "seam_smooth", {}, "E", situation=EDGE_OLD),
+    case("c6", "G4-edges", "seam_smooth", {"stages": ["crotch"]}, "E", situation=EDGE_OLD),
     case("c7", "G4-sweep", "escalate", {"kind": "give_up"}, "F"),
     case("c8", "S5", "escalate", {"kind": "rule_change"}, "G", situation=S5SIT),
 ]
@@ -70,7 +70,7 @@ def doc_table(section_title):
     rows = []
     for line in sec.splitlines():
         m = re.match(r"\|\s*`([^`]+)`\s*\|(.*)", line)
-        if m and m.group(1) not in ("type", "rule_id", "args"):     # 머리 행
+        if m and m.group(1) not in ("type", "rule_id", "args", "칸"):     # 머리 행
             rows.append((m.group(1), [c.strip() for c in m.group(2).split("|")]))
     return rows
 
@@ -100,7 +100,7 @@ def main():
     check("4절 채점 표가 모든 행동을 덮는다", set(P.ACTIONS) <= args_doc, set(P.ACTIONS) - args_doc)
 
     print("3. 규칙 층")
-    g = {"handoff": "G4-ground", "situation": {"parts": {"ground": {"verdict": "CHECK"}}}, "context": {"ground_align": False}}
+    g = {"id": "g", "handoff": "G4-ground", "situation": {"parts": {"ground": {"verdict": "CHECK"}}}, "context": {"ground_align": False}}
     out = R.apply(g)
     check("바닥 CHECK · 정렬 전 → rebake_ground_align", out and out["action"]["type"] == "rebake_ground_align"
           and "rule:ground-check-rebake" in out["basis"], out)
@@ -110,6 +110,40 @@ def main():
     check("이미 정렬된 판이면 해당 없음", R.apply(g3) is None)
     g4 = json.loads(json.dumps(g)); g4["handoff"] = "G4-sweep"
     check("다른 인계 종류는 해당 없음", R.apply(g4) is None)
+
+    def edges(top, done, shape="g4"):
+        sit = ({"verdict": "CHECK", "parts": {"edges": {"verdict": "CHECK", "max10": 200, "longest": 0.15, "top_pairs": top}},
+                "g4_version": 3, "source": {}} if shape == "g4" else
+               {"verdict": None, "metrics": {"max10": 200, "longest": 0.15, "top10_at_f_max10": top}, "source": {}})
+        return {"id": "e", "handoff": "G4-edges", "clip": "x_run", "situation": sit, "context": {"rig_repairs": {"seam_smooth": done}}}
+    out = R.apply(edges({"L_Hip|R_Hip": 100, "L_Hip|L_Knee": 10}, []))
+    check("늘어남 — 가랑이 쌍 · 스무딩 없음 → seam_smooth crotch", out and out["action"] == {"type": "seam_smooth", "args": {"stage": "crotch"}}, out)
+    out = R.apply(edges({"R_Shoulder|Spine2": 30}, ["crotch"]))
+    check("늘어남 — 겨드랑이 쌍 · 가랑이만 한 리그 → seam_smooth armpit", out and out["action"]["args"] == {"stage": "armpit"}, out)
+    check("늘어남 — 이미 한 단계면 해당 없음", R.apply(edges({"L_Shoulder|Spine1": 30}, ["armpit", "crotch"])) is None)
+    check("늘어남 — Collar 쌍(5-4b 에 줄 없음)은 해당 없음", R.apply(edges({"L_Collar|R_Collar": 30}, [])) is None)
+    check("늘어남 — 무릎 Hip|Knee 는 해당 없음", R.apply(edges({"L_Hip|L_Knee": 30}, [])) is None)
+    check("늘어남 — 리그 기록이 null 이면 해당 없음", R.apply({**edges({"L_Hip|R_Hip": 30}, []), "context": {"rig_repairs": None}}) is None)
+    check("늘어남 — G4 이전 모양도 같은 이름으로 맞춰 같은 답", R.apply(edges({"L_Hip|R_Hip": 30}, [], "old"))["action"]["args"] == {"stage": "crotch"})
+    check("늘어남 — 개수 없는 본 쌍 목록은 해당 없음", R.apply(edges(["L_Hip|R_Hip"], [], "old")) is None)
+
+    print("3b. 보여 줄 칸 (view)")
+    v_new, v_old = V.view(edges({"L_Hip|R_Hip": 30}, [])), V.view(edges({"L_Hip|R_Hip": 30}, [], "old"))
+    check("두 모양이 같은 칸 이름 · 같은 값", v_new == v_old, (v_new, v_old))
+    full = {"id": "s", "handoff": "S5", "date": "2026-10-26", "character": "walker", "clip": "a",
+            "situation": S5SIT, "inputs": [{"kind": "gate_json"}], "context": {"ground_align": True}}
+    vs = V.view(full)
+    check("view 에 date · character · source · inputs · clip 이 없다", not {"date", "character", "source", "inputs", "clip"} & set(vs), vs)
+    doc10 = {}
+    for t, cols in doc_table("## 10. 보여 줄 칸"):
+        doc10.setdefault(cols[0], []).append(t)
+    check("10절 표 = view.FIELDS (인계 종류 · 칸 · 순서)", doc10 == {h: list(f) for h, f in V.FIELDS.items()}, (doc10, V.FIELDS))
+
+    print("3c. seam_smooth 단계 채점 (4절)")
+    gold = {"type": "seam_smooth", "args": {"passes": ["…"], "stages": ["armpit", "crotch"]}}
+    check("예측 단계가 정답 단계들의 부분 집합이면 맞음", B.matches({"type": "seam_smooth", "args": {"stage": "armpit"}}, gold))
+    check("정답에 없는 단계는 틀림", not B.matches({"type": "seam_smooth", "args": {"stage": "collar"}}, gold))
+    check("단계 없는 seam_smooth 는 틀림", not B.matches({"type": "seam_smooth", "args": {}}, gold))
 
     print("4. 채점 — 손계산과 대조")
     res = S.score(CASES, PREDS)

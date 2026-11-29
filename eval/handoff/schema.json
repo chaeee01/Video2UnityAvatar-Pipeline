@@ -17,7 +17,8 @@
   "set": {
    "enum": [
     "main",
-    "heldout"
+    "heldout",
+    "constructed"
    ]
   },
   "given": {
@@ -91,7 +92,8 @@
         "enum": [
          "data",
          "review",
-         "volume"
+         "volume",
+         "verify"
         ]
        },
        "path": {
@@ -204,7 +206,8 @@
       "kind": {
        "enum": [
         "human",
-        "agent"
+        "agent",
+        "constructed"
        ]
       },
       "model": {

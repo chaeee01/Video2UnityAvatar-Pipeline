@@ -12,7 +12,7 @@
 ```jsonc
 {
   "schema": "handoff_decision/2",
-  "set": "main",                                  // main · heldout (heldout 은 색인만, 평가 · 대응표 개정에 쓰지 않는다)
+  "set": "main",                                  // main · heldout (heldout 은 색인만, 평가 · 대응표 개정에 쓰지 않는다) · constructed (만든 사례, 11절)
   "given": {                                      // 에이전트에게 보여 주는 것 — 결정 시점에 이미 있던 것만
     "id": "s5-walker_fall_back_c2-20261026",      // <종류>-<클립>-<날짜> = 파일 이름
     "date": "2026-10-26",
@@ -41,7 +41,7 @@
     "acceptable": null,                           // 다른 정답. 기록에 "둘 다 했다/가능" 이 남은 사례만 배열, 나머지는 null(사람이 나중에 채움)
     "reason": "…원문…",                           // 기록에 없으면 null
     "reason_missing": null,                       // reason 이 null 이면 필수 — 예: "기록 없음(PS 947 에 결론만)"
-    "decided_by": {"kind": "human"},              // 에이전트면 아래 형식
+    "decided_by": {"kind": "human"},              // 에이전트면 아래 형식 · 만든 사례는 {"kind": "constructed"}
     "approval": {"by": "user", "date": "2026-10-26", "text": "2026-10-26 사용자 판정"},   // 없으면 null
     "outcome": {"verdict": "PASS", "source": {"root": "review", "path": "…"}},             // 다음 판정
     "rule_solvable": false, "rule_id": null,      // 5절
@@ -87,6 +87,7 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 | `data` | 데이터 루트 (`PIPELINE_VOL/data`) | `~/data` | `/vol/data` · `/workspace/data` |
 | `review` | 검토 산출물(G4 판정 모음 · edge_stats · footslide) — 데이터 루트 밖이다 | 실험 폴더의 `e2e_check` | 없음 |
 | `volume` | 볼륨에만 있는 것 — `exists: null`, "Pod 필요" | 없음 | `/vol/data` |
+| `verify` | 검증 증거 폴더 — G4 재측정(`remeasure/g4/`, 2026-11-29) 등 | `~/data_verify_handoff_1129` | 없음 |
 
 ## 2. 기존 기록과의 대응
 
@@ -137,7 +138,7 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 |---|---|---|
 | `accept` | `gate` 일치 | 수용 기록이 gate 별로 따로 남는다(`accept_clip.py`) |
 | `rebake_ground_align` | (args 없음) | — |
-| `seam_smooth` | type 만 | 본 쌍 · 겹 수는 캐릭터별 튜닝값(PS 921) — 비교 기준 없음 |
+| `seam_smooth` | 단계(`stages` — 5-4b label crotch · armpit · collar)가 정답 단계들의 부분 집합 (2026-11-29~). 본 쌍 · 겹 수는 채점 안 함 | 그때 더한 단계는 기록(`passes`)에 남는다 · 규칙은 한 단계씩 더한다(RUNBOOK 1081). 본 쌍 · 겹 수는 캐릭터별 튜닝값(PS 921) — 비교 기준 없음 |
 | `set_keyframe` | type 만 | 다른 프레임도 맞을 수 있다 — 다음 G2r 판정으로만 알 수 있다 |
 | `set_point` | **채점 제외** | 좌표의 옳고 그름은 다음 `gate_s2` 판정으로만 — 기록에서 재현할 수 없다 |
 | `track_select` | `track` 일치 · `frames` 구간 겹침 비율(교집합 ÷ 합집합) | 트랙 번호 · 구간이 `track_select.json` 에 남는다 |
@@ -152,9 +153,10 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 
 | `rule_id` | 조건 (given) | 조치 (label) | 출처 |
 |---|---|---|---|
-| `ground-check-rebake` | G4 `ground` 가 CHECK (처음 · 끝 뜸 > +0.03, 묻힘 < −0.05, 지속 침하 · −0.08 보다 깊음) 이고 그 판이 바닥 정렬 전 | `rebake_ground_align` | RUNBOOK 5.8 "G4 따라 하기" 표 바닥 행(1078행) |
+| `ground-check-rebake` | G4 `ground` 가 CHECK (처음 · 끝 뜸 > +0.03, 묻힘 < −0.05, 지속 침하 · −0.08 보다 깊음) 이고 그 판이 바닥 정렬 전 | `rebake_ground_align` | RUNBOOK 5.8 "G4 따라 하기" 표 바닥 행(1083행 — 2026-11-29 줄 번호 정정, 원문 1078행) |
+| `edges-unsmoothed-seam` | G4 `edges` 가 CHECK 이고, 최악 프레임의 최다 본 쌍(`parts.edges.top_pairs`)이 5-4b 단계의 본 쌍 — 가랑이 `L_Hip\|R_Hip`(RUNBOOK 738행) · 겨드랑이 `L/R_Shoulder\|Spine1 · Spine2`(742행) — 이며 그 단계가 리그(`context.rig_repairs.seam_smooth`)에 없음. Collar 등 5-4b 에 줄이 없는 쌍, 리그 기록이 null 이면 해당 없음 | `seam_smooth {stage}` (advise — 새 리그는 사람이 만든다) | RUNBOOK 5.8 늘어남 행(1081행) "리그 경계 스무딩을 한 단계 더한다" (2026-11-29 — G4 재측정 본 쌍(보여 줄 칸으로 맞춘 이름)으로 대 본 늘어남 17건: 맞음 10 · 틀림 0 · 해당 없음 7) |
 
-그 밖은 모두 `false` — 수용(같은 수치라도 게임 맥락), S5 트랙 분할(잘라 쓰기 · 합성 · 재생성 · 나누기), 키프레임 · 좌표 선택.
+그 밖은 모두 `false` — 수용(같은 수치라도 게임 맥락), 이미 스무딩한 단계 · 5-4b 에 없는 부위의 늘어남, S5 트랙 분할(잘라 쓰기 · 합성 · 재생성 · 나누기), 키프레임 · 좌표 선택.
 규칙을 늘릴 때는 RUNBOOK 의 줄을 출처로 이 표에 먼저 넣는다.
 
 ## 6. 지금 세트의 범위 (2026-11-29)
@@ -165,7 +167,9 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
   영상 생성 차단(PS 945)에서 온 결정이라 뺐다.
 - listener 격리 9편의 "고치기 전" 측정(`review_1021/04_isolated/*_old.json`)은 리그 교체 뒤에 다시 잰 것이라 쓰지 않았다 — 대신 리그 단위
   결정의 근거 측정(`review_1021/02_wfix`, 결정 전)으로 사례 3건을 만들었다.
-- 다시 만들기: `python3 tools/eval/build_handoff_cases.py --data-root <데이터 루트> --review-root <검토 폴더>` — 같은 입력이면 같은 파일이 나온다.
+- 다시 만들기: `python3 tools/eval/build_handoff_cases.py --data-root <데이터 루트> --review-root <검토 폴더> --verify-root <검증 증거 폴더>`
+  → `python3 tools/eval/build_constructed_cases.py` — 같은 입력이면 같은 파일이 나온다. `--verify-root`(2026-11-29~)는 G4 재측정
+  (`remeasure/g4/`)으로 늘어남 11건의 situation 을 G4 형식으로 바꾼다 — 없이 돌리면 그 전 세트가 나온다.
 
 ## 7. 민감 정보 (CI 가 검사)
 
@@ -186,6 +190,8 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 | 스키마 | `eval/handoff/schema.json` |
 | 사례 | `eval/handoff/cases/<id>.json` — 글자만 |
 | 보류 묶음 | `eval/handoff/heldout/<id>.json` — 색인만(입력은 볼륨) |
+| 만든 사례 | `eval/handoff/constructed/<id>.json` — `tools/eval/build_constructed_cases.py` 가 사례 파일에서 만든다(11절) |
+| 보여 줄 칸 | `tools/handoff/view.py` — 표는 10절 |
 | 뺀 사례 · 대상 아님 | `eval/handoff/excluded.json` |
 | 만드는 스크립트 | `tools/eval/build_handoff_cases.py` (금지 문자열 검사 대상) — situation 은 `tools/handoff/situation.py` 와 같은 함수 |
 | 에이전트 쪽 (0단계) | `tools/handoff/` — 예측 형식 `predict.py` · 규칙 층 `rules.py` · 상황 묶음(live) `situation.py` · 비교 기준 `baselines.py` |
@@ -211,3 +217,44 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 표는 인계 종류별 · 첫 범위(S5 · G4-edges · G4-sweep) 소계 · 전체, 그리고 모양별로 낸다. 비교 기준(LLM 없음):
 **규칙만**(규칙 층이 답하지 않으면 escalate · unsure), **다수결**(인계 종류마다 가장 흔한 조치, 동률이면 escalate · unsure — 같은 세트 /
 한 묶음 빼기), **지름길**(내용과 무관한 칸 하나로 가르기 — `handoff_shortcut.py`). 평가 세트 점수는 성능 주장이 아니다(설계안 7절).
+
+## 10. 보여 줄 칸 (2026-11-29, 0.5단계)
+
+예측기(규칙 층 · 비교 기준 · LLM 에이전트)는 given 전체가 아니라 아래 칸만 받는다 — `tools/handoff/view.py`. 평가 세트 파일의 given 은
+줄이지 않는다(원본 보존). 칸마다 조치 선택의 근거 줄(RUNBOOK, main 기준)을 단다 — 줄을 댈 수 없는 칸(date · frames · source 경로 ·
+character · 늘어남 · 발 쓸기의 ground_align · 판정 문구 · inputs)은 넣지 않는다. 판정 파일의 모양(G4 판정 / G4 이전 측정)에 따라 같은 수치의
+경로가 다르므로 같은 이름으로 맞춘다(경로가 모양을 드러내지 않게). G2r · S2 · G1a · G2 는 칸이 없다(첫 범위 밖 — 예측기는 넘긴다).
+시험이 이 표와 `view.FIELDS` 를 대조한다.
+
+| `칸` | 인계 | 근거 |
+|---|---|---|
+| `max10` | G4-edges | RUNBOOK 970 · 1081 — 0.10 넘게 늘어난 엣지 수(프레임별 최대) |
+| `longest` | G4-edges | RUNBOOK 970 · 1081 — 최장 엣지 |
+| `top_pairs` | G4-edges | RUNBOOK 1081 · 738 · 742 — 최악 프레임의 본 쌍(어느 경계 · 어느 5-4b 단계) |
+| `rig_seam_smooth` | G4-edges | RUNBOOK 1081 — 리그에 이미 한 경계 스무딩 단계(한 단계 더한다) |
+| `worst` | G4-sweep | RUNBOOK 971 · 1082 — 나쁜 발 기준 전방 속도(H/초) |
+| `L` | G4-sweep | RUNBOOK 971 — 왼발 |
+| `R` | G4-sweep | RUNBOOK 971 — 오른발 |
+| `role` | G4-sweep | RUNBOOK 971 · 974–975 · 1082 — move 클립만 판정, 제자리 연출용이면 inplace |
+| `clip_kind` | G4-sweep | RUNBOOK 91(0-A) — 달리기 러닝머신 문장, walk 는 미달 (1082 는 run_reach 도 수용 — 주의) |
+| `ground_align` | G4-ground | RUNBOOK 1083 — 바닥 정렬 전인가 |
+| `coverage` | S5 | RUNBOOK 911 · 1058 — 고른 트랙 ÷ 클립 프레임 수 |
+| `tracks` | S5 | RUNBOOK 911 · 1058 — 트랙별 길이(트랙이 갈렸는가) |
+| `chosen_frames` | S5 | RUNBOOK 911 — 고른 트랙의 길이 |
+| `frames_expected` | S5 | RUNBOOK 911 — 클립 프레임 수 |
+| `gaps` | S5 | RUNBOOK 911 — 트랙 안 프레임 건너뜀 |
+| `stitched` | S5 | RUNBOOK 846 — 잇기를 거부했는가 |
+| `seams` | S5 | RUNBOOK 846 · 852–856 — 이음매(앞 · 뒤 프레임, 공백, 튐) |
+
+0단계(2026-11-29)의 지름길(`context.ground_align` — 실제로는 시기)은 이 칸에 없다. 보여 줄 칸만으로 다시 잰 지름길은
+`eval/handoff/results/baselines.md` 의 "지름길 점검 — 보여 줄 칸" 절.
+
+## 11. 만든 사례 (2026-11-29, 0.5단계)
+
+실제 사례에서 **칸 하나만** 바꾸고, 두 쪽 모두 기준 문서가 정답을 정하는 쌍만 만든다(`tools/eval/build_constructed_cases.py`).
+수치는 원래 사례의 값이고, `label.evidence` 에 `constructed_from` · 바꾼 칸 · 근거 줄을 적는다. given 에는 표지를 넣지 않는다(폴더로 구분),
+`decided_by` 는 `{"kind": "constructed"}`. 채점은 회귀 세트와 따로 낸다.
+
+지금은 4건이다 — stalker 늘어남 수용 2건(무릎 `L_Hip|L_Knee`, 스무딩 없음 — 받아들인 선례 RUNBOOK 1081)의 최다 본 쌍만 가랑이
+`L_Hip|R_Hip`(738행) · 겨드랑이 `L_Shoulder|Spine1`(742행)로 바꾼 짝 → `seam_smooth`(그 단계, 1081행 "한 단계 더한다").
+문서가 정답을 정하지 않는 짝(이미 한 단계 · 5-4b 에 없는 부위 · 역할 비움 · S5 의 영상 판단)은 만들지 않는다 — 사람에게 기준을 묻는다.

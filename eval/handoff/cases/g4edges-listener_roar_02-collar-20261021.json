@@ -6,20 +6,28 @@
   "character": "listener",
   "handoff": "G4-edges",
   "situation": {
-   "verdict": null,
-   "verdict_note": "G4 이전 edge_stats 측정 — 판정 필드 없음. G4 늘어남 기준은 0.10 초과 > 10 · 최장 > 0.11",
-   "metrics": {
-    "max10": 27,
-    "max05": 326,
-    "longest": 0.1102,
-    "top10_at_f_max10": {
-     "L_Collar|R_Collar": 27
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "CHECK",
+     "reasons": [
+      "0.10 초과 27 > 10",
+      "최장 0.110 > 0.11"
+     ],
+     "max05": 326,
+     "max10": 27,
+     "longest": 0.1102,
+     "f_max10": 39,
+     "top_pairs": {
+      "L_Collar|R_Collar": 27
+     }
     }
    },
    "frames": 192,
+   "g4_version": 3,
    "source": {
-    "root": "review",
-    "path": "review_1021/04_isolated/listener_roar_02_new.json"
+    "root": "verify",
+    "path": "remeasure/g4/g4_listener_apose_06_wfix__listener_roar_02.json"
    }
   },
   "inputs": [
@@ -35,6 +43,12 @@
     "path": "06_rig/listener_apose_06_wfix/motions/listener_roar_02/_playback/",
     "exists": true,
     "rig": "listener_apose_06_wfix"
+   },
+   {
+    "kind": "g4_json",
+    "root": "verify",
+    "path": "remeasure/g4/g4_listener_apose_06_wfix__listener_roar_02.json",
+    "exists": true
    }
   ],
   "inputs_checked": "2026-11-29",
@@ -104,7 +118,10 @@
     "passes": [
      "Collar 세 쌍 10겹 · 40회"
     ],
-    "new_rig": "listener_apose_06_wfixc"
+    "new_rig": "listener_apose_06_wfixc",
+    "stages": [
+     "collar"
+    ]
    }
   },
   "acceptable": null,
@@ -131,6 +148,11 @@
    {
     "doc": "docs/PROJECT_STATUS.md",
     "line": 923
+   },
+   {
+    "root": "verify",
+    "path": "remeasure/g4/g4_listener_apose_06_wfix__listener_roar_02.json",
+    "note": "situation 은 2026-11-29 gate_g4 재측정(결정 전 blend, 파일 시각 기준 — --roles 없이) — edges 부분만, max10 · longest 가 기존 측정과 같아 바꿨다. 원래 측정은 inputs 의 edge_stats"
    }
   ],
   "redactions": [],

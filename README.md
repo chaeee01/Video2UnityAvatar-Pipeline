@@ -32,8 +32,9 @@
    — 처음 따라 해 본다면 짧은 판 **[`docs/QUICKSTART.md`](docs/QUICKSTART.md)**(외형 트랙, 검증된 범위 표시)부터
 4. **[`docs/CONVENTIONS.md`](docs/CONVENTIONS.md)** — 경로 · CLI · 좌표 · 단위 규약과 틀리기 쉬운 곳
 5. **[`docs/HANDOFF_DECISIONS.md`](docs/HANDOFF_DECISIONS.md)** — 사람에게 넘긴 자리(종료 코드 2 · CHECK/FAIL)의 결정 기록 형식과 평가 세트(`eval/handoff/`)
-6. **[`docs/HANDOFF_AGENT_DESIGN.md`](docs/HANDOFF_AGENT_DESIGN.md)** — 그 자리에서 조치를 제안하는 에이전트 설계안(0단계 완료 — LLM 없는 비교 기준까지).
-   점수표 [`eval/handoff/results/baselines.md`](eval/handoff/results/baselines.md) — 지금 세트로 판단력을 잴 수 있는 범위는 S5 뿐이다(G4 늘어남은 내용과 무관한 칸 하나로 17/17 — 설계안 7절)
+6. **[`docs/HANDOFF_AGENT_DESIGN.md`](docs/HANDOFF_AGENT_DESIGN.md)** — 그 자리에서 조치를 제안하는 에이전트 설계안(0 · 0.5단계 완료 — LLM 없는 비교 기준, 규칙 층 2개, 보여 줄 칸).
+   점수표 [`eval/handoff/results/baselines.md`](eval/handoff/results/baselines.md) — 지금 세트로 판단력을 잴 수 있는 범위는 S5 뿐이다(G4 늘어남의 스무딩은 규칙으로 옮겼고,
+   0단계에서 찾은 지름길은 보여 줄 칸으로 좁혀 17/17 → 3/17 — 설계안 7절). 보여 줄 칸 · 만든 사례는 [`HANDOFF_DECISIONS.md`](docs/HANDOFF_DECISIONS.md) 10 · 11절
 
 참고: [`docs/ROADMAP.md`](docs/ROADMAP.md) 일정 · 마일스톤, [`docs/ORCHESTRATOR_DESIGN.md`](docs/ORCHESTRATOR_DESIGN.md) 오케스트레이터 설계,
 [`docs/VISION.md`](docs/VISION.md) 제품 방향. `docs/HANDOFF.md` · `docs/2026-09-22_발표준비_중_발견한_불일치.md` 는 9월 시점의 기록 문서다.

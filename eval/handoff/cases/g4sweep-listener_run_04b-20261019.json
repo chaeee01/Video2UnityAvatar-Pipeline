@@ -14664,6 +14664,11 @@
    {
     "doc": "docs/PROJECT_STATUS.md",
     "line": 905
+   },
+   {
+    "root": "verify",
+    "path": "remeasure/g4/g4_listener_apose_06__listener_run_04b.json",
+    "note": "2026-11-29 gate_g4 재측정의 발 쓸기 L · R 이 기존 측정과 같았다 — situation 은 바꾸지 않았다(재측정 판정 문구 · 역할은 결정 당시 없던 정보)"
    }
   ],
   "redactions": [],

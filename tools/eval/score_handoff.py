@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from handoff import baselines as B          # noqa: E402
+from handoff.view import view               # noqa: E402
 from handoff.predict import ACTIONS, normalize   # noqa: E402
 
 FIRST_SCOPE = ("S5", "G4-edges", "G4-sweep")       # 설계안 1절 · 11절 결정(2026-11-29)
@@ -59,10 +60,9 @@ def _iou(p, q):
 def judge(case, pred):
     gold = case["label"]["action"]
     alts = case["label"].get("acceptable") or []
-    pk = B.action_key(pred["action"])
     full, matched = False, None
     for i, a in enumerate([gold] + alts):
-        if B.action_key(a) == pk:
+        if B.matches(pred["action"], a):
             full, matched = True, ("label" if i == 0 else f"acceptable[{i - 1}]")
             break
     type_ok = pred["action"]["type"] in [gold["type"]] + [a["type"] for a in alts]
@@ -140,15 +140,29 @@ def markdown(res, title):
 
 
 def run_baselines(cases_dir):
+    """회귀 세트의 비교 기준 다섯 줄. 예측기는 보여 줄 칸(view)만 받는다(2026-11-29~)."""
     from eval import handoff_shortcut as SC
     cases = load_cases(cases_dir)
-    preds = {"규칙만": {c["given"]["id"]: B.rules_only(c["given"]) for c in cases},
+    preds = {"규칙만": {c["given"]["id"]: B.rules_only(view(c["given"])) for c in cases},
              "다수결 (같은 세트)": B.majority_in_sample(cases),
              "다수결 (한 묶음 빼기)": B.majority_logo(cases)}
     sc_in, sc_logo, _ = SC.shortcut_predictions(cases)
     preds["지름길 (같은 세트)"] = sc_in
     preds["지름길 (한 묶음 빼기)"] = sc_logo
     return {k: score(cases, v) for k, v in preds.items()}
+
+
+def run_constructed(cases_dir, constructed_dir):
+    """만든 사례 — 회귀 세트와 따로. 다수결 · 지름길은 회귀 세트로 정한 표를 그대로 적용한다(만든 사례로 다시 정하지 않는다)."""
+    from eval import handoff_shortcut as SC
+    main, made = load_cases(cases_dir), load_cases(constructed_dir)
+    if not made:
+        return {}
+    table = B.majority_table(main)
+    preds = {"규칙만": {c["given"]["id"]: B.rules_only(view(c["given"])) for c in made},
+             "다수결 (회귀 세트로 정함)": {c["given"]["id"]: B._from_table(table, c["given"], "majority") for c in made},
+             "지름길 (회귀 세트로 정한 칸)": SC.shortcut_apply(main, made)}
+    return {k: score(made, v) for k, v in preds.items()}
 
 
 def main():
@@ -164,13 +178,17 @@ def main():
         return 0
     from eval import handoff_shortcut as SC
     res = run_baselines(a.cases)
+    made = run_constructed(a.cases, Path(a.cases).parent / "constructed")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "baselines.json").write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n")
+    (out / "baselines.json").write_text(json.dumps({"회귀 세트": res, "만든 사례": made}, ensure_ascii=False, indent=1) + "\n")
     md = ["# 비교 기준 점수 (LLM 없음)", "",
           "`python3 tools/eval/score_handoff.py` 가 만든다 — 정의는 `docs/HANDOFF_DECISIONS.md` 9절. "
           "평가 세트 점수는 성능 주장이 아니다(설계안 7절 — 기준 문서가 이 사례들에서 나왔다).", ""]
     md += [markdown(r, k) for k, r in res.items()]
+    if made:
+        md += ["## 만든 사례 (`eval/handoff/constructed/`, 회귀 세트와 따로 — 다수결 · 지름길은 회귀 세트로 정한 표)", ""]
+        md += [markdown(r, k) for k, r in made.items()]
     md += [SC.report_markdown(load_cases(a.cases))]
     (out / "baselines.md").write_text("\n".join(md))
     print("\n".join(md))

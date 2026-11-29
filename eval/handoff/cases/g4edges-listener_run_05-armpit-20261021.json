@@ -6,20 +6,28 @@
   "character": "listener",
   "handoff": "G4-edges",
   "situation": {
-   "verdict": null,
-   "verdict_note": "G4 이전 edge_stats 측정 — 판정 필드 없음. G4 늘어남 기준은 0.10 초과 > 10 · 최장 > 0.11",
-   "metrics": {
-    "max10": 257,
-    "max05": 1029,
-    "longest": 0.1324,
-    "top10_at_f_max10": {
-     "L_Shoulder|Spine1": 257
+   "verdict": "CHECK",
+   "parts": {
+    "edges": {
+     "verdict": "CHECK",
+     "reasons": [
+      "0.10 초과 257 > 10",
+      "최장 0.132 > 0.11"
+     ],
+     "max05": 1029,
+     "max10": 257,
+     "longest": 0.1324,
+     "f_max10": 45,
+     "top_pairs": {
+      "L_Shoulder|Spine1": 257
+     }
     }
    },
    "frames": 192,
+   "g4_version": 3,
    "source": {
-    "root": "review",
-    "path": "review_1021/02_wfix/regress/run_slow_adopted.json"
+    "root": "verify",
+    "path": "remeasure/g4/g4_listener_apose_06__listener_run_05.json"
    }
   },
   "inputs": [
@@ -35,6 +43,12 @@
     "path": "06_rig/listener_apose_06/motions/listener_run_05/_playback/",
     "exists": true,
     "rig": "listener_apose_06"
+   },
+   {
+    "kind": "g4_json",
+    "root": "verify",
+    "path": "remeasure/g4/g4_listener_apose_06__listener_run_05.json",
+    "exists": true
    }
   ],
   "inputs_checked": "2026-11-29",
@@ -93,7 +107,10 @@
     "passes": [
      "L/R_Shoulder:Spine1·2 20겹 · 160회"
     ],
-    "new_rig": "listener_apose_06_wfix"
+    "new_rig": "listener_apose_06_wfix",
+    "stages": [
+     "armpit"
+    ]
    }
   },
   "acceptable": null,
@@ -114,8 +131,8 @@
     "path": "review_1021/02_wfix/regress/run_slow_arm20.json"
    }
   },
-  "rule_solvable": false,
-  "rule_id": null,
+  "rule_solvable": true,
+  "rule_id": "edges-unsmoothed-seam",
   "evidence": [
    {
     "doc": "docs/PROJECT_STATUS.md",
@@ -127,6 +144,11 @@
    },
    {
     "note": "채택 리그 listener_apose_06_wfix 의 transferred.blend sha256 = listener_apose_06_wfix_a_arm20 (2026-11-29 확인)"
+   },
+   {
+    "root": "verify",
+    "path": "remeasure/g4/g4_listener_apose_06__listener_run_05.json",
+    "note": "situation 은 2026-11-29 gate_g4 재측정(결정 전 blend, 파일 시각 기준 — --roles 없이) — edges 부분만, max10 · longest 가 기존 측정과 같아 바꿨다. 원래 측정은 inputs 의 edge_stats"
    }
   ],
   "redactions": [],
