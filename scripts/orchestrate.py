@@ -700,8 +700,12 @@ def from_precheck(s):
     """--from 의 첫 단계를 이 기계에서 돌 수 있는가 — run_stage · main 의 기존 정지 조건과 같은 검사.
     (ok, 사유). 아무것도 쓰지 않는다 (attempts.json 기록도 하지 않는다 — 바꾸기 전 판정이다)."""
     envs = ENV_ROOT / "micromamba" / "envs"
-    if s["env"] and envs.is_dir() and not (envs / s["env"]).exists():
-        return False, f"{s['key']} 는 {s['env']} 환경에서 돈다 — 이 기계({envs})에 없다"
+    # run_stage 의 정지 조건(envs.is_dir() 단서)보다 엄격하다 — 환경 폴더 자체가 없는 기계(맥)도 실행 불가로 본다.
+    # 그 단서를 그대로 쓰면 맥에서 --from S2 가 판정을 통과해 마커 · 산출물을 옮긴 뒤 S2 실행에서
+    # micromamba 를 못 찾아 실패했다(2026-11-29 시험 볼륨 실측, 종료 코드 1 · 원래 자리가 빈다).
+    if s["env"] and not (envs / s["env"]).is_dir():
+        where = envs if envs.is_dir() else f"{envs} — 환경 폴더 자체가 없다"
+        return False, f"{s['key']} 는 {s['env']} 환경에서 돈다 — 이 기계({where})에 없다"
     if s["section"] == MAC:
         ok, why = blender_section_ready()
         if not ok:

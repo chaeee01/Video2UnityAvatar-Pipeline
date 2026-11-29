@@ -57,9 +57,17 @@ def touch(p, data=b"x"):
     p.write_bytes(data)
 
 
-def make_motion(tmp, done, flag=True):
-    """동작 트랙 run. done 단계의 마커와 산출물."""
+def pod_envs(vol, names=("sam2", "wham", "trellis2")):
+    """Pod 흉내 — ENV_ROOT/micromamba/envs/<환경> 폴더. 없으면 --from 의 실행 가능 판정이 GPU 단계를 막는다(⑮)."""
+    for n in names:
+        (vol / "micromamba" / "envs" / n).mkdir(parents=True, exist_ok=True)
+
+
+def make_motion(tmp, done, flag=True, envs=True):
+    """동작 트랙 run. done 단계의 마커와 산출물. envs=False 면 환경 폴더 자체가 없는 기계(맥)."""
     vol = Path(tmp) / "vol"
+    if envs:
+        pod_envs(vol)
     d = vol / "data"
     touch(d / "00_raw" / f"{CLIP}.mp4")
     sam2 = d / "02_sam2" / CLIP
@@ -98,6 +106,7 @@ def make_motion(tmp, done, flag=True):
 def make_app(tmp, done, adopted=False, seam=False):
     """외형 트랙 run. adopted 면 06_rig/chr/character.json 이 이 샘플의 리그를 rig_dir 로 가리킨다."""
     vol = Path(tmp) / "vol"
+    pod_envs(vol)
     d = vol / "data"
     touch(d / "00_raw" / f"{APP}.mp4")
     sam2 = d / "02_sam2" / APP
@@ -303,12 +312,21 @@ def main():
 
         print("P. --from 은 실행 가능 판정을 먼저 — 통과 전에는 아무것도 바꾸지 않는다")
         with tempfile.TemporaryDirectory() as tmp:
-            vol, run = make_motion(tmp, MOTION_ALL)
-            (vol / "micromamba" / "envs").mkdir(parents=True)      # 환경 폴더는 있는데 sam2 가 없다
+            vol, run = make_motion(tmp, MOTION_ALL, envs=False)
+            pod_envs(vol, ("wham",))                               # 환경 폴더는 있는데 sam2 가 없다
             before = snapshot(vol)
             rc, out = orch(vol, ok_bl, "--resume", "--from", "S2")
             check("⑪ 환경 없는 기계에서 --from S2 → 종료 코드 2", rc == 2, (rc, out[-300:]))
             check("⑪ run 폴더 · 산출물 바이트 불변", snapshot(vol) == before)
+        with tempfile.TemporaryDirectory() as tmp:
+            # 맥처럼 ENV_ROOT/micromamba/envs 폴더 자체가 없는 기계 (2026-11-29: 판정을 통과해 옮긴 뒤 S2 에서 실패했다)
+            vol, run = make_motion(tmp, MOTION_ALL, envs=False)
+            assert not (vol / "micromamba").exists()
+            before = snapshot(vol)
+            rc, out = orch(vol, ok_bl, "--resume", "--from", "S2")
+            check("⑮ 환경 폴더가 아예 없는 기계에서 --from S2 → 종료 코드 2", rc == 2 and "아무것도 옮기지 않았다" in out,
+                  (rc, out[-300:]))
+            check("⑮ run 폴더 · 산출물 바이트 불변", snapshot(vol) == before)
         with tempfile.TemporaryDirectory() as tmp:
             vol, run = make_motion(tmp, MOTION_ALL)
             before = snapshot(vol)
