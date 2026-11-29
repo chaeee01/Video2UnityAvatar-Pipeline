@@ -269,7 +269,7 @@ python3 scripts/orchestrate.py --name <샘플> --resume
 | `--until <단계>` | 그 단계까지만 돌고 멈춘다 (예: `5-2`). 이미 마친 단계나 이 트랙에 없는 단계를 주면 종료 코드 1 (2026-11-26~) |
 | `--from <단계>` | **그 단계부터 다시 돈다** (`--resume` · `--run` 과 함께, 2026-11-26~). 그 단계와 뒤 단계의 마커는 `done/<단계>.done.superseded_<일시>` 로, 다시 돌 단계가 덮을 산출물은 `<이름>_from<일시>` 로 옮겨 보존한다(지우지 않는다 · 자동 삭제 없음 — S5 는 `04_wham/<이름>_masked` 폴더째, S3 는 `03_trellis2/<이름>` 폴더째, BAKE 는 `animated.blend` 만 — 굽기 폴더의 고정 npz 표지는 그대로). 옮기기 전에 그 단계를 이 기계에서 돌 수 있는지(환경 · Blender 구간) 먼저 보고, 안 되면 아무것도 바꾸지 않고 종료 코드 2 — 환경 폴더(`micromamba/envs`) 자체가 없는 기계(맥)에서 GPU 단계를 주는 경우도 포함(2026-11-29~). 계획 → 이동 → 완료 순서로 `run.json` 의 `from` 에 남는다. `--dry-run` 과 함께면 무효화할 마커 · 옮길 산출물 · 다시 돌 순서만 출력한다. 외형 트랙에서 리그를 바꾸는 단계(5-2 ~ 5-4b)를 포함하는데 그 리그가 `06_rig/*/character.json` 의 `rig_dir` 이면(채택 리그) 종료 코드 1 |
 | `--section pod\|mac` | 그 구간만 돈다 (기본: 마커가 가리키는 다음 단계부터) |
-| `--resume` / `--run <폴더>` | 최신 run 또는 지정 run 을 이어받는다 |
+| `--resume` / `--run <폴더>` | 최신 run 또는 지정 run 을 이어받는다. run 의 트랙(새 run 은 `run.json` 의 `track` · 동작이면 `character`, 예전 run 은 동작 전용 마커 BAKE · G4 · CLIPFBX(`.superseded_` 포함) · `motion_51` / 외형 전용 마커 G1a · S3 · 5-2 이후)과 명령의 트랙(`--motion` 유무)이 다르면 아무것도 바꾸지 않고 종료 코드 1 + 맞는 명령 안내(2026-11-29~). 가를 증거가 없는 예전 run 은 명령을 따른다 |
 | `--point x,y` | S2 시작 좌표 (기본: 프레임 중앙) |
 | `--keyframe <png>` | S3 키프레임 직접 지정 — G1a 를 건너뛴다(파일명에 `_f<번호>` 필요) |
 | `--force-keyframe` | G1a 가 "다리 벌린 프레임 없음 + 다리 움직임" 으로 인계할 때 강행 |
@@ -1045,6 +1045,7 @@ G3 PASS 로 완주(G3 에 든 시간 약 1초). CHECK 경로는 볼륨의 walker
 문구와 동작은 `scripts/orchestrate.py` 기준.
 
 - **종료 코드 1** — 단계가 죽었거나 산출물이 없거나 게이트 자체가 죽었다(판정이 아니다), G0 불합격, G3 판정 불가. 출력된 로그를 본다.
+  `[오류] 이 run 은 동작 트랙이다` · `외형 트랙이다` 는 이어받는 명령의 `--motion` 유무가 run 과 다르다는 뜻이다 — 아무것도 바뀌지 않았으니 안내된 명령으로 다시 준다(2026-11-29~).
 - **종료 코드 2** — 사람이 정할 차례다(아래 표). 고치거나 정한 뒤 `--resume` 으로 이어받는다.
 - **어디에 남나** — run 폴더 `$PIPELINE_VOL/data/runs/run_<이름>_<일시>/`: 판정 JSON `gates/`(시도마다 `gate_s2_try1.json` ·
   `gate_s5_try1.json` · `gate_g2_try1.json` · `gate_g2r_try1.json` · `gate_g3_try1.json` · `g4_<클립>_try1.json` …), 시도 이력 `attempts.json`,

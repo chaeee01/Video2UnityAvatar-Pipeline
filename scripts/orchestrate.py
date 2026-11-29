@@ -28,6 +28,8 @@
   run.json 의 from 에 계획(planned) → 이동 → 완료(done) 순서로 남긴다. 외형 트랙에서 채택된 리그(06_rig/*/character.json 의
   rig_dir)를 다시 만드는 --from(5-2 ~ 5-4b 포함)은 종료 코드 1. 예: S5 불합격 뒤 마스크를 다시 뽑기 --resume --from S2 --point x,y.
   이미 마친 단계라 쓰이지 않을 인자(--point · --keyframe · --force-keyframe · --until)는 조용히 무시하지 않고 종료 코드 1 + 맞는 명령 안내.
+  이어받기(--resume · --run)는 run 의 트랙(run.json 의 track, 없으면 동작 · 외형 전용 마커 · motion_51)과 명령의 트랙(--motion)이
+  다르면 아무것도 바꾸기 전에 종료 코드 1 + 맞는 명령 안내(2026-11-29~). 가를 증거가 없는 예전 run 은 명령을 따른다.
   5-1(2026-11-21~)은 BAKE 의 신장비에 쓰는 클립 T포즈 메쉬(05_smpl_mesh/<클립>/smpl_tpose.obj)를 만든다
   (--frame 0 — 10/26 · 11/02 생산 큐와 같은 호출). 이 변경 전에 만든 동작 run(run.json 에 motion_51 이 없다)은
   예전 단계 목록 그대로 돌고 5-1 을 건너뛴다 — BAKE 는 지금처럼 T포즈 메쉬, 없으면 bake.fallback_height 를 쓴다.
@@ -696,6 +698,46 @@ def adopted_by(name):
     return out
 
 
+MOTION_ONLY = ("BAKE", "G4", "CLIPFBX")
+APPEARANCE_ONLY = ("G1a", "S3", "5-2", "5-3", "5-4", "5-4b", "5-5", "FBX")   # 5-1 은 11/21 부터 두 트랙 공통
+
+
+def run_track(run: "Run"):
+    """이어받는 run 의 트랙 — (트랙 | None, 근거). 읽기만 한다(예전 run 의 run.json 에 써 넣지 않는다).
+    a. run.json 의 track  b. 없으면 증거 — motion_51 표지 · 동작 전용 마커(superseded 포함) / 외형 전용 마커
+    c. 증거가 없으면 None — 명령을 따른다(추측하지 않는다). 양쪽 증거가 다 있으면 "mixed"."""
+    t = run.meta().get("track")
+    if t in ("motion", "appearance"):
+        return t, "run.json 의 track"
+    names = {f.name.split(".done")[0] for f in run.done.glob("*.done*")} if run.done.is_dir() else set()
+    mo = sorted(names & set(MOTION_ONLY)) + (["motion_51 표지"] if run.meta().get("motion_51") else [])
+    ap = sorted(names & set(APPEARANCE_ONLY))
+    if mo and ap:
+        return "mixed", f"동작 증거 {', '.join(mo)} · 외형 증거 {', '.join(ap)}"
+    if mo:
+        return "motion", "동작 증거 " + ", ".join(mo)
+    if ap:
+        return "appearance", "외형 마커 " + ", ".join(ap)
+    return None, ""
+
+
+def track_mismatch(a, run: "Run"):
+    """run 의 트랙과 명령의 트랙이 다르면 (사유, 올바른 명령). 같거나 가를 증거가 없으면 None."""
+    t, why = run_track(run)
+    want = "motion" if a.motion else "appearance"
+    if t is None or t == want:
+        return None
+    tail = f"--name {a.name} " + (f"--run {a.run}" if a.run else "--resume") + (f" --from {a.from_stage}" if a.from_stage else "")
+    if t == "mixed":
+        return f"이 run 은 동작 · 외형 증거가 함께 있어 트랙을 정할 수 없다 ({why}) — run 폴더를 사람이 확인한다", None
+    if t == "motion":
+        ch = run.meta().get("character") or "<캐릭터>"
+        return (f"이 run 은 동작 트랙이다 ({why}) — --motion 없이 이어받으면 외형 트랙 단계로 돈다",
+                f"python scripts/orchestrate.py --motion --character {ch} {tail}")
+    return (f"이 run 은 외형 트랙이다 ({why}) — --motion 으로 이어받으면 동작 트랙 단계로 돈다",
+            f"python scripts/orchestrate.py {tail}")
+
+
 def from_precheck(s):
     """--from 의 첫 단계를 이 기계에서 돌 수 있는가 — run_stage · main 의 기존 정지 조건과 같은 검사.
     (ok, 사유). 아무것도 쓰지 않는다 (attempts.json 기록도 하지 않는다 — 바꾸기 전 판정이다)."""
@@ -859,6 +901,18 @@ def main():
     print(f"run: {run.root}")
     print(f"샘플: {a.name}   모드: {'dry-run' if a.dry_run else '실행'}")
 
+    # --- 바꾸기 전 판정 ①: run 의 트랙 = 명령의 트랙 (2026-11-29) — --from 여부와 무관하게 이어받기 전체.
+    # 11/29 맥 사본에서 --motion 을 빠뜨린 --from S2 가 동작 run 을 외형 트랙으로 보고 05_smpl_mesh 까지 옮겼다.
+    # 캐릭터 설정 읽기(track_context)보다 먼저 — 설정 오류가 이 사유를 가리지 않게.
+    if not created:
+        bad = track_mismatch(a, run)
+        if bad:
+            msg, hint = bad
+            print(f"[오류] {msg}")
+            if hint:
+                print(f"  이어받으려면:\n    {hint}")
+            return EXIT_FAIL
+
     try:
         track = track_context(a)
     except character_config.ConfigError as e:
@@ -909,6 +963,10 @@ def main():
             print(f"    {resume_hint(a, track, '--from ' + a.from_stage)}")
             return EXIT_HUMAN
 
+    if created:
+        # 이어받을 때 트랙을 가르는 기록 (2026-11-29~). dry-run 은 쓰지 않는다(write_meta 가 거른다)
+        run.write_meta({"track": track.get("track", "appearance")}
+                       | ({"character": track["character"]} if track.get("track") == "motion" else {}))
     if track.get("track") == "motion":
         if not track["motion_legacy"] and not run.meta().get("motion_51"):
             run.write_meta({"motion_51": True})

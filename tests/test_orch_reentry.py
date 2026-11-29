@@ -384,7 +384,75 @@ def main():
             rc, out = orch(vol, ok_bl, "--resume", "--until", "S5", "--dry-run")
             check("⑭ 남은 단계로 --until 은 그대로 받는다", rc == 0, (rc, out[-200:]))
 
-    print("\n" + ("✅ 전체 통과" if OK else "❌ 실패 있음"))
+        print("T. run 의 트랙과 명령의 트랙이 다르면 아무것도 바꾸기 전에 멈춘다 (2026-11-29)")
+        legacy_motion = ["G0", "S2", "S5", "BAKE", "G4", "CLIPFBX"]      # 11/21 전 동작 run — motion_51 · track 없음
+        with tempfile.TemporaryDirectory() as tmp:
+            vol, run = make_motion(tmp, legacy_motion, flag=False)
+            before = snapshot(vol)
+            rc, out = orch(vol, ok_bl, "--resume", motion=False)
+            check("T① 동작 run(BAKE 마커) + --motion 없는 --resume → 1", rc == 1 and "이 run 은 동작 트랙이다" in out
+                  and "--motion --character <캐릭터>" in out, (rc, out[-300:]))
+            check("T① 바이트 불변", snapshot(vol) == before)
+            rc, out = orch(vol, ok_bl, "--resume", "--from", "S2", motion=False)
+            check("T② 같은 run + --from S2 → 1 · 안내에 --from S2 유지", rc == 1 and "이 run 은 동작 트랙이다" in out
+                  and "--motion --character <캐릭터> --name clipA --resume --from S2" in out, (rc, out[-300:]))
+            check("T② 바이트 불변", snapshot(vol) == before)
+            rc, out = orch(vol, ok_bl, "--resume", "--dry-run")
+            check("T② 같은 run 에 --motion 을 주면 그대로 받는다", rc == 0, (rc, out[-300:]))
+        with tempfile.TemporaryDirectory() as tmp:
+            vol, run = make_motion(tmp, ["G0", "S2", "S5"], flag=False)
+            (run.done / "BAKE.done.superseded_20261126_000000").write_text("{}")   # --from BAKE 로 무효화된 마커도 증거
+            before = snapshot(vol)
+            rc, out = orch(vol, ok_bl, "--run", str(run.root), motion=False)
+            check("T① superseded 마커만 있어도 동작 run 으로 본다(--run)", rc == 1 and "이 run 은 동작 트랙이다" in out,
+                  (rc, out[-300:]))
+            check("T① 바이트 불변", snapshot(vol) == before)
+        with tempfile.TemporaryDirectory() as tmp:
+            vol, run = make_app(tmp, APP_ALL[:6])
+            before = snapshot(vol)
+            rc, out = orch(vol, ok_bl, "--resume", motion=True, name=APP)
+            check("T③ 외형 run(G1a · S3 마커) + --motion → 1", rc == 1 and "이 run 은 외형 트랙이다" in out,
+                  (rc, out[-300:]))
+            check("T③ 안내 명령에 --motion 이 없다", f"orchestrate.py --name {APP} --resume" in out, out[-300:])
+            check("T③ 바이트 불변", snapshot(vol) == before)
+        with tempfile.TemporaryDirectory() as tmp:
+            vol, run = make_motion(tmp, ["G0", "S2", "S5"], flag=False)     # 트랙을 가를 증거가 없는 예전 run
+            rc, out = orch(vol, ok_bl, "--resume", "--dry-run")
+            check("T④ 증거 없는 예전 run + --motion → 지금처럼 동작 트랙", rc == 0 and "트랙: 동작" in out, (rc, out[-300:]))
+            rc, out = orch(vol, ok_bl, "--resume", "--dry-run", motion=False)
+            check("T④ 증거 없는 예전 run + --motion 없음 → 지금처럼 외형 트랙", rc == 0 and "[G1a]" in out, (rc, out[-300:]))
+        with tempfile.TemporaryDirectory() as tmp:
+            vol, run = make_motion(tmp, [])
+            import shutil
+            shutil.rmtree(run.root)
+            video = str(vol / "data" / "00_raw" / f"{CLIP}.mp4")
+            rc, out = orch(vol, ok_bl, "--video", video, "--until", "G0", "--dry-run")
+            runs = sorted((vol / "data" / "runs").iterdir())
+            meta = json.loads((runs[-1] / "run.json").read_text()) if runs else {}
+            check("T⑤ dry-run 은 track 을 쓰지 않는다", rc == 0 and "track" not in meta, (rc, meta))
+            for r in runs:
+                shutil.rmtree(r)
+            rc, out = orch(vol, ok_bl, "--video", video, "--until", "G0", runner=fake_runner([]))
+            runs = sorted((vol / "data" / "runs").iterdir())
+            meta = json.loads((runs[-1] / "run.json").read_text()) if runs else {}
+            check("T⑤ 새 동작 run 의 run.json 에 track · character", rc == 0 and meta.get("track") == "motion"
+                  and meta.get("character") == CH, (rc, meta))
+            before = snapshot(vol)
+            rc, out = orch(vol, ok_bl, "--resume", motion=False)
+            check("T① track 이 기록된 run 은 마커 없이도 판정 · 캐릭터 이름을 채운다",
+                  rc == 1 and f"--motion --character {CH} --name {CLIP} --resume" in out, (rc, out[-300:]))
+            check("T① 바이트 불변", snapshot(vol) == before)
+        with tempfile.TemporaryDirectory() as tmp:
+            vol, run = make_app(tmp, [])
+            import shutil
+            shutil.rmtree(run.root)
+            rc, out = orch(vol, ok_bl, "--video", str(vol / "data" / "00_raw" / f"{APP}.mp4"), "--until", "G0",
+                           motion=False, name=APP, runner=fake_runner([]))
+            runs = sorted((vol / "data" / "runs").iterdir())
+            meta = json.loads((runs[-1] / "run.json").read_text()) if runs else {}
+            check("T⑤ 새 외형 run 의 run.json 에 track", rc == 0 and meta.get("track") == "appearance", (rc, meta))
+
+    print("\n" +("✅ 전체 통과" if OK else "❌ 실패 있음"))
     return 0 if OK else 1
 
 
