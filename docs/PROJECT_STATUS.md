@@ -1,6 +1,6 @@
 # 좀비 영상 → 유니티 아바타 파이프라인 — 진행 상황 정리
 
-작성일: 2026-08-11 (최종 갱신: 2026-11-23)
+작성일: 2026-08-11 (최종 갱신: 2026-11-30 — 현재 상태 요약은 [docs/README.md](README.md), 날짜별 기록은 아래 8절)
 레포: [Video2UnityAvatar-Pipeline](https://github.com/chaeee01/Video2UnityAvatar-Pipeline) — 초기 이름 `3DGS-Character-Generation-Pipeline`에서 개명. SuGaR(3DGS) 기반 복원을 설계에서 제외하면서 이름이 실제 구성과 어긋나 정리함.
 목표: 좀비 영상 한 편을 입력하면 SAM2로 객체를 분리하고, TRELLIS로 외형을, WHAM으로 동작을 복원한 뒤 유니티 에셋(아바타 + 애니메이션)으로 반입하는 파이프라인 구축.
 
@@ -1473,6 +1473,11 @@ WHAM betas(체형) + 키프레임 pose(자세) → 그 좀비와 같은 자세·
   - **검수**: 1440 · 1280 · 1024 는 모든 흐름이 한 줄 · 화살표 →, 768 · 390 은 한 열 · ↓, 페이지 가로 넘침 없음(다섯 너비 모두 스크립트로 확인). 겹침 · 잘림은 스크린샷으로 봤다 — 1440 세 영역, 1024 의 Agent branch · 실행 검증, 768 의 Main flow · Agent branch 는 따로 열어 보지 않았다. 내부 앵커 깨짐 0, 섹션 12 · 이미지 21 · 영상 15 그대로.
   - **검수 중 찾아 고친 것**: 세로형에서 줄 설명이 "위 / 아래" 로 남음 → 좁은 화면용 "왼쪽 / 오른쪽" 문구, 세로형에서 인계 화살표가 Next Stage 뒤에 이어지는 것처럼 읽힘 → "Quality Gate 가 CHECK · FAIL 을 내면" 으로, 모바일 수치 카드 한 칸이 홀로 남음 → 3열. 헤드리스 Chrome 은 창 폭 500 미만을 못 만들어 390 은 iframe 으로 찍었다.
 - **2026-11-30 — RUNBOOK 0-A: 생성 스크립트 문장 정정 (`docs/runbook-gen-veo`)**: "생성 스크립트 `gen_veo_batch.py` 는 main 에 없다 · 지금 쓰는 생성 방식은 확인 불가" 가 11/23 머지(`78f3377`) 뒤로 사실과 달랐다(같은 날 공개 페이지 작업 중 발견). `scripts/gen_veo_batch.py` 위치 · `--mode`(기본 `first_frame` · `reference`) · 편마다의 방식이 파일 이름 태그(`ff` · `ref`)와 `params.json` 에 남는다는 것으로 고쳤다 — 스크립트 코드(`MODE_TAG` · argparse · params 기록)에서 확인. 2줄 → 2줄(줄 수 유지).
+- **2026-11-30 — 문서 정리: 인덱스 · 구조 · 영상 생성 · 에이전트 평가 문서 신설, README 재구성 (`docs/docs-restructure-1130`)**: 영상 생성 · CI · 인계 에이전트 · 평가가 README "문서 길잡이" 문장 속과 RUNBOOK 0-A 에만 있어 문서별 역할로 다시 나눴다. 코드 · 평가 세트 · 채점 · 결과 파일 · `site/` 는 바꾸지 않았다.
+  - **신규 5**: `docs/README.md`(인덱스 · 현재 상태 요약 · 문서의 네 가지 역할 · 외부 참조 경로) · `ARCHITECTURE.md`(전체 구조 · 자동/사람 구분 · 설계 변천) · `VIDEO_GENERATION.md` · `AGENT_EVALUATION.md` · `RESULTS.md`(README "검증 결과" 절을 그대로 옮김). **수정 5**: README(진입 문서 구성, 259 → 288줄 — v4 도식 유지) · RUNBOOK(0-A 링크 같은 줄 · 5.8절 뒤 5.9 "인계 에이전트로 넘기기") · PROJECT_STATUS 3행 · HANDOFF_AGENT 7절 안내 한 줄 · CLAUDE.md(CI RUN 13 → 25, 줄 번호 고정 · 에이전트 입력 · 평가 결과 보호 규칙).
+  - **조사에서 확인한 제약**: 에이전트는 `prompt.py` 가 RUNBOOK `## 5.8.` · HANDOFF_DECISIONS `## 3.` · `## 5.` · `## 12.` 절을 제목 문자열로 찾아 통째로 붙여 읽는다. 평가 사례는 PROJECT_STATUS · RUNBOOK 의 줄 번호를 근거로 인용하고 사례 생성 스크립트가 그 줄의 문구를 확인한다 — 그래서 상태 요약을 PROJECT_STATUS 맨 위가 아니라 `docs/README.md` 에 두었고, 과거 기록을 아카이브로 떼지 않았다. `QUALITY_GATES.md` · `INFRASTRUCTURE.md` 는 만들지 않았다(RUNBOOK 5.5~5.8 · 1 · 8절이 원본, 5.8 은 옮길 수 없다).
+  - **검수**: 에이전트 입력 해시 main 과 동일, 평가 사례 인용 줄(PROJECT_STATUS 19줄 · RUNBOOK 3줄) 변동 0, `test_handoff_score` · `test_handoff_agent` · `test_handoff_cases`(66건 · 불합격 0) · `test_handoff_baselines` 통과, Markdown 30개 상대 링크 · 앵커 문제 0, 새 문서의 개인 경로 · 키 문자열 0, `agent/main.py` 옵션 대조. **하지 못한 것**: `pytest tests/ci`(맥에 pytest 가 든 인터프리터 없음 — 문서만 바꿔 CI 도 경로 필터로 돌지 않는다), GitHub 렌더링 직접 확인, 새 문서에 적은 평가 도구 명령의 실행.
+  - **문구 통일 · 출처 표시**: README 의 "135편을 제작해 게임에 적용" · "학교 좀비 20편 추가 · 게임 적용" 을 출시 적용 10종 · 115편(11/02) / 신규 2종 · 20편은 출시 빌드 미반영 · 15편 Unity 연결(2026-11-30 사용자 확인)로 통일했다 — 이 절의 과거 항목은 고치지 않았다. "결정 57건 분석" · "Google AI Studio 모델 비교" 는 레포 기록이 없어 "기록 출처: 사용자 제공" 으로 표시했다.
 
 ## 9. 다음 단계 (우선순위)
 

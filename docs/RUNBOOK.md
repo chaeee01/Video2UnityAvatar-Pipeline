@@ -73,7 +73,7 @@ Pod 에서 GPU 구간만 돌린 뒤 맥북 Blender 로 이어받는 방식(7절 
 ### 0-A. 영상 생성 규칙 (2026-11-22 정리)
 
 **영상 생성은 파이프라인 밖의 일이다** — G0 불합격 안내("영상 재소싱·재생성은 파이프라인 밖의 일이다")와 같은 입장이다.
-아래는 PROJECT_STATUS 에 남은 생성 규칙과 그 근거 사례다. 프롬프트 시트 원문과 요청 기록은 이 레포에 싣지 않는다.
+아래는 PROJECT_STATUS 에 남은 생성 규칙과 그 근거 사례다. 프롬프트 시트 원문과 요청 기록은 이 레포에 싣지 않는다. 스크립트 사용법 · 수정 사례는 [VIDEO_GENERATION.md](VIDEO_GENERATION.md).
 
 **모델 · 설정 (기록 값).** 2026-10-26 부터 Gemini Omni Flash(`gemini-omni-1.1-flash`) — 240프레임 · 24fps · 1080p, 편당 약 $1.52.
 Veo 3.1 Preview 가 10/22 Gemini API 에서 종료돼 옮겼다(10/26). 그 전 Veo 로 만든 8편은 192프레임 · 24fps · 1080p · 고정 카메라 ·
@@ -1101,6 +1101,31 @@ GROUND_ALIGN=1 G4_ROLES=~/data/06_rig/<캐릭터>/clip_roles.json OUTDIR=<결과
 
 이 경로는 리그의 `motions/<클립 id>/animated.blend` 를 **덮어쓴다**(이전 판을 남기지 않는다 — 필요하면 먼저 복사한다). 오케스트레이터의 BAKE
 (`scripts/bake_clip.py`)는 이전 판을 `animated.blend.prev_<일시>` 로 옮긴 뒤 굽는다(2026-11-26 실측으로 확인).
+
+---
+
+## 5.9. 인계 에이전트로 넘기기 (2026-11-29~)
+
+5.8절의 대응을 사람이 직접 하는 대신, 멈춘 run(종료 코드 2 — G4 CHECK · FAIL, S5 추적 불합격)을 인계 처리 에이전트에 맡길 수 있다.
+에이전트는 조회 · 조치 제안 · 실행 계획까지 하고, **실행은 사람이 터미널에서 승인한 계획만** 한다. 합격 여부는 다시 게이트가 판정한다.
+사용법 · 도구 · 상한 · 구조상 보장의 원본은 [HANDOFF_AGENT.md](HANDOFF_AGENT.md) — 아래는 순서만 적는다.
+
+1. **전제** — Python 환경과 키(`GEMINI_API_KEY` 환경 변수만 읽는다)는 HANDOFF_AGENT 2절. **1단계는 시험 볼륨 사본에서만 실행한다** —
+   데이터 뿌리가 실제 데이터면 승인돼도 실행하지 않는다. 사본은 `tools/eval/prepare_agent_volume.py` 로 만든다(HANDOFF_AGENT 7절).
+2. **맡긴다**
+
+   ```bash
+   ~/.venvs/veo-batch/bin/python tools/handoff/agent/main.py --run <볼륨>/data/runs/<run> --data-root <볼륨>/data \
+       --character <캐릭터> --model gemini-3.8-flash --exec-python /usr/bin/python3
+   ```
+
+3. **승인 화면을 읽는다** — [1] 실제로 실행될 명령 전문, [2] 단계마다 `--dry-run` 출력(무효화할 마커 · 옮길 산출물 · 백업될 역할표),
+   [3] 모델의 근거(참고용). 실행하려면 정확히 `yes`, 그 밖은 모두 거절이다. `--non-interactive` 면 승인 대기 파일만 남기고 끝난다.
+4. **실행 · 재판정** — 승인하면 명령 틀대로 돈다(예: 역할표 `bake.ground_align=true` → `orchestrate.py --motion … --resume --from BAKE`).
+   끝나면 게이트가 다시 판정한다. PASS 면 남은 단계(CLIPFBX)까지 이어진다.
+5. **기록 확인** — `<run>/handoff/decision_*.json`(결정) · `_trace.json`(도구 호출 전문 · 사용량 · 승인).
+6. **에이전트가 실행 없이 넘기는 경우** — 승인 거절 · 대기, 규칙이 답한 것과 다른 조치, 형식 오류 · 판단 보류, 상한 초과, dry-run 실패,
+   명령 틀이 없는 조치(제안 · 기록만). 이때는 5.8절로 돌아가 사람이 정한다.
 
 ---
 
