@@ -1472,6 +1472,7 @@ WHAM betas(체형) + 키프레임 pose(자세) → 그 좀비와 같은 자세·
   - **Main flow**: 위 묶음 "입력 영상 생성" 4칸, 아래 묶음 "Python Orchestrator" 안에 단계 6칸(Input Video → SAM2 → WHAM → TRELLIS.2 → Blender → Unity FBX)과 단계 바로 아래 게이트(G0 / gate_s2 / gate_s5 · G3 / G1a · G2 / G2r · G4, 세로선). **Agent branch**: 정상 경로 → Gate 가 CHECK · FAIL 이면 인계 → Agent 묶음(① 조회 및 판단 · ② 승인 및 실행 각 3칸) → 결과 둘(게이트 PASS 복귀 / 실행 없이 사람에게 넘김 — HANDOFF_AGENT.md 4절의 사유만). **실행 검증**: 5칸 흐름 + 2열(터미널 캡처 / 수치 카드). 820px 이하는 세로형(화살표 ↓).
   - **검수**: 1440 · 1280 · 1024 는 모든 흐름이 한 줄 · 화살표 →, 768 · 390 은 한 열 · ↓, 페이지 가로 넘침 없음(다섯 너비 모두 스크립트로 확인). 겹침 · 잘림은 스크린샷으로 봤다 — 1440 세 영역, 1024 의 Agent branch · 실행 검증, 768 의 Main flow · Agent branch 는 따로 열어 보지 않았다. 내부 앵커 깨짐 0, 섹션 12 · 이미지 21 · 영상 15 그대로.
   - **검수 중 찾아 고친 것**: 세로형에서 줄 설명이 "위 / 아래" 로 남음 → 좁은 화면용 "왼쪽 / 오른쪽" 문구, 세로형에서 인계 화살표가 Next Stage 뒤에 이어지는 것처럼 읽힘 → "Quality Gate 가 CHECK · FAIL 을 내면" 으로, 모바일 수치 카드 한 칸이 홀로 남음 → 3열. 헤드리스 Chrome 은 창 폭 500 미만을 못 만들어 390 은 iframe 으로 찍었다.
+- **2026-11-30 — RUNBOOK 0-A: 생성 스크립트 문장 정정 (`docs/runbook-gen-veo`)**: "생성 스크립트 `gen_veo_batch.py` 는 main 에 없다 · 지금 쓰는 생성 방식은 확인 불가" 가 11/23 머지(`78f3377`) 뒤로 사실과 달랐다(같은 날 공개 페이지 작업 중 발견). `scripts/gen_veo_batch.py` 위치 · `--mode`(기본 `first_frame` · `reference`) · 편마다의 방식이 파일 이름 태그(`ff` · `ref`)와 `params.json` 에 남는다는 것으로 고쳤다 — 스크립트 코드(`MODE_TAG` · argparse · params 기록)에서 확인. 2줄 → 2줄(줄 수 유지).
 
 ## 9. 다음 단계 (우선순위)
 
