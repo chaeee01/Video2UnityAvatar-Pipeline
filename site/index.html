@@ -122,7 +122,57 @@ ul.flat li{margin-bottom:10px}
 ul.flat b{color:var(--ink)}
 footer{padding:48px 0 72px;color:var(--sub);font-size:.86rem}
 footer .wrap{border-top:1px solid var(--line);padding-top:32px}
+
+/* top nav */
+.topnav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.topnav .wrap{max-width:1120px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.topnav .wrap::-webkit-scrollbar{display:none}
+.topnav a{flex:none;padding:12px 8px;font-size:.78rem;font-weight:700;letter-spacing:.02em;color:var(--sub);white-space:nowrap}
+.topnav a:hover{color:var(--accent);text-decoration:none}
+.topnav a.key{color:var(--accent)}
+section[id]{scroll-margin-top:48px}
+#architecture td:first-child,#prompt td:first-child,#agent td:first-child,#evaluation td:first-child{font-family:inherit;font-weight:600;white-space:normal;word-break:keep-all}
+
+/* architecture flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:0 0 12px}
+.flow .node{flex:1 1 150px;min-width:0;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.86rem;color:var(--sub);word-break:keep-all}
+.flow .node b{display:block;color:var(--ink);font-size:.92rem;margin-bottom:2px}
+.flow .node.human{border-style:dashed;border-color:var(--accent);background:transparent}
+.flow .node.gate{border-color:var(--ink)}
+.flow .arr{flex:none;align-self:center;color:var(--sub);font-weight:700}
+.flow-title{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--sub);margin:24px 0 8px;text-transform:uppercase}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.82rem;color:var(--sub);margin:16px 0 0}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:6px;border:1.5px solid var(--line);background:var(--surface)}
+.legend i.h{border-style:dashed;border-color:var(--accent);background:transparent}
+.legend i.g{border-color:var(--ink)}
+
+/* code · prompt */
+pre{margin:0;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:var(--mono);font-size:.8rem;line-height:1.6;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+pre mark{background:transparent;color:var(--accent);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.two h4{margin:0 0 6px;font-size:.84rem;color:var(--sub)}
+code{font-family:var(--mono);font-size:.88em;background:var(--chip);border-radius:5px;padding:1px 5px}
+td code{white-space:nowrap}
+
+/* bars */
+.bars{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px;margin:0 0 12px}
+.bar-row{display:grid;grid-template-columns:minmax(0,13em) 1fr;gap:6px 16px;align-items:center;margin-bottom:14px;font-size:.88rem}
+.bar-row .lbl{font-weight:600;word-break:keep-all}
+.bar-pair{display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:3.2em 1fr 4.2em;gap:8px;align-items:center;font-size:.8rem;color:var(--sub)}
+.bar .track{height:12px;border-radius:6px;background:var(--chip);overflow:hidden}
+.bar .fill{display:block;height:100%;border-radius:6px;background:var(--sub)}
+.bar.after .fill{background:var(--accent)}
+.bar.after{color:var(--ink);font-weight:700}
+.bar .val{font-family:var(--mono);text-align:right}
 @media (max-width:560px){
+  .two{grid-template-columns:1fr}
+  #prompt td:nth-child(2),#agent td:nth-child(2){min-width:7.5em;word-break:keep-all}
+  #agent td:nth-child(3),#evaluation td:nth-child(n+2){word-break:keep-all}
+  #architecture td:first-child,#prompt td:first-child,#agent td:first-child,#evaluation td:first-child{min-width:5.5em}
+  .bar-row{grid-template-columns:1fr}
+  .flow .arr{display:none}
+  .flow .node{flex-basis:100%}
   .step{grid-template-columns:40px 1fr;gap:0 14px}
   .badge{width:40px;height:40px;font-size:.68rem}
   .step::before{left:19px;top:40px}
@@ -144,11 +194,29 @@ footer .wrap{border-top:1px solid var(--line);padding-top:32px}
 </head>
 <body>
 
+<nav class="topnav" aria-label="섹션 바로가기">
+  <div class="wrap">
+    <a href="#overview">Overview</a>
+    <a class="key" href="#architecture">Architecture</a>
+    <a class="key" href="#prompt">Prompt Engineering</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#cases">Cases</a>
+    <a href="#gates">Quality Gates</a>
+    <a href="#repro">Automation</a>
+    <a href="#ci">CI</a>
+    <a class="key" href="#agent">Agent</a>
+    <a class="key" href="#evaluation">Evaluation</a>
+    <a href="#numbers">Results</a>
+    <a href="#limits">Limits</a>
+  </div>
+</nav>
+
 <header class="hero">
   <div class="wrap">
     <div class="kicker">Video-to-Unity 3D Character Pipeline</div>
     <h1>영상 기반 3D 캐릭터·애니메이션<br>제작 자동화</h1>
-    <p class="tag">Steam 협동 공포 게임 <b>Empty House</b>에서 사용할 캐릭터와 애니메이션을 제작하기 위해 영상 생성, 3D 복원, SMPL 리깅, 모션 베이킹을 연결한 자동화 파이프라인을 1인으로 기획·설계·구축했습니다. 생성한 캐릭터와 애니메이션은 Unity 게임에 적용했습니다.</p>
+    <p class="tag">Steam 협동 공포 게임 <b>Empty House</b>에서 사용할 캐릭터와 애니메이션을 제작하기 위해 영상 생성, 3D 복원, SMPL 리깅, 모션 베이킹을 연결한 자동화 파이프라인을 1인으로 기획·설계·구축했습니다. 생성한 캐릭터와 애니메이션은 Unity 게임에 적용했습니다.
+    이후 품질 게이트가 사람에게 넘긴 실패 건의 조치를 제안하는 LLM Agent(Gemini API Function Calling)와 그 평가셋을 더했습니다.</p>
     <div class="meta">
       <span>AI·SW Maestro 17기</span><span>2026.07 – 2026.11</span>
       <span>파이프라인 1인 기획·설계·구축</span>
@@ -156,16 +224,17 @@ footer .wrap{border-top:1px solid var(--line);padding-top:32px}
       <span>Python · PyTorch · Blender · Unity</span>
       <span>SAM2 · WHAM · TRELLIS.2 · SMPL</span>
       <span>Veo · Gemini Omni</span>
+      <span>Gemini API Function Calling · Human-in-the-loop</span>
     </div>
     <div class="btns">
       <a class="btn" href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline">GitHub 레포 보기 →</a>
       <a class="btn ghost" href="https://store.steampowered.com/app/5029430/Empty_House/?l=koreana">Empty House — Steam 페이지 →</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>12종</b><small>제작한 캐릭터</small></div>
-      <div class="stat"><b>135편</b><small>애니메이션 클립 누적 제작 (2026-11-23 기준)</small></div>
-      <div class="stat"><b>G0–G4</b><small>단계별 품질 검증</small></div>
-      <div class="stat"><b>SMPL 골격 통일</b><small>리타겟팅 단계 제거</small></div>
+      <div class="stat"><b>12종 · 135편</b><small>캐릭터 · 애니메이션 클립 누적 제작 (2026-11-23 기준)</small></div>
+      <div class="stat"><b>10종 · 115편</b><small>Steam 출시 게임에 적용 (2026-11-02 기준)</small></div>
+      <div class="stat"><b>364.3초</b><small>영상 1편 → 리깅된 FBX, 명령 하나 (2026-11-21 실측, 영상 생성 시간 제외)</small></div>
+      <div class="stat"><b>12/38 → 38/38</b><small>LLM Agent 규칙 사례 조치 일치 — 기존 사례 회귀 평가 (<a href="#evaluation">조건 · 한계</a>)</small></div>
     </div>
   </div>
 </header>
@@ -179,6 +248,120 @@ footer .wrap{border-top:1px solid var(--line);padding-top:32px}
     <div class="media-row feat">
       <figure><video aria-label="Unity 게임 화면 — 플레이어 시점, walker 접근 · 피격 · 쓰러짐" src="assets/unity_ingame_1.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>Unity 게임 적용 — 플레이어 시점, walker 접근 · 피격 · 쓰러짐 (실제 게임 화면)</figcaption></figure>
       <figure><video aria-label="원본 영상(좌)과 리그에 구운 동작(우) 비교" src="assets/bake_walker_hit.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>원본 생성 영상(좌) · SMPL 리그에 베이킹한 결과(우, Blender 렌더)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="architecture">
+  <div class="wrap">
+    <div class="kicker">Architecture</div>
+    <h2>전체 구조 — 영상 생성에서 Unity FBX까지</h2>
+    <p class="lead">파이프라인 앞에는 입력 영상을 만드는 영상 생성 구간이 있고, 품질 게이트가 사람에게 넘긴 건에는 LLM Agent가 조치를 제안하는 분기가 있습니다.
+    실선 칸은 코드가 자동으로 수행하는 구간이고, 점선 칸은 사람이 직접 판단하는 구간입니다.</p>
+
+    <div class="flow-title">Main flow</div>
+    <div class="flow">
+      <div class="node human"><b>Reference Image + Motion Prompt</b>참조 이미지와 동작 프롬프트 설계</div><span class="arr">→</span>
+      <div class="node"><b>Generative Video Model</b>Gemini API 일괄 생성 스크립트 (Veo 3.1 → Gemini Omni Flash)</div><span class="arr">→</span>
+      <div class="node"><b>Input Validation</b>G0 — 프레임 수 · fps · 해상도 실측</div><span class="arr">→</span>
+      <div class="node human"><b>Human Review</b>동작 평가 · 프롬프트 수정 · 최종 영상 선택</div><span class="arr">→</span>
+      <div class="node"><b>Video2UnityAvatar Pipeline</b>SAM2 → WHAM → TRELLIS.2 → SMPL 리깅 → 베이킹</div><span class="arr">→</span>
+      <div class="node gate"><b>Quality Gates G0–G4</b>PASS이면 그대로 출력</div><span class="arr">→</span>
+      <div class="node"><b>Unity FBX</b>리깅된 캐릭터 · 동작 클립</div>
+    </div>
+
+    <div class="flow-title">Branch — 게이트가 CHECK · FAIL로 멈췄을 때만</div>
+    <div class="flow">
+      <div class="node gate"><b>Quality Gate CHECK / FAIL</b>오케스트레이터가 멈추고 사람에게 넘김 (종료 코드 2)</div><span class="arr">→</span>
+      <div class="node"><b>LLM Agent</b>상황 조회 · 규칙 대조 · 조치 제안</div><span class="arr">→</span>
+      <div class="node"><b>Dry-run Plan</b>실행될 명령과 dry-run 출력 제시</div><span class="arr">→</span>
+      <div class="node human"><b>Human Approval</b>터미널에서 정확히 yes를 입력해야 실행</div><span class="arr">→</span>
+      <div class="node"><b>Orchestrator Re-run</b>기존 오케스트레이터를 이어받아 재실행</div><span class="arr">→</span>
+      <div class="node gate"><b>Quality Gate 재판정</b>합격 여부는 게이트가 결정</div>
+    </div>
+    <div class="legend">
+      <span><i></i>자동 (코드 · 모델)</span>
+      <span><i class="h"></i>사람이 직접 수행</span>
+      <span><i class="g"></i>정량 품질 게이트</span>
+    </div>
+    <p class="note">게이트를 PASS한 실행은 Agent를 거치지 않습니다. Agent 1단계는 시험용 사본 데이터에서만 실행하도록 막아 두었고, 실제 제작 데이터는 바꾸지 않습니다.
+    단계별 산출물은 <a href="#pipeline">Pipeline</a>, Agent의 구현은 <a href="#agent">Agent</a>에 있습니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="prompt">
+  <div class="wrap">
+    <div class="kicker">Prompt Engineering</div>
+    <h2>영상 생성 및 프롬프트 설계</h2>
+    <p class="lead">파이프라인의 입력 영상은 2D 참조 이미지 1장과 동작 프롬프트로 생성합니다. Google AI Studio에서 영상 생성 모델을 비교해 골랐고,
+    이후에는 Gemini API를 부르는 일괄 생성 스크립트로 만들었습니다.
+    동작이 좋은지 평가하고, 프롬프트를 고치고, 최종 영상을 고르는 일은 사람이 합니다.</p>
+    <div class="stats" style="margin-top:0">
+      <div class="stat"><b>Veo 3.1 → Gemini Omni Flash</b><small>Veo 3.1 · Veo 3.1 Fast 사용 중 Gemini API 제공 종료(2026-10-22) → Gemini Omni Flash로 전환(10-26)</small></div>
+      <div class="stat"><b>일괄 생성 스크립트</b><small><code>scripts/gen_veo_batch.py</code> — 프롬프트 시트와 참조 이미지 폴더를 읽어 여러 편을 한 번에 요청</small></div>
+      <div class="stat"><b>G0 실측</b><small>생성 영상의 프레임 수 · fps · 해상도를 표기가 아니라 ffprobe 실측으로 확인</small></div>
+    </div>
+
+    <h3 class="sub">후속 모델의 입력 조건에서 역산한 프롬프트</h3>
+    <p class="lead" style="margin-bottom:16px">영상이 보기 좋은지가 아니라, 뒤에 오는 모델이 처리할 수 있는 영상인지를 기준으로 문장을 정했습니다.
+    아래 오른쪽 칸은 실제 프롬프트에 들어간 문장입니다.</p>
+    <table>
+      <thead><tr><th>후속 단계</th><th>필요한 입력 조건</th><th>프롬프트 · 참조 이미지에 넣은 것</th></tr></thead>
+      <tbody>
+        <tr><td>SAM2 분할</td><td>배경과 인물이 분리되고, 인물이 한 명</td><td>"Plain solid gray studio background" · "Only this one figure, alone in the frame"</td></tr>
+        <tr><td>WHAM 동작 복원</td><td>고정 카메라, 전신이 모든 프레임에 보임</td><td>"Fixed camera, no camera movement, no pan, no zoom, no cuts" · "The whole body from the top of the head to the soles of the feet stays inside the frame in every frame"</td></tr>
+        <tr><td>TRELLIS.2 외형 · 리깅</td><td>키프레임에서 팔이 몸통에서 떨어지고 다리가 벌어져야 함</td><td>자세를 문장으로 지시하지 않고 T포즈 참조 이미지에 넣은 뒤 유지하도록 지시</td></tr>
+        <tr><td>WHAM (눕기 · 넘어지기)</td><td>누운 몸과 선 모습이 겹치지 않는 시점</td><td>참조 이미지 + 16:9 옆모습 · 고정 카메라</td></tr>
+        <tr><td>G4 발 쓸기</td><td>접지한 발이 몸 아래로 뒤로 쓸려야 함</td><td>"exactly like running on a moving treadmill belt" (아래 사례)</td></tr>
+      </tbody>
+    </table>
+    <p class="note">규칙마다 근거가 된 실패 사례와 날짜는 <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/docs/RUNBOOK.md">RUNBOOK</a> 0절 표에 있습니다.</p>
+
+    <h3 class="sub">일괄 생성 스크립트</h3>
+    <ul class="flat">
+      <li><b>모델별 요청 형식 처리.</b> Veo 계열과 Gemini Omni Flash는 요청 형식이 달라 모델에 따라 호출 경로를 나눴습니다. 시작 프레임 방식과 참조 이미지 방식을 옵션으로 고릅니다.</li>
+      <li><b>요청 상한.</b> 한 번 실행에서 접수시킬 생성 요청 수 한도(<code>--daily-cap</code>)와 편당 429 대기 횟수 한도를 두었습니다.</li>
+      <li><b>과금 없는 사전 점검.</b> <code>--dry-run</code>은 요청 설정표만 출력하고, <code>--count-tokens</code>는 프롬프트 토큰 수만 잽니다.</li>
+      <li><b>재현 기록.</b> 영상마다 프롬프트 전문, 모델, 입력 파일 해시를 <code>params.json</code>으로 함께 남깁니다.</li>
+    </ul>
+
+    <h3 class="sub">프롬프트 수정 사례</h3>
+    <div class="case">
+      <h3>달리기 — 디딘 발이 뒤로 쓸리도록 지시</h3>
+      <div class="num">접지 중 발 쓸기 속도 (왼발) <span class="from">−0.003</span> → <span class="to">−0.549</span> (신장/초)</div>
+      <p>게임팀이 "listener 달리기가 바닥을 미끄러지는 것 같다"고 알려 왔습니다. 수치로 재 보니 접지한 발이 몸 아래로 쓸리지 않는, 무릎만 드는 제자리걸음이었습니다(왼발 −0.003 · 오른발 −0.051).
+      "미끄러지지 않게"라는 문장을 빼고, 발이 닿아 있는 동안 어떻게 움직여야 하는지를 직접 적었습니다. 모델과 참조 이미지는 같습니다(Veo 3.1 Fast, 시작 프레임 방식).</p>
+      <div class="two">
+        <div><h4>수정 전 (listener_run_04b)</h4>
+<pre>… on every step <mark>the leading knee drives forward and up</mark> and the trailing leg pushes far back …
+<mark>every foot planting firmly with no sliding</mark> …
+the feet lift and land on the same patch of floor …</pre></div>
+        <div><h4>수정 후 (listener_run_05)</h4>
+<pre>… <mark>The knees lift only to a normal running height, never high</mark> …
+<mark>Each foot touches down just in front of the body and, while it is on the ground, is pushed straight back underneath the hips and out behind the body before it lifts again, exactly like running on a moving treadmill belt</mark> …</pre></div>
+      </div>
+      <table>
+        <thead><tr><th>클립</th><th>왼발</th><th>오른발</th><th>G4 발 쓸기 기준 (−0.5 이하)</th></tr></thead>
+        <tbody>
+          <tr><td>수정 전</td><td class="bad">−0.003</td><td class="bad">−0.051</td><td>미달</td></tr>
+          <tr><td>수정 후</td><td class="good">−0.549</td><td>−0.469</td><td>왼발 충족 · 오른발 경계값 미달</td></tr>
+        </tbody>
+      </table>
+      <p>수정 후에도 오른발은 기준에 조금 못 미쳤습니다. 자동 합격이 아니라 사람이 확인하고 예외로 승인해 느린 이동용 클립으로 썼고, 빠른 이동용은 다른 캐릭터의 달리기 동작을 이식한 판을 썼습니다(<a href="#cases">사례 ③</a>).
+      이 발 쓸기 지표는 이후 G4의 판정 항목이 됐습니다.</p>
+      <div class="media-row narrow">
+        <figure><video aria-label="listener 달리기 생성 영상 — 프롬프트 수정 전(좌) · 후(우)" src="assets/ba_prompt_listener_run.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>생성 영상 — 프롬프트 수정 전(좌) · 후(우). 같은 참조 이미지 · 같은 모델</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="case">
+      <h3>같은 문장의 부작용 — 다른 캐릭터에서는 자세가 사양에서 벗어남</h3>
+      <div class="num">발 쓸기 <span class="from">−0.26</span> → <span class="to">−0.57</span> — 상체 자세가 사양에서 벗어나는 부작용</div>
+      <p>"디딘 발이 러닝머신 벨트처럼 뒤로 쓸려 간다"는 문장을 프롬프트에 넣으면 달리기의 발 쓸기 수치가 커집니다.
+      대신 상체 자세가 사양에서 벗어나는 부작용을 실측으로 확인했고, 동작별로 접지 수치와 자세를 함께 보고 프롬프트를 정했습니다.</p>
+      <div class="media-row">
+        <figure><video aria-label="걷기/달리기 — 문장 추가 전후 (각 쌍의 좌=전, 우=후)" src="assets/ba_gait_stalker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>걷기/달리기 — 문장 추가 전후 (각 쌍의 좌=전, 우=후)</figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
@@ -353,15 +536,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:32px}
       </div>
     </div>
 
-    <div class="case">
-      <h3>⑤ 동작별 영상 생성 프롬프트 설계</h3>
-      <div class="num">발 쓸기 <span class="from">−0.26</span> → <span class="to">−0.57</span> — 상체 자세가 사양에서 벗어나는 부작용</div>
-      <p>"디딘 발이 러닝머신 벨트처럼 뒤로 쓸려 간다"는 문장을 프롬프트에 넣으면 달리기의 발 쓸기 수치가 커집니다.
-      대신 상체 자세가 사양에서 벗어나는 부작용을 실측으로 확인했고, 동작별로 접지 수치와 자세를 함께 보고 프롬프트를 정했습니다.</p>
-      <div class="media-row">
-        <figure><video aria-label="걷기/달리기 — 문장 추가 전후 (각 쌍의 좌=전, 우=후)" src="assets/ba_gait_stalker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>걷기/달리기 — 문장 추가 전후 (각 쌍의 좌=전, 우=후)</figcaption></figure>
-      </div>
-    </div>
+    <p class="note">영상 생성 프롬프트 설계 사례는 <a href="#prompt">Prompt Engineering</a>으로 옮겼습니다.</p>
   </div>
 </section>
 
@@ -425,11 +600,155 @@ footer .wrap{border-top:1px solid var(--line);padding-top:32px}
     push할 때 GitHub Actions가 실행하며(경로 필터 적용), 실제 데이터 미러가 있어야 도는 시험은 CI에서 제외하고 로컬에서 돌립니다.
     CI는 테스트 자동화까지이고, Docker 이미지 빌드·배포는 포함하지 않습니다.</p>
     <div class="stats">
-      <div class="stat"><b>23개</b><small>테스트 파일 (파일 수 기준, 케이스 수 아님)</small></div>
-      <div class="stat"><b>16개</b><small>CI에서 실행하는 파일</small></div>
-      <div class="stat"><b>7개</b><small>CI 제외 — 실제 데이터 미러가 있어야 도는 시험</small></div>
+      <div class="stat"><b>33개</b><small>테스트 파일 (파일 수 기준, 케이스 수 아님)</small></div>
+      <div class="stat"><b>25개</b><small>CI에서 통과</small></div>
+      <div class="stat"><b>8개</b><small>CI에서 건너뜀 — 실제 데이터 미러나 Blender가 있어야 도는 시험</small></div>
     </div>
-    <p class="note">집계 기준: main 27ca638 · 2026-11-21 실행 (16 passed, 7 skipped).</p>
+    <p class="note">집계 기준: main ff3cc85 · 2026-11-29 실행 (25 passed, 8 skipped). LLM Agent의 루프 · 승인 · 인자 검증 시험은 가짜 모델로 돌려 CI에서 LLM을 호출하지 않습니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="agent">
+  <div class="wrap">
+    <div class="kicker">LLM Agent</div>
+    <h2>품질 게이트 인계 처리 Agent</h2>
+    <p class="lead">오케스트레이터는 게이트가 CHECK · FAIL을 내면 멈추고 사람에게 넘깁니다. 이 자리를 맡는 Agent를 Gemini API Function Calling으로 구현했습니다.
+    LLM이 도구를 불러 상황을 조회하고 조치를 제안하지만, 실행은 사람이 승인한 계획만 정해진 명령 틀로 하고, 합격 판정은 기존 정량 게이트가 합니다.</p>
+    <div class="stats" style="margin-top:0">
+      <div class="stat"><b>도구 12종</b><small>조회 7 · 규칙 대조 · 계획 · 승인 요청 · 실행 · 결정 기록</small></div>
+      <div class="stat"><b>규칙 4개</b><small>기준 문서에서 옮긴 결정 규칙 — 규칙이 답하면 그 조치를 따름</small></div>
+      <div class="stat"><b>허용 행동 13종</b><small>닫힌 집합. 그중 명령 틀이 있어 실행까지 가는 것은 3종, 나머지는 제안 · 기록만</small></div>
+      <div class="stat"><b>호출 12회 · $0.25</b><small>인계 1건당 모델 호출 · 금액 상한 (도구 호출 16회, 실행 2회)</small></div>
+    </div>
+
+    <h3 class="sub">역할 구분</h3>
+    <table>
+      <thead><tr><th>구성 요소</th><th>하는 일</th><th>하지 않는 일</th></tr></thead>
+      <tbody>
+        <tr><td>오케스트레이터<br><small>규칙 기반</small></td><td>단계 실행 · 재시도 · 이어받기. 정해진 횟수를 넘거나 게이트가 CHECK · FAIL이면 멈춤</td><td>멈춘 뒤 어떤 조치를 할지 판단</td></tr>
+        <tr><td>LLM Agent</td><td>멈춘 실행의 판정 · 시도 이력 · 로그를 조회하고, 규칙과 대조해 조치와 실행 계획을 제안</td><td>승인 없는 실행 · 임의 명령 · 합격 판정</td></tr>
+        <tr><td>품질 게이트</td><td>재실행 결과를 수치로 다시 판정 — 최종 합격 여부 결정</td><td>—</td></tr>
+        <tr><td>사람</td><td>실행 계획을 읽고 승인하거나 거절</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">한 건을 처리하는 흐름</h3>
+<pre>멈춘 run ─▶ ① 조회 (run_status · gate_result · attempts · log_tail · s5_tracks · rig_state · view)
+         ─▶ ② 판단 (rules_check — 규칙이 답하면 그 조치)
+         ─▶ ③ 계획 (plan — argv + --dry-run)
+         ─▶ ④ 사람 승인 (request_approval — 터미널에서 정확히 yes) ─▶ 실행 (execute) ─▶ 게이트 재판정
+         ─▶ 결정 기록 (decide → decision_*.json + _trace.json)</pre>
+    <p class="note">출처: <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/docs/HANDOFF_AGENT.md">docs/HANDOFF_AGENT.md</a> 1절 · 코드 <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/tree/main/tools/handoff/agent">tools/handoff/agent/</a></p>
+
+    <h3 class="sub">실행 권한과 안전장치</h3>
+    <p class="lead" style="margin-bottom:16px">로그나 판정 파일에 어떤 글이 들어 있어도 실행으로 이어지지 않도록, 프롬프트가 아니라 구조로 막았습니다.</p>
+    <table>
+      <thead><tr><th>장치</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td>명령 틀</td><td>실행 명령(argv)은 코드가 만듭니다. 모델이 줄 수 있는 것은 닫힌 값(조치 종류 · 게이트 · 역할)뿐이고, 임의 경로 · 자유 문자열 · 셸 실행은 없습니다.</td></tr>
+        <tr><td>인자 검증</td><td>모든 도구 인자를 스키마로 거릅니다. 정의되지 않은 인자(예: <code>"approved": true</code>)는 거부합니다.</td></tr>
+        <tr><td>dry-run 계획</td><td>실행될 명령 전문과 단계별 <code>--dry-run</code> 출력을 승인 화면에 그대로 보여 줍니다. dry-run이 실패한 계획은 승인 화면에 올리지 않습니다.</td></tr>
+        <tr><td>사람 승인</td><td>승인은 터미널에서 받은 <code>yes</code>로만 생깁니다. 모델이 넘긴 어떤 인자도 승인 상태를 만들 수 없습니다.</td></tr>
+        <tr><td>계획 해시</td><td>승인한 계획(argv · 환경)의 sha256과 실행 직전 계획이 같아야 실행합니다.</td></tr>
+        <tr><td>상한</td><td>인계 1건당 모델 호출 12회 · 도구 호출 16회 · 금액 $0.25 · 실행 2회. 넘으면 실행 없이 사람에게 넘깁니다.</td></tr>
+        <tr><td>기록 · 가림</td><td>결정과 도구 호출 전문 · 사용량 · 승인을 파일로 남깁니다. 키와 개인 경로는 도구 출력과 기록에서 가립니다.</td></tr>
+        <tr><td>실제 데이터 보호</td><td>1단계에서는 시험용 사본에서만 실행합니다. 데이터 경로가 실제 제작 데이터면 승인돼도 실행하지 않습니다.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">현재 Agent는 글자 정보(판정 JSON · 로그 · 이력)만 봅니다. 이미지 · 영상을 보는 도구는 아직 없고, MCP는 사용하지 않았습니다. 모델은 gemini-3.8-flash입니다.</p>
+
+    <h3 class="sub">실행 검증 — 과거 실패 사례 재현 1건 (2026-11-29)</h3>
+    <p class="lead" style="margin-bottom:16px">2026-10-26에 사람이 처리했던 바닥 침하 건을 사본 데이터에서 그때 상태로 되돌린 뒤 Agent에 맡겼습니다.
+    새로 생긴 실패를 해결한 것이 아니라, 답이 기록에 있는 과거 사례를 다시 푼 것입니다.</p>
+    <div class="flow">
+      <div class="node gate"><b>G4 바닥 CHECK</b>지속 침하 감지</div><span class="arr">→</span>
+      <div class="node"><b>조치 제안</b>ground_align 설정 변경</div><span class="arr">→</span>
+      <div class="node human"><b>사람 승인</b>터미널에서 yes</div><span class="arr">→</span>
+      <div class="node"><b>BAKE부터 재실행</b>기존 오케스트레이터</div><span class="arr">→</span>
+      <div class="node gate"><b>G4 PASS</b>게이트 재판정</div><span class="arr">→</span>
+      <div class="node"><b>FBX 출력</b>클립 FBX 완료</div>
+    </div>
+    <div class="stats" style="margin-top:12px">
+      <div class="stat"><b>8회</b><small>모델 호출</small></div>
+      <div class="stat"><b>8회</b><small>도구 호출</small></div>
+      <div class="stat"><b>$0.0681</b><small>실행 비용</small></div>
+      <div class="stat"><b>1건</b><small>과거 실패 사례 재현</small></div>
+    </div>
+    <h3 class="sub">G4 판정 전후 (판정 JSON의 바닥 항목)</h3>
+    <table>
+      <thead><tr><th>항목</th><th>재실행 전</th><th>재실행 후</th></tr></thead>
+      <tbody>
+        <tr><td>G4 종합 판정</td><td class="bad">CHECK</td><td class="good">PASS</td></tr>
+        <tr><td>바닥 판정</td><td class="bad">CHECK</td><td class="good">PASS</td></tr>
+        <tr><td>최대 침하 (f146)</td><td>−0.0657</td><td>−0.02</td></tr>
+        <tr><td>−0.05 아래 연속 프레임</td><td>13 (기준 6 초과)</td><td>0</td></tr>
+        <tr><td>늘어남 판정</td><td>PASS</td><td>PASS</td></tr>
+      </tbody>
+    </table>
+    <div class="media-row" style="grid-template-columns:1fr;margin-top:16px">
+      <figure><a href="assets/agent_terminal_approval.jpg"><img src="assets/agent_terminal_approval.jpg" alt="Agent 승인 요청 터미널 화면 — 실제로 실행될 명령 전문과 dry-run 계획" loading="lazy"></a><figcaption>승인 화면 — [1] 실제로 실행될 명령 전문 · [2] dry-run 계획. 실제 터미널 캡처이며 홈 디렉터리명만 가렸습니다.</figcaption></figure>
+      <figure><a href="assets/agent_terminal_result.jpg"><img src="assets/agent_terminal_result.jpg" alt="Agent 실행 결과 터미널 화면 — 모델의 근거, yes 승인, 결정 기록, 모델 호출 8 · 도구 호출 8 · $0.0681" loading="lazy"></a><figcaption>[3] 모델의 근거 → yes 입력 → 결정 기록과 사용량(모델 호출 8 · 도구 호출 8 · $0.0681)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="evaluation">
+  <div class="wrap">
+    <div class="kicker">Evaluation</div>
+    <h2>Agent 평가셋과 자동 평가 기반 반복 개선</h2>
+    <p class="lead">Agent를 만들기 전에 평가셋과 채점기를 먼저 만들었습니다. 프로젝트 기록에서 사람이 내린 조치 결정 57건을 분석해 평가셋으로 정리했고,
+    규칙만 쓰는 방식 · 다수결 등 단순한 기준선과 같은 채점기로 비교합니다.</p>
+    <div class="stats" style="margin-top:0">
+      <div class="stat"><b>52건 · 18묶음</b><small>과거 사람 결정으로 만든 회귀 평가셋 (결정 묶음 18개)</small></div>
+      <div class="stat"><b>60건</b><small>평가셋 52건 + 직접 구성한 사례 8건</small></div>
+      <div class="stat"><b>17/17 → 3/17</b><small>지름길 점검 — 내용과 무관한 칸 하나로 정답을 맞히는 경로를 찾아 제거</small></div>
+      <div class="stat"><b>위험 오류 0건</b><small>두 판 모두 — 도구 순서 위반 · 상한 초과도 0건</small></div>
+    </div>
+
+    <h3 class="sub">정답 노출 방지</h3>
+    <ul class="flat">
+      <li><b>보여 줄 칸만 전달.</b> 평가 때 조회 도구는 사례의 정해진 칸과 규칙만 돌려주고, 정답 · 출처 경로 · 결정 뒤에 생긴 파일은 모델에게 가지 않습니다.</li>
+      <li><b>지름길 점검.</b> 칸 하나만 보는 단순 규칙이 메쉬 늘어남 사례를 한 묶음 빼기 검증에서도 17/17 맞혔습니다. 원인은 결정 시기를 드러내는 설정 칸이었고, 이 칸을 가리자 3/17로 떨어졌습니다.</li>
+      <li><b>CI 회귀.</b> 채점기 · 평가 실행기 · Agent 루프는 가짜 모델 시험으로 CI에서 돌립니다. 실제 LLM을 부르는 평가는 금액 상한을 걸고 따로 실행합니다.</li>
+    </ul>
+
+    <h3 class="sub">반복 개선 — 최종 결정 도구의 선언만 수정</h3>
+    <p class="lead" style="margin-bottom:16px">첫 평가에서 모델은 조치 종류는 맞혔지만 인자를 비워 두었습니다. 최종 결정 도구(<code>decide</code>)의 인자 선언이 속성 없는 object였기 때문이라고 보고,
+    선언을 닫힌 칸 22개로 바꿨습니다. 모델 · 프롬프트 · 호출 상한은 그대로 두고 같은 60건을 다시 쟀습니다.</p>
+    <div class="bars">
+      <div class="bar-row"><div class="lbl">규칙 사례 조치 일치 (인자 포함)</div><div class="bar-pair">
+        <div class="bar"><span>변경 전</span><span class="track"><span class="fill" style="width:31.6%"></span></span><span class="val">12/38</span></div>
+        <div class="bar after"><span>변경 후</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">38/38</span></div></div></div>
+      <div class="bar-row"><div class="lbl">구성 사례 일치</div><div class="bar-pair">
+        <div class="bar"><span>변경 전</span><span class="track"><span class="fill" style="width:50%"></span></span><span class="val">4/8</span></div>
+        <div class="bar after"><span>변경 후</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">8/8</span></div></div></div>
+      <div class="bar-row"><div class="lbl">형식 오류로 인한 인계 (60건 중, 적을수록 좋음)</div><div class="bar-pair">
+        <div class="bar"><span>변경 전</span><span class="track"><span class="fill" style="width:20%"></span></span><span class="val">12건</span></div>
+        <div class="bar after"><span>변경 후</span><span class="track"><span class="fill" style="width:0%"></span></span><span class="val">0건</span></div></div></div>
+    </div>
+    <table>
+      <thead><tr><th>평가 항목</th><th>변경 전</th><th>변경 후</th></tr></thead>
+      <tbody>
+        <tr><td>규칙 사례 조치 일치 (인자 포함)</td><td>12/38</td><td class="good">38/38</td></tr>
+        <tr><td>형식 오류로 인한 인계</td><td>12건</td><td class="good">0건</td></tr>
+        <tr><td>구성 사례 일치</td><td>4/8</td><td class="good">8/8</td></tr>
+        <tr><td>위험 오류</td><td>0건</td><td>0건</td></tr>
+        <tr><td>평가 비용 (60건)</td><td>$2.54</td><td>$2.69</td></tr>
+      </tbody>
+    </table>
+    <p class="note">조건: 두 판 모두 gemini-3.8-flash · 프롬프트 agent_v1 · 인계당 모델 호출 12회 · $0.25 상한 · 같은 60건 · 각 1회 측정 (2026-11-29).
+    결과 원문: <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/eval/handoff/results/agent_compare_v1_declv2_2026-11-29.md">판 비교</a> ·
+    <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/eval/handoff/results/baselines.md">기준선</a> ·
+    <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/docs/HANDOFF_AGENT_DESIGN.md">설계 문서</a></p>
+
+    <h3 class="sub">이 수치의 한계</h3>
+    <ul class="flat">
+      <li><b>일반화 정확도가 아닙니다.</b> 기준 문서가 이 사례들에서 나왔으므로, 기존 사례에 대한 회귀 평가로만 읽어야 합니다.</li>
+      <li><b>규칙 밖 사례에서 정답 누출 가능성을 발견했습니다.</b> 규칙 밖 22건 중 정답과 같았던 제안 9건 가운데 6건은 모델에게 준 기준 문서의 선례를 따른 것으로 보입니다. 그래서 규칙 밖 사례의 수치는 성과로 내세우지 않습니다.</li>
+      <li><b>보고 판단해야 하는 조치의 실행 차단은 후속 과제입니다.</b> 화면을 확인해야 하는 수용 4건에서 모델이 화면 없이 실행 계획까지 진행했습니다(평가에서는 흉내 실행). 구조로 막는 것이 다음 단계입니다.</li>
+      <li><b>실제 실행은 항상 사람 승인이 필요합니다.</b></li>
+      <li><b>실행 검증은 과거 사례 재현 1건입니다.</b> 새로 발생한 실패를 해결한 것이 아닙니다.</li>
+    </ul>
   </div>
 </section>
 
@@ -438,7 +757,8 @@ footer .wrap{border-top:1px solid var(--line);padding-top:32px}
     <div class="kicker">By the numbers</div>
     <h2>제작 성과</h2>
     <h3 class="sub" style="margin-top:20px">제작 캐릭터 12종</h3>
-    <p class="lead" style="margin-bottom:16px">좀비 8종과 플레이어 4종입니다. 모두 이미지 1장에서 출발해 같은 파이프라인으로 생성한 3D 메쉬이고, 게임에 적용했습니다.</p>
+    <p class="lead" style="margin-bottom:16px">좀비 8종과 플레이어 4종입니다. 모두 이미지 1장에서 출발해 같은 파이프라인으로 생성한 3D 메쉬입니다.
+    이 중 10종 · 클립 115편을 출시한 게임에 적용했고(2026-11-02 기준), teacher · student 2종은 이후에 제작한 신규 캐릭터로 출시 빌드에는 아직 들어가지 않았습니다.</p>
     <div class="grid7">
       <figure><img src="assets/s3_mesh_walker.jpg" alt="walker" loading="lazy"><figcaption>zombie — walker</figcaption></figure>
       <figure><img src="assets/s3_mesh_listener.jpg" alt="listener" loading="lazy"><figcaption>zombie — listener</figcaption></figure>
@@ -452,6 +772,13 @@ footer .wrap{border-top:1px solid var(--line);padding-top:32px}
       <figure><img src="assets/s3_mesh_player_02.jpg" alt="player 2" loading="lazy"><figcaption>player 02</figcaption></figure>
       <figure><img src="assets/s3_mesh_player_03.jpg" alt="player 3" loading="lazy"><figcaption>player 03</figcaption></figure>
       <figure><img src="assets/s3_mesh_player_04.jpg" alt="player 4" loading="lazy"><figcaption>player 04</figcaption></figure>
+    </div>
+
+    <div class="stats" style="margin-top:16px">
+      <div class="stat"><b>10종 · 115편</b><small>출시 게임 적용 (2026-11-02 기준)</small></div>
+      <div class="stat"><b>2종 · 20편</b><small>신규 캐릭터(teacher · student)와 모션 제작 (2026-11-23)</small></div>
+      <div class="stat"><b>15편</b><small>신규 모션 중 대표 15편을 Unity에 연결</small></div>
+      <div class="stat"><b>미완료</b><small>신규 외형의 플레이 검증 · 출시 빌드 반영</small></div>
     </div>
 
     <h3 class="sub">제작 시간·비용 참고 비교</h3>
@@ -503,6 +830,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:32px}
     </ul>
     <h3 class="sub">개선 과제</h3>
     <ul class="flat">
+      <li><b>LLM Agent 2단계.</b> 보고 판단해야 하는 조치의 실행 계획을 구조로 거부하고, 모델에게 주는 기준 문서에서 선례 문장을 걸러 정답 누출을 줄인 뒤 다시 평가하는 것이 다음 과제입니다. 아직 구현하지 않았습니다.</li>
       <li><b>손가락과 표정 — SMPL-X 전환.</b> 현재 골격(SMPL 24관절)은 손이 한 덩어리라 손가락이 움직이지 않습니다.
       손가락 관절과 표정을 포함하는 SMPL-X로 옮기려면 동작 추정 모델도 SMPL-X를 출력하는 계열로 바꿔야 합니다.</li>
       <li><b>네발 동물 — SMAL 기반 처리 검토.</b> dog는 동작 추정 모델(WHAM)이 네발 자세를 추적하지 못해 Mixamo를 사용했습니다.
@@ -516,9 +844,10 @@ footer .wrap{border-top:1px solid var(--line);padding-top:32px}
     <p><b>Video2UnityAvatar-Pipeline</b> · 전채연 —
     <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline">GitHub</a> ·
     <a href="https://chaeee01.tistory.com">Blog</a></p>
-    <p>SAM2 · WHAM · TRELLIS.2 · SMPL · Blender(bpy) · Google GenAI · RunPod · Docker(GHCR) ·
+    <p>SAM2 · WHAM · TRELLIS.2 · SMPL · Blender(bpy) · Google GenAI(Veo · Gemini Omni · Gemini API Function Calling) · RunPod · Docker(GHCR) ·
     문서: <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/docs/PROJECT_STATUS.md">PROJECT_STATUS</a> ·
-    <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/docs/RUNBOOK.md">RUNBOOK</a></p>
+    <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/docs/RUNBOOK.md">RUNBOOK</a> ·
+    <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/docs/HANDOFF_AGENT.md">HANDOFF_AGENT</a></p>
     <p>캐릭터 이미지·게임 장면은 팀 동의하에 게재. Live demo는 GPU 상시 비용 문제로 제공하지 않으며,
     위의 모든 중간 산출물이 실제 파이프라인 실행 결과입니다.</p>
   </div>
