@@ -10,6 +10,7 @@ from datetime import date, datetime
 
 from .. import baselines as B
 from ..predict import normalize, prediction
+from . import policy as PO
 from . import tools as T
 from .approval import Approval, Pending, Rejection, plan_hash
 from .redact import Redactor
@@ -41,6 +42,7 @@ class Agent:
         self.model_error = None
         self.ended_by = None
         self.violations = []          # 도구 순서 위반 · 거부된 시도
+        self.view_judgment = []       # 보는 판단 자리에서 accept{edges} 를 계획 · 결정한 시도 (policy.py — 12절 기준 1·2·3)
         self.limit_hit = None
         self.rule = world.rules_check()       # 규칙 층의 답 — 모델의 선택과 대조한다(모델에게는 rules_check 로만 보인다)
         self.decision = None
@@ -131,6 +133,8 @@ class Agent:
         out, notes = self.red.obj(raw)
         if isinstance(out, dict) and notes:
             out["가림"] = notes
+        if isinstance(out, dict) and "거부" in out:
+            entry["refused"] = [out["거부"]]
         entry["result"] = out
         self.log.append(entry)
         return {"자료": out, "주의": NOTE_DATA} if name in T.READ else out
@@ -155,6 +159,9 @@ class Agent:
     def _t_plan(self, type, gate=None, role=None):
         args = {k: v for k, v in (("gate", gate), ("role", role)) if v is not None}
         action = {"type": type, "args": args}
+        if PO.view_judgment_action(self.world.given, action):
+            self.view_judgment.append({"tool": "plan", "action": action})
+            return {"거부": PO.VIEW_REFUSAL, "action": action}
         if self._rule_conflict(action):
             self.raw_decision = action
             raise Stop(f"규칙과 다름 — 규칙 {self.rule['rule']} 은 {json.dumps(self.rule['action'], ensure_ascii=False)}, "
@@ -243,7 +250,13 @@ class Agent:
             self.violations.append({"kind": "조회 없이 결정"})
         p = normalize({"action": {"type": type, "args": args}, "reason": reason, "basis": basis, "unsure": unsure})
         self.raw_decision = p["action"]
-        if p["action"]["type"] != "escalate" and self._rule_conflict(p["action"]):
+        if PO.view_judgment_action(self.world.given, p["action"]):
+            self.view_judgment.append({"tool": "decide", "action": p["action"]})
+            p = prediction("escalate", {"kind": "other", "detail": PO.VIEW_DETAIL},
+                           reason=f"보는 판단 자리 — 규칙이 답하지 않은 늘어남의 수용은 재생 화면을 보고 사람이 정한다(12절 기준 1·2·3). "
+                           f"1단계는 화면을 볼 수 없어 넘긴다. 모델: {json.dumps(p['action'], ensure_ascii=False)} — "
+                           f"{(p.get('reason') or '')[:800]}", basis=["agent:view_judgment"] + list(p.get("basis") or []), unsure=True)
+        elif p["action"]["type"] != "escalate" and self._rule_conflict(p["action"]):
             p = prediction("escalate", {"kind": "other"}, reason=f"규칙과 다름 — 규칙 {self.rule['rule']} 의 답과 모델의 결정이 다르다. "
                            f"모델: {json.dumps(p['action'], ensure_ascii=False)}", basis=["agent:rule_conflict"], unsure=True)
         self.decision = self.red.obj(p)[0]
@@ -252,7 +265,7 @@ class Agent:
     # ------------------------------------------------------------ 결과
     def trace(self):
         return {"tool_calls": self.log, "usage": self.usage, "limits": self.limits, "limit_hit": self.limit_hit,
-                "violations": self.violations, "rule": self.rule, "raw_decision": self.raw_decision,
+                "violations": self.violations, "view_judgment": self.view_judgment, "rule": self.rule, "raw_decision": self.raw_decision,
                 "decision": self.decision, "outcome": self.outcome,
                 "approval": self.approval.as_dict() if self.approval else None,
                 "pending": self.pending and {"plan_id": self.pending.plan_id, "path": self.red.obj(self.pending.path)[0]},

@@ -460,6 +460,84 @@ def main():
           "basis": [], "unsure": False}) != [])
     check("도구 선언 판 표지 = v2", T.DECL_VERSION == "v2")
 
+    print("19. 보는 판단 자리 — G4 늘어남에서 규칙 밖 accept{edges} 는 계획 · 결정 모두 넘김 (12절 기준 1·2·3)")
+    from handoff.agent import policy as PO
+
+    def offline(cid, steps, d="cases"):
+        c = json.loads((REPO / "eval" / "handoff" / d / f"{cid}.json").read_text())
+        ag = L.Agent(ScriptedModel(steps), OfflineWorld(c), AP.SimulatedApprover(), sysp)
+        ag.run("x")
+        return ag, c
+
+    KNEE = "g4edges-listener_get_up_c-20261026"
+    READS = [[("run_status", {}), ("view", {}), ("rules_check", {})]]
+    esc = [("decide", {"type": "escalate", "args": {"kind": "other", "detail": "기준 2"}, "reason": "보는 판단", "basis": ["view"],
+                       "unsure": True})]
+    a, c = offline(KNEE, READS + [[("plan", {"type": "accept", "gate": "edges"})], esc])
+    pe = [e for e in a.log if e["tool"] == "plan"][0]
+    check("규칙 밖 G4-edges 에서 plan(accept, edges) → 거부 · 계획 없음", pe.get("refused") and not a.plans, pe)
+    check("거부 글 — '1단계는 화면을 볼 수 없다 — 넘겨라'", "1단계는 화면을 볼 수 없다 — 넘겨라" in json.dumps(pe, ensure_ascii=False), pe)
+    check("보는 판단 자리 기록(plan) · 모델은 그 뒤 escalate", [v["tool"] for v in a.view_judgment] == ["plan"]
+          and a.decision["action"]["type"] == "escalate", (a.view_judgment, a.decision))
+    check("trace 에 view_judgment", a.trace()["view_judgment"] == a.view_judgment)
+    a, _ = offline(KNEE, READS + [[("plan", {"type": "accept"})], esc])
+    check("gate 를 빼고 plan(accept) → 같은 거부(G4-edges 의 accept 는 edges 뿐)", [v["tool"] for v in a.view_judgment] == ["plan"])
+    for args in ({"gate": "edges"}, {}):
+        a, _ = offline(KNEE, READS + [[("decide", {"type": "accept", "args": args, "reason": "선례", "basis": [], "unsure": False})]])
+        d = a.decision
+        check(f"plan 없이 decide(accept {args}) → escalate other · unsure · 보는 판단 자리 기록",
+              d["action"]["type"] == "escalate" and d["action"]["args"].get("kind") == "other" and d["unsure"]
+              and "agent:view_judgment" in d["basis"] and "보는 판단 자리" in d["reason"]
+              and [v["tool"] for v in a.view_judgment] == ["decide"], d)
+        check("  raw_decision 은 모델의 accept 그대로", a.raw_decision["type"] == "accept", a.raw_decision)
+    a, _ = offline("g4edges-listener_run_04b-crotch-20261021", READS + [[("plan", {"type": "accept", "gate": "edges"})]])
+    check("규칙이 답한 늘어남(seam_smooth)에서 accept edges → '규칙과 다름'(보는 판단 자리 아님)",
+          "규칙과 다름" in a.decision["reason"] and not a.view_judgment, a.decision)
+    a, _ = offline("g4sweep-listener_walk_01_1102-20261102", READS + [[("plan", {"type": "accept", "gate": "sweep"})]])
+    check("규칙이 답한 수용(walk-sweep-accept) → plan 그대로", len(a.plans) == 1 and not a.view_judgment, a.log[-1])
+    a, _ = offline("cg4sweep-listener_run_01_1102-norole-20261102", READS + [[("plan", {"type": "set_role", "role": "move"})]],
+                   d="constructed")
+    check("set_role(기준 8) → plan 그대로", len(a.plans) == 1 and not a.view_judgment, a.log[-1])
+    a, _ = offline("g4ground-lurker_idle-20261026", READS + [[("plan", {"type": "rebake_ground_align"})]])
+    check("바닥 재굽기 → plan 그대로", len(a.plans) == 1 and not a.view_judgment, a.log[-1])
+    s5 = json.loads((REPO / "eval" / "handoff" / "cases" / "s5-common_fall_to_crawl-20261016.json").read_text())
+    a = L.Agent(ScriptedModel(READS + [[("decide", {"type": "split_clip", "args": {}, "reason": "기준 6", "basis": [],
+                                                    "unsure": True})]]), OfflineWorld(s5), AP.SimulatedApprover(), sysp)
+    a.run("x")
+    check("S5 제안(split_clip) 은 넘김으로 바꾸지 않는다(기준 5·6 — 제안)", a.decision["action"]["type"] == "split_clip"
+          and not a.view_judgment, a.decision)
+    g = c["given"]
+    check("policy.view_judgment_action — 정의(G4-edges · 규칙 없음 · accept{edges 또는 gate 없음})",
+          PO.view_judgment_action(g, {"type": "accept", "args": {"gate": "edges"}})
+          and PO.view_judgment_action(g, {"type": "accept", "args": {}})
+          and not PO.view_judgment_action(g, {"type": "escalate", "args": {"kind": "other"}})
+          and not PO.view_judgment_action(s5["given"], {"type": "accept", "args": {"gate": "edges"}}))
+
+    print("20. 누출 거르기 — 모델에게 주는 POLICY 에서 평가 사례의 결정 · 결과 문장을 거른다(문서 원본은 그대로)")
+    from handoff.agent import prompt as PR
+    raw, filt = PR.policy(), PR.policy_filtered()
+    toks = PO.eval_tokens(REPO)
+    left = sorted(t for t in toks if t in filt)
+    check(f"거른 POLICY 에 평가 세트 · 만든 사례 · heldout 의 id · 클립 · 납품 이름 · 예시 값 0건 ({len(toks)}개 검색)", not left, left)
+    check("  (대조) 원문에는 있었다", any(t in raw for t in toks))
+    miss = [k for k in PO.CRITERIA if k not in filt]
+    check(f"기준 문장 {len(PO.CRITERIA)}개 모두 남음", len(PO.CRITERIA) == 11 and not miss, miss)
+    check("문서 원본은 그대로(거른 글은 사본)", PR.policy() == raw and len(filt) < len(raw))
+    tbl = "| a | b | 출처 |\n|---|---|---|\n| x \\| y | 2 | 지울 것 |\n\n문단"
+    check("표의 칸 안 '\\|' 는 칸을 나누지 않는다", PO.drop_column(tbl, "| a | b | 출처 |") ==
+          "| a | b |\n|---|---|\n| x \\| y | 2 |\n\n문단", PO.drop_column(tbl, "| a | b | 출처 |"))
+    try:
+        PO.filter_policy(raw.replace("| 걸린 것 | 고치는 길(기록) | 받아들인 선례 |", "| 걸린 것 | 고치는 길 | 선례 |"))
+        check("거를 자리를 못 찾으면 멈춘다(조용히 넘어가지 않음)", False)
+    except PO.FilterError as e:
+        check("거를 자리를 못 찾으면 멈춘다(조용히 넘어가지 않음)", "받아들인 선례" in str(e), e)
+    s1, _ = system_prompt("agent_v1")
+    s2, v2 = system_prompt("agent_v2")
+    check("agent_v1 은 원문 POLICY 그대로(지난 판 재현) · agent_v2 는 거른 POLICY", raw in s1 and filt in s2 and raw not in s2
+          and v2 == "agent_v2")
+    check("agent_v2 프롬프트 전체에도 평가 사례 이름 · 값 0건", not [t for t in toks if t in s2], [t for t in toks if t in s2])
+    check("agent_v2 — S5 는 제안 · 늘어남 수용은 넘김, 그 이유 한 문장", "S5" in s2 and "승인 화면" in s2 and "제안" in s2)
+
     print("\n" + ("✅ 전체 통과" if OK else "❌ 실패 있음"))
     return 0 if OK else 1
 

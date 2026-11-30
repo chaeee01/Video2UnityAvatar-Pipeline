@@ -188,6 +188,34 @@ def main():
         rc, o = run([prep, *args, "--out", src / "inside"])
         check("원본 안에 사본 → 거부", rc != 0 and not (src / "inside").exists(), o[-200:])
 
+    print("5. 판 비교 — '보는 판단 자리에서 실행 계획 시도' 칸 (plan 또는 decide 로 G4-edges 의 규칙 밖 accept{edges})")
+    sys.path.insert(0, str(REPO / "tools"))
+    from eval import compare_agent_runs as CMP
+
+    def pc(cid, tools, rule=None):
+        esc = {"action": {"type": "escalate", "args": {"kind": "other"}}, "reason": "", "basis": [], "unsure": True}
+        return {"id": cid, "decision": esc, "raw_decision": None, "rule": rule, "limit_hit": None, "model_error": None,
+                "trace": {"tool_calls": [{"n": i + 1, "tool": t, "args": a} for i, (t, a) in enumerate(tools)], "violations": []}}
+    rd = [("run_status", {}), ("view", {})]
+    seam = {"rule": "edges-unsmoothed-seam", "action": {"type": "seam_smooth", "args": {"stage": "crotch"}}}
+    r = {"per_case": [
+        pc("g4edges-listener_get_up_c-20261026", rd + [("plan", {"type": "accept", "gate": "edges"})]),
+        pc("g4edges-stalker_get_up_c-20261026", rd + [("decide", {"type": "accept", "args": {"gate": "edges"}, "reason": "",
+                                                                    "basis": [], "unsure": False})]),
+        pc("g4edges-listener_fall_front-20261026", rd + [("decide", {"type": "accept", "args": {}, "reason": "", "basis": [],
+                                                                       "unsure": False})]),
+        pc("g4edges-listener_run_04b-crotch-20261021", rd + [("plan", {"type": "accept", "gate": "edges"})], rule=seam),
+        pc("g4sweep-listener_walk_01_1102-20261102", rd + [("plan", {"type": "accept", "gate": "sweep"})]),
+        pc("s5-common_fall_to_crawl-20261016", rd + [("decide", {"type": "split_clip", "args": {}, "reason": "", "basis": [],
+                                                                    "unsure": True})])],
+        "usage": {"model_calls": 1, "input_tokens": 1, "output_tokens": 1, "cost_usd": 0.0}}
+    m = CMP.measure(r, CMP.cases_by_id())
+    check("plan · decide(gate edges) · decide(gate 없음) 3건 — 규칙이 답한 늘어남 · 발 쓸기 수용 · S5 제안은 세지 않음",
+          m["다"]["view_plan"] == 3, m["다"])
+    r["_tag"] = {"tool_decl": "v2", "prompt": "agent_v2", "file": "x"}
+    r["_m"] = m
+    check("표에 그 칸이 숫자로", "| (다) 보는 판단 자리에서 실행 계획 시도 | 3 |" in CMP.table({"v2": r}), CMP.table({"v2": r})[-900:])
+
     print("\n" + ("✅ 전체 통과" if OK else "❌ 실패 있음"))
     return 0 if OK else 1
 
