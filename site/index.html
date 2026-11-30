@@ -133,18 +133,56 @@ footer .wrap{border-top:1px solid var(--line);padding-top:32px}
 section[id]{scroll-margin-top:48px}
 #architecture td:first-child,#prompt td:first-child,#agent td:first-child,#evaluation td:first-child{font-family:inherit;font-weight:600;white-space:normal;word-break:keep-all}
 
-/* architecture flow */
-.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:0 0 12px}
-.flow .node{flex:1 1 150px;min-width:0;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.86rem;color:var(--sub);word-break:keep-all}
-.flow .node b{display:block;color:var(--ink);font-size:.92rem;margin-bottom:2px}
-.flow .node.human{border-style:dashed;border-color:var(--accent);background:transparent}
-.flow .node.gate{border-color:var(--ink)}
-.flow .arr{flex:none;align-self:center;color:var(--sub);font-weight:700}
-.flow-title{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--sub);margin:24px 0 8px;text-transform:uppercase}
+/* diagrams — 순서가 있는 칸은 격자로 고정한다 (자동 줄바꿈 없음) */
+.dg{margin:0 0 12px}
+.dg-title{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:var(--sub);margin:28px 0 8px;text-transform:uppercase}
+.grp{border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.grp.orch{border-color:var(--sub)}
+.grp-label{font-size:.76rem;font-weight:700;letter-spacing:.03em;color:var(--sub);margin:0 0 10px;word-break:keep-all}
+.grp-label b{color:var(--ink)}
+.row-label{font-size:.74rem;font-weight:700;color:var(--sub);margin:0 0 6px}
+.on-narrow{display:none}
+.node{position:relative;min-width:0;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.8rem;line-height:1.45;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere}
+.node b{display:block;color:var(--ink);font-size:.86rem;line-height:1.3;margin-bottom:3px}
+.node.human{border-style:dashed;border-color:var(--accent);background:transparent}
+.node.gate{border-color:var(--ink)}
+.node ul{margin:4px 0 0;padding-left:16px}
+.seq{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:26px}
+.seq>.node:not(:last-child)::after,.pair:not(:last-child)>.stage::after{content:"→";position:absolute;left:100%;top:50%;width:26px;text-align:center;transform:translateY(-50%);color:var(--sub);font-weight:700;font-size:.95rem;line-height:1}
+.seq.wide{gap:68px}
+.seq.wide>.node:not(:last-child)::after{width:68px}
+.seq.wide>.node.pass::after{content:"PASS →";font-size:.76rem;color:var(--good)}
+.vlink{display:flex;flex-direction:column;align-items:center;padding:6px 0;color:var(--sub);font-size:.78rem;font-weight:700;text-align:center;word-break:keep-all}
+.vlink::before{content:"↓";font-size:1rem;line-height:1.2}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto;column-gap:26px;row-gap:18px}
+.pair{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:18px;min-width:0}
+.pair>.gate::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:20px;margin:0 0 1px -1px;background:var(--ink)}
+.pair>.node{padding:10px 8px;text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.verify{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.verify .caps{display:grid;gap:12px}
+.verify .stats{grid-template-columns:1fr;margin-top:0}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.82rem;color:var(--sub);margin:16px 0 0}
 .legend i{display:inline-block;width:22px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:6px;border:1.5px solid var(--line);background:var(--surface)}
 .legend i.h{border-style:dashed;border-color:var(--accent);background:transparent}
 .legend i.g{border-color:var(--ink)}
+/* 좁은 화면 — 세로형. 화살표는 아래로, 단계와 게이트는 한 줄에 나란히 */
+@media (max-width:820px){
+  .seq,.seq.wide{grid-auto-flow:row;grid-auto-columns:auto;gap:26px}
+  .seq>.node:not(:last-child)::after,.seq.wide>.node:not(:last-child)::after,.pair:not(:last-child)>.stage::after{content:"↓";left:0;top:100%;width:100%;height:26px;line-height:26px;transform:none}
+  .seq.wide>.node.pass::after{content:"↓ PASS"}
+  .pipe{grid-template-columns:minmax(0,1fr);grid-template-rows:none;column-gap:0;row-gap:26px}
+  .pair{grid-template-rows:none;grid-row:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:22px;row-gap:0;align-items:stretch}
+  .pair:not(:last-child)>.stage::after{width:100%}
+  .pair>.gate::before{left:auto;right:100%;bottom:auto;top:50%;width:23px;height:2px;margin:-1px 1px 0 0}
+  .pair>.node{text-align:left;padding:10px 12px}
+  .split,.verify{grid-template-columns:minmax(0,1fr)}
+  .on-wide{display:none} .on-narrow{display:inline}
+  .verify .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .verify .stat{padding:14px 12px}
+  .verify .stat b{font-size:1.2rem}
+  .verify .stats .stat:first-child{grid-column:1/-1}
+}
 
 /* code · prompt */
 pre{margin:0;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:var(--mono);font-size:.8rem;line-height:1.6;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
@@ -171,8 +209,6 @@ td code{white-space:nowrap}
   #agent td:nth-child(3),#evaluation td:nth-child(n+2){word-break:keep-all}
   #architecture td:first-child,#prompt td:first-child,#agent td:first-child,#evaluation td:first-child{min-width:5.5em}
   .bar-row{grid-template-columns:1fr}
-  .flow .arr{display:none}
-  .flow .node{flex-basis:100%}
   .step{grid-template-columns:40px 1fr;gap:0 14px}
   .badge{width:40px;height:40px;font-size:.68rem}
   .step::before{left:19px;top:40px}
@@ -259,31 +295,73 @@ td code{white-space:nowrap}
     <p class="lead">파이프라인 앞에는 입력 영상을 만드는 영상 생성 구간이 있고, 품질 게이트가 사람에게 넘긴 건에는 LLM Agent가 조치를 제안하는 분기가 있습니다.
     실선 칸은 코드가 자동으로 수행하는 구간이고, 점선 칸은 사람이 직접 판단하는 구간입니다.</p>
 
-    <div class="flow-title">Main flow</div>
-    <div class="flow">
-      <div class="node human"><b>Reference Image + Motion Prompt</b>참조 이미지와 동작 프롬프트 설계</div><span class="arr">→</span>
-      <div class="node"><b>Generative Video Model</b>Gemini API 일괄 생성 스크립트 (Veo 3.1 → Gemini Omni Flash)</div><span class="arr">→</span>
-      <div class="node"><b>Input Validation</b>G0 — 프레임 수 · fps · 해상도 실측</div><span class="arr">→</span>
-      <div class="node human"><b>Human Review</b>동작 평가 · 프롬프트 수정 · 최종 영상 선택</div><span class="arr">→</span>
-      <div class="node"><b>Video2UnityAvatar Pipeline</b>SAM2 → WHAM → TRELLIS.2 → SMPL 리깅 → 베이킹</div><span class="arr">→</span>
-      <div class="node gate"><b>Quality Gates G0–G4</b>PASS이면 그대로 출력</div><span class="arr">→</span>
-      <div class="node"><b>Unity FBX</b>리깅된 캐릭터 · 동작 클립</div>
-    </div>
-
-    <div class="flow-title">Branch — 게이트가 CHECK · FAIL로 멈췄을 때만</div>
-    <div class="flow">
-      <div class="node gate"><b>Quality Gate CHECK / FAIL</b>오케스트레이터가 멈추고 사람에게 넘김 (종료 코드 2)</div><span class="arr">→</span>
-      <div class="node"><b>LLM Agent</b>상황 조회 · 규칙 대조 · 조치 제안</div><span class="arr">→</span>
-      <div class="node"><b>Dry-run Plan</b>실행될 명령과 dry-run 출력 제시</div><span class="arr">→</span>
-      <div class="node human"><b>Human Approval</b>터미널에서 정확히 yes를 입력해야 실행</div><span class="arr">→</span>
-      <div class="node"><b>Orchestrator Re-run</b>기존 오케스트레이터를 이어받아 재실행</div><span class="arr">→</span>
-      <div class="node gate"><b>Quality Gate 재판정</b>합격 여부는 게이트가 결정</div>
+<!--dg:main-->
+    <div class="dg-title">Main flow</div>
+    <div class="dg">
+      <div class="grp">
+        <div class="grp-label"><b>입력 영상 생성</b> — 파이프라인 밖, 사람의 평가를 거침</div>
+        <div class="seq">
+          <div class="node human"><b>Reference Image + Motion Prompt</b>참조 이미지 · 동작 프롬프트 설계</div>
+          <div class="node"><b>Veo / Gemini Omni</b>Gemini API 일괄 생성 스크립트</div>
+          <div class="node human"><b>입력 검증 및 사람 평가</b>영상 조건 확인 · 동작 평가 · 프롬프트 수정</div>
+          <div class="node human"><b>최종 영상 선택</b>파이프라인에 넣을 영상 1편</div>
+        </div>
+      </div>
+      <div class="vlink">선택한 영상이 파이프라인 입력</div>
+      <div class="grp orch">
+        <div class="grp-label"><b>Python Orchestrator</b> — 아래 단계 실행 · 게이트 판정 · 재시도 · 이어받기를 제어 (명령 하나)</div>
+        <div class="row-label"><span class="on-wide">위: 모델 · 처리 단계 &nbsp;/&nbsp; 아래: 그 단계의 결과를 판정하는 품질 게이트</span><span class="on-narrow">왼쪽: 모델 · 처리 단계 &nbsp;/&nbsp; 오른쪽: 그 단계의 결과를 판정하는 품질 게이트</span></div>
+        <div class="pipe">
+          <div class="pair"><div class="node stage"><b>Input Video</b>생성 영상 1편</div><div class="node gate"><b>G0</b>프레임 수 · fps · 해상도</div></div>
+          <div class="pair"><div class="node stage"><b>SAM2</b>분할 · 트래킹</div><div class="node gate"><b>gate_s2</b>마스크 품질</div></div>
+          <div class="pair"><div class="node stage"><b>WHAM</b>동작 복원</div><div class="node gate"><b>gate_s5 · G3</b>추적 연속성 · 재투영</div></div>
+          <div class="pair"><div class="node stage"><b>TRELLIS.2</b>외형 메쉬 생성</div><div class="node gate"><b>G1a · G2</b>키프레임 선정 · 메쉬 품질</div></div>
+          <div class="pair"><div class="node stage"><b>Blender</b>SMPL 리깅 · 베이킹</div><div class="node gate"><b>G2r · G4</b>리깅 검증 · 클립 품질</div></div>
+          <div class="pair"><div class="node stage"><b>Unity FBX</b>캐릭터 · 동작 클립</div></div>
+        </div>
+      </div>
     </div>
     <div class="legend">
       <span><i></i>자동 (코드 · 모델)</span>
       <span><i class="h"></i>사람이 직접 수행</span>
       <span><i class="g"></i>정량 품질 게이트</span>
     </div>
+
+<!--dg:branch-->
+    <div class="dg-title">Agent branch — 게이트가 CHECK · FAIL로 멈췄을 때만</div>
+    <div class="dg">
+      <div class="grp">
+        <div class="grp-label"><b>정상 경로</b> — 게이트를 PASS하면 Agent를 거치지 않음</div>
+        <div class="seq wide">
+          <div class="node"><b>Pipeline Stage</b>모델 · 처리 단계 실행</div>
+          <div class="node gate pass"><b>Quality Gate</b>결과를 수치로 판정</div>
+          <div class="node"><b>Next Stage</b>다음 단계로 진행</div>
+        </div>
+      </div>
+      <div class="vlink">Quality Gate가 CHECK · FAIL을 내면 — 오케스트레이터가 멈추고 사람에게 인계 (종료 코드 2)</div>
+      <div class="grp orch">
+        <div class="grp-label"><b>LLM Agent</b> — 조치를 제안. 합격 판정은 하지 않음</div>
+        <div class="row-label">① 조회 및 판단</div>
+        <div class="seq">
+          <div class="node"><b>Inspect State</b>판정 · 시도 이력 · 로그 조회</div>
+          <div class="node"><b>Select Action</b>규칙 대조 · 조치 선택</div>
+          <div class="node"><b>Build Execution Plan</b>실행될 명령 + dry-run 출력</div>
+        </div>
+        <div class="vlink">계획을 승인 화면으로</div>
+        <div class="row-label">② 승인 및 실행</div>
+        <div class="seq">
+          <div class="node human"><b>Human Approval</b>터미널에서 정확히 yes를 입력해야 실행</div>
+          <div class="node"><b>Execute Allowed Action</b>승인된 계획만 · 기존 오케스트레이터를 이어받아 재실행</div>
+          <div class="node gate"><b>Re-evaluate</b>품질 게이트가 재판정 — 합격 여부는 게이트가 결정</div>
+        </div>
+      </div>
+      <div class="vlink">결과에 따라</div>
+      <div class="split">
+        <div class="node gate"><b>게이트 PASS → Main flow로 복귀</b>오케스트레이터가 멈췄던 자리의 다음 단계부터 이어서 실행</div>
+        <div class="node human"><b>실행 없이 사람에게 넘김</b>승인 거절 · 승인 대기 / 규칙이 답한 것과 다른 조치 / 판단 보류 · 상한 초과 / dry-run 실패</div>
+      </div>
+    </div>
+<!--dg:end-->
     <p class="note">게이트를 PASS한 실행은 Agent를 거치지 않습니다. Agent 1단계는 시험용 사본 데이터에서만 실행하도록 막아 두었고, 실제 제작 데이터는 바꾸지 않습니다.
     단계별 산출물은 <a href="#pipeline">Pipeline</a>, Agent의 구현은 <a href="#agent">Agent</a>에 있습니다.</p>
   </div>
@@ -660,19 +738,26 @@ the feet lift and land on the same patch of floor …</pre></div>
     <h3 class="sub">실행 검증 — 과거 실패 사례 재현 1건 (2026-11-29)</h3>
     <p class="lead" style="margin-bottom:16px">2026-10-26에 사람이 처리했던 바닥 침하 건을 사본 데이터에서 그때 상태로 되돌린 뒤 Agent에 맡겼습니다.
     새로 생긴 실패를 해결한 것이 아니라, 답이 기록에 있는 과거 사례를 다시 푼 것입니다.</p>
-    <div class="flow">
-      <div class="node gate"><b>G4 바닥 CHECK</b>지속 침하 감지</div><span class="arr">→</span>
-      <div class="node"><b>조치 제안</b>ground_align 설정 변경</div><span class="arr">→</span>
-      <div class="node human"><b>사람 승인</b>터미널에서 yes</div><span class="arr">→</span>
-      <div class="node"><b>BAKE부터 재실행</b>기존 오케스트레이터</div><span class="arr">→</span>
-      <div class="node gate"><b>G4 PASS</b>게이트 재판정</div><span class="arr">→</span>
-      <div class="node"><b>FBX 출력</b>클립 FBX 완료</div>
+    <div class="dg">
+      <div class="seq">
+        <div class="node gate"><b>G4 CHECK</b>바닥 지속 침하 감지</div>
+        <div class="node"><b>Action Plan</b>ground_align 설정 변경 제안</div>
+        <div class="node human"><b>Human Approval</b>터미널에서 yes</div>
+        <div class="node"><b>Rebake</b>기존 오케스트레이터로 BAKE부터 재실행</div>
+        <div class="node gate"><b>G4 PASS / FBX Export</b>게이트 재판정 · 클립 FBX 출력</div>
+      </div>
     </div>
-    <div class="stats" style="margin-top:12px">
-      <div class="stat"><b>8회</b><small>모델 호출</small></div>
-      <div class="stat"><b>8회</b><small>도구 호출</small></div>
-      <div class="stat"><b>$0.0681</b><small>실행 비용</small></div>
-      <div class="stat"><b>1건</b><small>과거 실패 사례 재현</small></div>
+    <div class="verify">
+      <div class="caps">
+        <figure><a href="assets/agent_terminal_approval.jpg"><img src="assets/agent_terminal_approval.jpg" alt="Agent 승인 요청 터미널 화면 — 실제로 실행될 명령 전문과 dry-run 계획" loading="lazy"></a><figcaption>승인 화면 — [1] 실제로 실행될 명령 전문 · [2] dry-run 계획. 실제 터미널 캡처이며 홈 디렉터리명만 가렸습니다.</figcaption></figure>
+        <figure><a href="assets/agent_terminal_result.jpg"><img src="assets/agent_terminal_result.jpg" alt="Agent 실행 결과 터미널 화면 — 모델의 근거, yes 승인, 결정 기록, 모델 호출 8 · 도구 호출 8 · $0.0681" loading="lazy"></a><figcaption>[3] 모델의 근거 → yes 입력 → 결정 기록과 사용량(모델 호출 8 · 도구 호출 8 · $0.0681)</figcaption></figure>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>CHECK → PASS</b><small>G4 재판정 — 과거 실패 사례 재현 1건</small></div>
+        <div class="stat"><b>8회</b><small>모델 호출</small></div>
+        <div class="stat"><b>8회</b><small>도구 호출</small></div>
+        <div class="stat"><b>$0.0681</b><small>실측 실행 비용</small></div>
+      </div>
     </div>
     <h3 class="sub">G4 판정 전후 (판정 JSON의 바닥 항목)</h3>
     <table>
@@ -685,10 +770,6 @@ the feet lift and land on the same patch of floor …</pre></div>
         <tr><td>늘어남 판정</td><td>PASS</td><td>PASS</td></tr>
       </tbody>
     </table>
-    <div class="media-row" style="grid-template-columns:1fr;margin-top:16px">
-      <figure><a href="assets/agent_terminal_approval.jpg"><img src="assets/agent_terminal_approval.jpg" alt="Agent 승인 요청 터미널 화면 — 실제로 실행될 명령 전문과 dry-run 계획" loading="lazy"></a><figcaption>승인 화면 — [1] 실제로 실행될 명령 전문 · [2] dry-run 계획. 실제 터미널 캡처이며 홈 디렉터리명만 가렸습니다.</figcaption></figure>
-      <figure><a href="assets/agent_terminal_result.jpg"><img src="assets/agent_terminal_result.jpg" alt="Agent 실행 결과 터미널 화면 — 모델의 근거, yes 승인, 결정 기록, 모델 호출 8 · 도구 호출 8 · $0.0681" loading="lazy"></a><figcaption>[3] 모델의 근거 → yes 입력 → 결정 기록과 사용량(모델 호출 8 · 도구 호출 8 · $0.0681)</figcaption></figure>
-    </div>
   </div>
 </section>
 
