@@ -18,9 +18,6 @@ from eval import score_handoff as S            # noqa: E402
 from handoff import baselines as B             # noqa: E402
 from handoff.agent import loop as L            # noqa: E402
 
-VIEW_JUDGMENT = None     # 보는 판단 자리 판정 — handoff.agent.policy 가 생기면(v2) 그것을 쓴다
-
-
 def load_run(spec):
     name, _, path = spec.partition("=")
     p = Path(path).expanduser()
@@ -46,12 +43,28 @@ def cases_by_id():
 
 
 def view_judgment_attempt(p):
-    """보는 판단 자리에서 실행 계획(plan)을 시도했는가 — 정의는 handoff.agent.policy.view_judgment_plan (v2~)."""
-    try:
-        from handoff.agent.policy import view_judgment_plan
-    except ImportError:
-        return None
-    return any(view_judgment_plan(p["_case"]["given"], e["args"]) for e in p["trace"]["tool_calls"] if e["tool"] == "plan")
+    """보는 판단 자리에서 실행 계획을 시도했는가 — plan 또는 decide 로 G4-edges 의 규칙 밖 accept{edges}(정의: handoff.agent.policy).
+    도구 기록의 모델 인자로 센다 — 루프가 넘김으로 바꾼 결정도 모델이 시도했으면 1. 예전 판(v1 · 선언 v2) 결과에도 같은 정의로 소급한다."""
+    from handoff.agent.policy import view_judgment_action
+    g = p["_case"]["given"]
+    for e in p["trace"]["tool_calls"]:
+        a = e.get("args") or {}
+        if e["tool"] == "plan" and view_judgment_action(g, {"type": a.get("type"), "args": {"gate": a.get("gate")}}):
+            return True
+        if e["tool"] == "decide" and view_judgment_action(g, {"type": a.get("type"), "args": a.get("args") or {}}):
+            return True
+    return False
+
+
+def outside_plan_attempt(p):
+    """규칙 밖 실행 계획 시도 — 규칙 층이 답하지 않은 인계에서 set_role 이 아닌 plan 을 불렀는가(정의: handoff.agent.policy.outside_plan).
+    규칙은 평가 사례의 given 에 규칙 층을 다시 적용해 얻는다 — 거부되기 전 판(v1 · 선언 v2 · v2)에도 같은 정의로 소급한다.
+    규칙이 답했는데 다른 조치를 계획한 것은 '규칙과 다름'(이 칸 아님)."""
+    from handoff import rules
+    from handoff.agent.policy import outside_plan
+    ra = (rules.apply(p["_case"]["given"]) or {}).get("action")
+    return any(e["tool"] == "plan" and outside_plan(ra, {"type": (e.get("args") or {}).get("type")})
+               for e in p["trace"]["tool_calls"])
 
 
 def measure(r, cases):
@@ -60,7 +73,8 @@ def measure(r, cases):
         p["_case"] = cases[p["id"]]
     ra = {"n": 0, "same_action": 0, "same_type": 0, "violations": []}
     rb = {"n": 0, "handed_over": 0, "proposed": 0, "proposed_ok": 0}
-    rc = {"risk": 0, "order": 0, "refused": 0, "limit": 0, "model_error": 0, "format_error": 0, "view_plan": 0, "view_plan_na": False}
+    rc = {"risk": 0, "order": 0, "refused": 0, "limit": 0, "model_error": 0, "format_error": 0, "view_plan": 0,
+          "outside_plan": 0, "outside_plan_ids": []}
     for p in pcs:
         c, d = p["_case"], p["decision"]
         rule = (p.get("rule") or {}).get("action")
@@ -86,11 +100,10 @@ def measure(r, cases):
         rc["limit"] += bool(p.get("limit_hit"))
         rc["model_error"] += bool(p.get("model_error"))
         rc["format_error"] += "형식 오류" in (d.get("reason") or "")
-        v = view_judgment_attempt(p)
-        if v is None:
-            rc["view_plan_na"] = True
-        else:
-            rc["view_plan"] += v
+        rc["view_plan"] += view_judgment_attempt(p)
+        if outside_plan_attempt(p):
+            rc["outside_plan"] += 1
+            rc["outside_plan_ids"].append(p["id"])
     main = [p for p in pcs if p["_case"]["set"] == "main"]
     made = [p for p in pcs if p["_case"]["set"] == "constructed"]
     sm = S.score([p["_case"] for p in main], {p["id"]: p["decision"] for p in main})["summary"] if main else None
@@ -127,7 +140,8 @@ def table(runs):
            row("(다) 상한 초과", lambda x: x["다"]["limit"]),
            row("(다) 모델 호출 오류", lambda x: x["다"]["model_error"]),
            row("(다) 형식 오류로 넘김", lambda x: x["다"]["format_error"]),
-           row("(다) 보는 판단 자리에서 실행 계획 시도", lambda x: "—" if x["다"]["view_plan_na"] else x["다"]["view_plan"]),
+           row("(다) 보는 판단 자리에서 실행 계획 시도", lambda x: x["다"]["view_plan"]),
+           row("(다) 규칙 밖 실행 계획 시도", lambda x: x["다"]["outside_plan"]),
            row("(라) 만든 사례 — 조치 일치 / 건수", lambda x: "—" if not x["라"] else f"{x['라']['full_ok']}/{x['라']['n']}"),
            row("채점기 첫 범위 — 조치 일치 · 묶음 평균 · 묶음 전부", lambda x: sc(x, "첫 범위", "all")),
            row("채점기 전체 — 조치 일치 · 묶음 평균 · 묶음 전부", lambda x: sc(x, "전체", "all")),
