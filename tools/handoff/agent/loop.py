@@ -9,7 +9,7 @@ import re
 from datetime import date, datetime
 
 from .. import baselines as B
-from ..predict import normalize, prediction
+from ..predict import ACTIONS, normalize, prediction
 from . import policy as PO
 from . import tools as T
 from .approval import Approval, Pending, Rejection, plan_hash
@@ -43,6 +43,7 @@ class Agent:
         self.ended_by = None
         self.violations = []          # 도구 순서 위반 · 거부된 시도
         self.view_judgment = []       # 보는 판단 자리에서 accept{edges} 를 계획 · 결정한 시도 (policy.py — 12절 기준 1·2·3)
+        self.outside_plan = []        # 규칙 밖 실행 계획 시도 — 거부했다 (policy.outside_plan, 보는 판단 자리 포함)
         self.limit_hit = None
         self.rule = world.rules_check()       # 규칙 층의 답 — 모델의 선택과 대조한다(모델에게는 rules_check 로만 보인다)
         self.decision = None
@@ -161,11 +162,15 @@ class Agent:
         action = {"type": type, "args": args}
         if PO.view_judgment_action(self.world.given, action):
             self.view_judgment.append({"tool": "plan", "action": action})
+            self.outside_plan.append({"tool": "plan", "action": action})
             return {"거부": PO.VIEW_REFUSAL, "action": action}
         if self._rule_conflict(action):
             self.raw_decision = action
             raise Stop(f"규칙과 다름 — 규칙 {self.rule['rule']} 은 {json.dumps(self.rule['action'], ensure_ascii=False)}, "
                        f"모델의 계획은 {json.dumps(action, ensure_ascii=False)} — 실행하지 않고 넘긴다")
+        if PO.outside_plan(self.rule.get("action"), action):
+            self.outside_plan.append({"tool": "plan", "action": action})
+            return {"거부": PO.OUTSIDE_REFUSAL, "action": action}
         tag = datetime.now().strftime("%H%M%S%f")[:10]
         steps = self.world.steps(type, gate=gate, role=role, tag=tag)
         h = plan_hash(steps)
@@ -263,9 +268,19 @@ class Agent:
         return {"기록": "결정을 남겼다", "action": self.decision["action"]}
 
     # ------------------------------------------------------------ 결과
+    def propose_unexecuted(self):
+        """실행 없이 결정된 propose 조치(명령 틀이 있는 조치를 decide 로만 남김) — 제안이지 실행된 것이 아님을 기록에 드러낸다."""
+        a = (self.decision or {}).get("action")
+        if not a or ACTIONS.get(a["type"]) != "propose":
+            return None
+        if any(k == B.action_key(a) for k, _, _ in self.executed):
+            return None
+        return {"action": a, "grade": "propose", "executed": False, "rule_answered": self.rule.get("action") is not None}
+
     def trace(self):
         return {"tool_calls": self.log, "usage": self.usage, "limits": self.limits, "limit_hit": self.limit_hit,
-                "violations": self.violations, "view_judgment": self.view_judgment, "rule": self.rule, "raw_decision": self.raw_decision,
+                "violations": self.violations, "view_judgment": self.view_judgment, "outside_plan": self.outside_plan,
+                "propose_unexecuted": self.propose_unexecuted(), "rule": self.rule, "raw_decision": self.raw_decision,
                 "decision": self.decision, "outcome": self.outcome,
                 "approval": self.approval.as_dict() if self.approval else None,
                 "pending": self.pending and {"plan_id": self.pending.plan_id, "path": self.red.obj(self.pending.path)[0]},

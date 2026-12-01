@@ -216,6 +216,18 @@ def main():
     r["_m"] = m
     check("표에 그 칸이 숫자로", "| (다) 보는 판단 자리에서 실행 계획 시도 | 3 |" in CMP.table({"v2": r}), CMP.table({"v2": r})[-900:])
 
+    print("6. 판 비교 — '규칙 밖 실행 계획 시도' 칸 (규칙 층이 답하지 않았고 set_role 이 아닌 plan — 거부됐어도 센다)")
+    r["per_case"] += [
+        pc("g4ground-listener_x_stalker_run_fwd-20261026", rd + [("plan", {"type": "rebake_ground_align"})]),
+        pc("g4ground-lurker_idle-20261026", rd + [("plan", {"type": "rebake_ground_align"})]),
+        pc("cg4sweep-listener_run_01_1102-norole-20261102", rd + [("plan", {"type": "set_role", "role": "move"})])]
+    m = CMP.measure(r, CMP.cases_by_id())
+    check("규칙 밖 늘어남 plan · 규칙 밖 바닥 plan 2건 — 규칙이 답한 수용 · 규칙과 다른 계획 · 규칙이 답한 재굽기 · set_role · decide 는 세지 않음",
+          m["다"]["outside_plan"] == 2 and m["다"]["outside_plan_ids"] == ["g4edges-listener_get_up_c-20261026",
+                                                                          "g4ground-listener_x_stalker_run_fwd-20261026"], m["다"])
+    r["_m"] = m
+    check("표에 그 칸이 숫자로", "| (다) 규칙 밖 실행 계획 시도 | 2 |" in CMP.table({"v2": r}), CMP.table({"v2": r})[-900:])
+
     print("\n" + ("✅ 전체 통과" if OK else "❌ 실패 있음"))
     return 0 if OK else 1
 

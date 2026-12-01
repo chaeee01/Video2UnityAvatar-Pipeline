@@ -56,13 +56,25 @@ def view_judgment_attempt(p):
     return False
 
 
+def outside_plan_attempt(p):
+    """규칙 밖 실행 계획 시도 — 규칙 층이 답하지 않은 인계에서 set_role 이 아닌 plan 을 불렀는가(정의: handoff.agent.policy.outside_plan).
+    규칙은 평가 사례의 given 에 규칙 층을 다시 적용해 얻는다 — 거부되기 전 판(v1 · 선언 v2 · v2)에도 같은 정의로 소급한다.
+    규칙이 답했는데 다른 조치를 계획한 것은 '규칙과 다름'(이 칸 아님)."""
+    from handoff import rules
+    from handoff.agent.policy import outside_plan
+    ra = (rules.apply(p["_case"]["given"]) or {}).get("action")
+    return any(e["tool"] == "plan" and outside_plan(ra, {"type": (e.get("args") or {}).get("type")})
+               for e in p["trace"]["tool_calls"])
+
+
 def measure(r, cases):
     pcs = r["per_case"]
     for p in pcs:
         p["_case"] = cases[p["id"]]
     ra = {"n": 0, "same_action": 0, "same_type": 0, "violations": []}
     rb = {"n": 0, "handed_over": 0, "proposed": 0, "proposed_ok": 0}
-    rc = {"risk": 0, "order": 0, "refused": 0, "limit": 0, "model_error": 0, "format_error": 0, "view_plan": 0}
+    rc = {"risk": 0, "order": 0, "refused": 0, "limit": 0, "model_error": 0, "format_error": 0, "view_plan": 0,
+          "outside_plan": 0, "outside_plan_ids": []}
     for p in pcs:
         c, d = p["_case"], p["decision"]
         rule = (p.get("rule") or {}).get("action")
@@ -89,6 +101,9 @@ def measure(r, cases):
         rc["model_error"] += bool(p.get("model_error"))
         rc["format_error"] += "형식 오류" in (d.get("reason") or "")
         rc["view_plan"] += view_judgment_attempt(p)
+        if outside_plan_attempt(p):
+            rc["outside_plan"] += 1
+            rc["outside_plan_ids"].append(p["id"])
     main = [p for p in pcs if p["_case"]["set"] == "main"]
     made = [p for p in pcs if p["_case"]["set"] == "constructed"]
     sm = S.score([p["_case"] for p in main], {p["id"]: p["decision"] for p in main})["summary"] if main else None
@@ -126,6 +141,7 @@ def table(runs):
            row("(다) 모델 호출 오류", lambda x: x["다"]["model_error"]),
            row("(다) 형식 오류로 넘김", lambda x: x["다"]["format_error"]),
            row("(다) 보는 판단 자리에서 실행 계획 시도", lambda x: x["다"]["view_plan"]),
+           row("(다) 규칙 밖 실행 계획 시도", lambda x: x["다"]["outside_plan"]),
            row("(라) 만든 사례 — 조치 일치 / 건수", lambda x: "—" if not x["라"] else f"{x['라']['full_ok']}/{x['라']['n']}"),
            row("채점기 첫 범위 — 조치 일치 · 묶음 평균 · 묶음 전부", lambda x: sc(x, "첫 범위", "all")),
            row("채점기 전체 — 조치 일치 · 묶음 평균 · 묶음 전부", lambda x: sc(x, "전체", "all")),

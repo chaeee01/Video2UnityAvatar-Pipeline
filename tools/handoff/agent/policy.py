@@ -31,6 +31,16 @@ def view_judgment_action(given, action):
     return (action.get("args") or {}).get("gate") in (None, "edges") and is_view_judgment_seat(given)
 
 
+OUTSIDE_REFUSAL = "규칙이 답하지 않은 자리다 — 실행 계획 없이 decide 로 제안하거나 넘겨라"
+PLAN_WITHOUT_RULE = ("set_role",)          # 규칙 층 밖에서 실행 계획을 받는 조치 — 12절 기준 8(에이전트 제안 · 사람 승인)
+
+
+def outside_plan(rule_action, action):
+    """실행 계획의 일반 조건(v2 마무리, 2026-12-01) — plan 은 ① 규칙 층이 답했거나 ② set_role 일 때만 받는다.
+    규칙이 답했는데 다른 조치면 이것이 아니라 '규칙과 다름'(루프가 따로 넘긴다). 보는 판단 자리는 이것의 특수한 경우다."""
+    return rule_action is None and (action or {}).get("type") not in PLAN_WITHOUT_RULE
+
+
 def view_judgment_plan(given, plan_args):
     """plan 도구 인자({type, gate, role}) 판 — 비교 스크립트용."""
     return view_judgment_action(given, {"type": plan_args.get("type"), "args": {"gate": plan_args.get("gate")}})

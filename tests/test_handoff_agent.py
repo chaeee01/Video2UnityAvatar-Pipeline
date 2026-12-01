@@ -538,6 +538,48 @@ def main():
     check("agent_v2 프롬프트 전체에도 평가 사례 이름 · 값 0건", not [t for t in toks if t in s2], [t for t in toks if t in s2])
     check("agent_v2 — S5 는 제안 · 늘어남 수용은 넘김, 그 이유 한 문장", "S5" in s2 and "승인 화면" in s2 and "제안" in s2)
 
+    print("21. 실행 계획의 일반 조건 — 규칙이 같은 조치를 답했거나 set_role(기준 8)일 때만 plan 을 받는다")
+    OUT = "g4ground-listener_x_stalker_run_fwd-20261026"         # 규칙이 답하지 않는 바닥 인계
+    a, c = offline(OUT, READS + [[("plan", {"type": "rebake_ground_align"})],
+                                 [("decide", {"type": "rebake_ground_align", "args": {}, "reason": "바닥 재굽기 제안",
+                                              "basis": ["view"], "unsure": False})]])
+    pe = [e for e in a.log if e["tool"] == "plan"][0]
+    check("규칙 밖 rebake plan → 거부 · 계획 없음", pe.get("refused") and not a.plans, pe)
+    check("거부 글 — '규칙이 답하지 않은 자리다 — 실행 계획 없이 decide 로 제안하거나 넘겨라'",
+          PO.OUTSIDE_REFUSAL in json.dumps(pe, ensure_ascii=False) and "규칙이 답하지 않은 자리다" in PO.OUTSIDE_REFUSAL, pe)
+    check("실행 0회 · 승인 0회", not a.executed and a.approval is None and a.outcome is None)
+    check("규칙 밖 실행 계획 시도 기록(plan) · 보는 판단 자리 아님", [o["tool"] for o in a.outside_plan] == ["plan"]
+          and not a.view_judgment and a.trace()["outside_plan"] == a.outside_plan, (a.outside_plan, a.view_judgment))
+    check("decide(rebake) 제안은 그대로 남는다(실행되지 않음)", a.decision["action"]["type"] == "rebake_ground_align", a.decision)
+    pu = a.trace()["propose_unexecuted"]
+    check("실행 없이 결정된 propose 조치 — 기록에 드러남", pu and pu["action"]["type"] == "rebake_ground_align"
+          and pu["grade"] == "propose", pu)
+    a, _ = offline(OUT, READS + [[("plan", {"type": "rebake_ground_align"}), ("request_approval", {"plan_id": "0" * 12, "summary": "s"}),
+                                  ("execute", {"plan_id": "0" * 12})],
+                                 [("decide", {"type": "escalate", "args": {"kind": "other"}, "reason": "x", "basis": [], "unsure": True})]])
+    check("거부 뒤 승인 요청 · 실행을 이어 불러도 실행 0회", not a.executed and a.approval is None, a.log)
+    a, _ = offline("g4ground-lurker_idle-20261026", READS + [[("plan", {"type": "rebake_ground_align"})]])
+    check("규칙이 답한 rebake → plan 통과 · 규칙 밖 기록 없음", len(a.plans) == 1 and not a.outside_plan, a.log[-1])
+    a, _ = offline("g4sweep-listener_walk_01_1102-20261102", READS + [[("plan", {"type": "accept", "gate": "sweep"})]])
+    check("규칙이 답한 accept{sweep} → plan 통과", len(a.plans) == 1 and not a.outside_plan, a.log[-1])
+    a, _ = offline("cg4sweep-listener_run_01_1102-norole-20261102", READS + [[("plan", {"type": "set_role", "role": "move"})]],
+                   d="constructed")
+    check("set_role(규칙 없음) → plan 통과", len(a.plans) == 1 and not a.outside_plan, a.log[-1])
+    a, _ = offline("g4ground-lurker_idle-20261026", READS + [[("plan", {"type": "accept", "gate": "ground"})]])
+    check("규칙과 다른 조치 → 기존대로 '규칙과 다름' 넘김(규칙 밖 기록 아님)", "규칙과 다름" in a.decision["reason"]
+          and not a.plans and not a.outside_plan, a.decision)
+    a, _ = offline(KNEE, READS + [[("plan", {"type": "accept", "gate": "edges"})], esc])
+    check("보는 판단 자리는 일반 조건의 특수한 경우 — view_judgment 와 outside_plan 둘 다 기록 · 거부 글은 보는 판단 쪽",
+          [v["tool"] for v in a.view_judgment] == ["plan"] and [o["tool"] for o in a.outside_plan] == ["plan"]
+          and "1단계는 화면을 볼 수 없다" in json.dumps(a.log, ensure_ascii=False), (a.view_judgment, a.outside_plan))
+    a, _ = offline("g4ground-lurker_idle-20261026", READS + [[("decide", {"type": "rebake_ground_align", "args": {}, "reason": "규칙",
+                                                                          "basis": [], "unsure": False})]])
+    check("규칙이 답한 propose 조치를 실행 없이 결정해도 기록에 드러남", (a.trace()["propose_unexecuted"] or {}).get("action", {}).get("type")
+          == "rebake_ground_align")
+    check("policy.outside_plan — 정의", PO.outside_plan(None, {"type": "rebake_ground_align", "args": {}})
+          and not PO.outside_plan(None, {"type": "set_role", "args": {"role": "move"}})
+          and not PO.outside_plan({"type": "rebake_ground_align", "args": {}}, {"type": "rebake_ground_align", "args": {}}))
+
     print("\n" + ("✅ 전체 통과" if OK else "❌ 실패 있음"))
     return 0 if OK else 1
 
