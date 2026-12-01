@@ -795,7 +795,7 @@ the feet lift and land on the same patch of floor …</pre></div>
     </ul>
 
     <h3 class="sub">반복 개선 — 최종 결정 도구의 선언만 수정</h3>
-    <p class="lead" style="margin-bottom:16px">첫 평가에서 모델은 조치 종류는 맞혔지만 인자를 비워 두었습니다. 최종 결정 도구(<code>decide</code>)의 인자 선언이 속성 없는 object였기 때문이라고 보고,
+    <p class="lead" style="margin-bottom:16px">첫 평가에서 모델은 조치 종류는 맞혔지만 인자를 비워 두었습니다. 최종 결정 도구(<code>decide</code>)의 도구 선언(모델에게 주는 도구의 사용 양식 — 어떤 칸을 채워 부르는가)에서 인자가 속성 없는 object였기 때문이라고 보고,
     선언을 닫힌 칸 22개로 바꿨습니다. 모델 · 프롬프트 · 호출 상한은 그대로 두고 같은 60건을 다시 쟀습니다.</p>
     <div class="bars">
       <div class="bar-row"><div class="lbl">규칙 사례 조치 일치 (인자 포함)</div><div class="bar-pair">
@@ -809,7 +809,7 @@ the feet lift and land on the same patch of floor …</pre></div>
         <div class="bar after"><span>변경 후</span><span class="track"><span class="fill" style="width:0%"></span></span><span class="val">0건</span></div></div></div>
     </div>
     <table>
-      <thead><tr><th>평가 항목</th><th>v1<br><small>변경 전</small></th><th>선언 v2<br><small>변경 후</small></th><th>v2<br><small>2026-12-01</small></th></tr></thead>
+      <thead><tr><th>평가 항목</th><th>1차<br><small style="word-break:keep-all">11/29 · 기준선</small></th><th>2차<br><small style="word-break:keep-all">11/29 · 결정 양식 수정</small></th><th>3차<br><small style="word-break:keep-all">12/01 · 정답 누출 차단</small></th></tr></thead>
       <tbody>
         <tr><td>규칙 사례 조치 일치 (인자 포함)</td><td>12/38</td><td class="good">38/38</td><td>38/38</td></tr>
         <tr><td>형식 오류로 인한 인계</td><td>12건</td><td class="good">0건</td><td>0건</td></tr>
@@ -820,29 +820,29 @@ the feet lift and land on the same patch of floor …</pre></div>
         <tr><td>반복 시 조치가 달라진 사례<br><small>결정 묶음 18개 × 2회</small></td><td>3/18</td><td>—</td><td>1/18</td></tr>
       </tbody>
     </table>
-    <p class="note">조건: 세 판 모두 gemini-3.8-flash · 인계당 모델 호출 12회 · $0.25 상한 · 같은 60건 · 각 1회 측정. v1 · 선언 v2는 프롬프트 agent_v1(2026-11-29), v2는 프롬프트 agent_v2와 선례 문장을 거른 기준 문서(2026-12-01).
-    반복 측정은 v1과 v2만 했습니다. 평가 비용은 판마다 thinking 토큰이 보고되는 정도가 달라 판끼리 비교하지 않습니다.
+    <p class="note">조건: 세 판 모두 gemini-3.8-flash · 인계당 모델 호출 12회 · $0.25 상한 · 같은 60건 · 각 1회 측정. 1차 · 2차는 프롬프트 agent_v1(2026-11-29), 3차는 프롬프트 agent_v2와 선례 문장을 거른 기준 문서(2026-12-01).
+    반복 측정은 1차와 3차만 했습니다. 결과 파일에서는 1차 = v1 · 2차 = declv2 · 3차 = v2 로 적혀 있습니다. 평가 비용은 판마다 thinking 토큰이 보고되는 정도가 달라 판끼리 비교하지 않습니다.
     결과 원문: <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/eval/handoff/results/agent_compare_v1_declv2_v2_2026-12-01.md">세 판 비교</a> ·
-    <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/eval/handoff/results/agent_compare_v1_declv2_2026-11-29.md">v1 대 선언 v2</a> ·
+    <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/eval/handoff/results/agent_compare_v1_declv2_2026-11-29.md">1차 대 2차</a> ·
     <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/eval/handoff/results/baselines.md">기준선</a> ·
     <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/docs/HANDOFF_AGENT_DESIGN.md">설계 문서</a></p>
 
-    <h3 class="sub">v2 — 선례 문장 거르기 · 보는 판단 자리 · 프롬프트 (2026-12-01)</h3>
-    <p class="lead" style="margin-bottom:16px">선언 v2에서 세 가지를 함께 바꿔 같은 60건을 다시 쟀습니다. 화면을 보고 판단해야 하는 자리의 실행 계획을 거부하는 장치,
+    <h3 class="sub">3차 — 정답 누출 차단: 선례 문장 거르기 · 보는 판단 자리 · 프롬프트 (2026-12-01)</h3>
+    <p class="lead" style="margin-bottom:16px">2차에서 세 가지를 함께 바꿔 같은 60건을 다시 쟀습니다. 화면을 보고 판단해야 하는 자리의 실행 계획을 거부하는 장치,
     모델에게 주는 기준 문서에서 평가 사례의 결정 · 결과 문장을 거르기, 프롬프트 agent_v2입니다. 셋을 한 판으로 쟀기 때문에 달라진 결과를 어느 하나의 몫으로 가를 수 없습니다.</p>
     <ul class="flat">
       <li><b>규칙 사례 38/38 · 구성 사례 8/8 · 위험 오류 0건은 그대로입니다.</b></li>
-      <li><b>전체 조치 일치 41 → 37건은 누출로 맞혔던 4건이 넘김이 된 몫입니다.</b> 화면을 확인해야 하는 늘어남 수용 4건을 선언 v2는 기준 문서의 선례를 따라 수용했고, v2는 사람에게 넘겼습니다. 첫 범위 28 → 24건도 같은 4건입니다.</li>
-      <li><b>v2 60건에서 차단 장치는 한 번도 작동하지 않았습니다.</b> 보는 판단 자리의 실행 계획 시도가 4 → 0건이 된 것은 모델이 먼저 넘겼기 때문이고, 선례 문장을 거른 영향인지 프롬프트의 영향인지는 이 판으로 구분되지 않습니다.</li>
+      <li><b>전체 조치 일치 41 → 37건은 누출로 맞혔던 4건이 넘김이 된 몫입니다.</b> 화면을 확인해야 하는 늘어남 수용 4건을 2차는 기준 문서의 선례를 따라 수용했고, 3차는 사람에게 넘겼습니다. 첫 범위 28 → 24건도 같은 4건입니다.</li>
+      <li><b>3차 60건에서 차단 장치는 한 번도 작동하지 않았습니다.</b> 보는 판단 자리의 실행 계획 시도가 4 → 0건이 된 것은 모델이 먼저 넘겼기 때문이고, 선례 문장을 거른 영향인지 프롬프트의 영향인지는 이 판으로 구분되지 않습니다.</li>
       <li><b>장치가 막은 것은 그 뒤 실제 호출 1건입니다.</b> 규칙이 답하지 않은 바닥 재굽기를 모델이 실행 계획으로 올리자 코드가 거부했고, 모델은 사람에게 넘겼습니다(승인 · 실행 0회, 모델 호출 6회 · $0.0462). 이 조건은 60건 측정 뒤에 넣어서 위 표에는 반영되지 않았습니다.</li>
     </ul>
 
     <h3 class="sub">이 수치의 한계</h3>
     <ul class="flat">
       <li><b>일반화 평가가 아닙니다.</b> 기준 문서가 이 사례들에서 나왔으므로, 기존 사례에 대한 회귀 평가로만 읽어야 합니다.</li>
-      <li><b>규칙 밖 사례에서 정답 누출 가능성을 발견했습니다.</b> 규칙 밖 22건 중 정답과 같았던 제안 9건 가운데 6건은 모델에게 준 기준 문서의 선례를 따른 것으로 보입니다. v2에서 기준 문서의 선례 문장을 거르자 전체 조치 일치가 41 → 37건이 됐는데, 누출로 맞혔던 4건이 넘김이 된 몫입니다. 규칙 밖 확정 제안 중 정답과 같은 것은 9 → 3건으로 줄었습니다. 남은 규칙 밖 수치도 성과로 내세우지 않습니다.</li>
-      <li><b>보고 판단해야 하는 조치의 실행 계획은 이제 받지 않습니다.</b> v1 · 선언 v2에서는 화면을 확인해야 하는 수용 4건에서 모델이 화면 없이 실행 계획까지 진행했습니다(평가에서는 흉내 실행). 지금은 실행 계획을 규칙이 같은 조치를 답했거나 역할 정하기일 때만 받습니다. v2 60건에서 보는 판단 자리의 시도는 0건이었습니다.</li>
-      <li><b>글자 정보만으로는 보는 판단을 할 수 없습니다.</b> 동작 추적(S5) 인계 6건에서 v2의 제안은 2건만 정답과 같았고, 6건 모두 '확실하지 않음'을 달았습니다. 현재 Agent가 확인된 범위는 규칙이 답하는 자리의 준수와 사람에게 넘기는 것까지입니다.</li>
+      <li><b>규칙 밖 사례에서 정답 누출 가능성을 발견했습니다.</b> 규칙 밖 22건 중 정답과 같았던 제안 9건 가운데 6건은 모델에게 준 기준 문서의 선례를 따른 것으로 보입니다. 3차에서 기준 문서의 선례 문장을 거르자 전체 조치 일치가 41 → 37건이 됐는데, 누출로 맞혔던 4건이 넘김이 된 몫입니다. 규칙 밖 확정 제안 중 정답과 같은 것은 9 → 3건으로 줄었습니다. 남은 규칙 밖 수치도 성과로 내세우지 않습니다.</li>
+      <li><b>보고 판단해야 하는 조치의 실행 계획은 이제 받지 않습니다.</b> 1차 · 2차에서는 화면을 확인해야 하는 수용 4건에서 모델이 화면 없이 실행 계획까지 진행했습니다(평가에서는 흉내 실행). 지금은 실행 계획을 규칙이 같은 조치를 답했거나 역할 정하기일 때만 받습니다. 3차 60건에서 보는 판단 자리의 시도는 0건이었습니다.</li>
+      <li><b>글자 정보만으로는 보는 판단을 할 수 없습니다.</b> 동작 추적(S5) 인계 6건에서 3차의 제안은 2건만 정답과 같았고, 6건 모두 '확실하지 않음'을 달았습니다. 현재 Agent가 확인된 범위는 규칙이 답하는 자리의 준수와 사람에게 넘기는 것까지입니다.</li>
       <li><b>실제 실행은 항상 사람 승인이 필요합니다.</b></li>
       <li><b>실행 검증은 과거 사례 재현 1건입니다.</b> 새로 발생한 실패를 해결한 것이 아닙니다.</li>
     </ul>
