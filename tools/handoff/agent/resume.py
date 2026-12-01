@@ -9,7 +9,7 @@
   ① 이미 쓴 대기 파일인가 ② 승인 인자 ③ 대기 파일 해시 재계산(= 저장 해시 = 승인 해시)
   ④ world.steps() 재생성 해시 대조(명령 틀 · 인자 재검증) ⑤ run 상태 지문 대조(계획 시점 ↔ 지금)
   ⑥ check_executable(실제 데이터 거부) · precheck(실행용 인터프리터 모듈) ⑦ 대기 파일 사용 표지(O_EXCL — 한 번만)
-그다음 단계 실행(종료 코드 0 · 2 밖이면 멈춤) → after() → 새 결정 기록(대기 때 기록은 덮지 않는다). 되돌리기는 하지 않는다.
+그다음 단계 실행(오케스트레이터 단계는 종료 코드 0 · 2, 역할표 도구 단계는 0 만 통과 — 인자 해석 오류가 2 다) → after() → 새 결정 기록(대기 때 기록은 덮지 않는다). 되돌리기는 하지 않는다.
 """
 import hashlib
 import json
@@ -43,6 +43,12 @@ class GrantedApproval:
 
     def as_dict(self):
         return asdict(self)
+
+
+def _passing(script):
+    """그 단계를 통과로 보는 종료 코드. 역할표 도구는 의도한 종료가 0 · 1 뿐이고 2 는 명령줄 인자 해석 오류다 —
+    역할표를 못 고친 채 오케스트레이터로 넘어가지 않는다. 오케스트레이터의 2 는 사람 개입(EXIT_HUMAN · 게이트 CHECK)이라 판정은 뒤에서 읽는다."""
+    return (0,) if script in ROLE_TOOLS else (0, 2)
 
 
 def _sha(p):
@@ -185,7 +191,7 @@ def execute_pending(world, pending_path, approval=None, fingerprint_at_plan=None
         except Exception as e:                       # 시간 초과 등 — 그 자리에서 멈춘다
             rc, out = None, f"{type(e).__name__}: {e}"
         runs.append({"n": i, "script": script, "argv": shlex.join(s["argv"]), "rc": rc, "out_tail": out[-OUT_TAIL:]})
-        if rc not in (0, 2):
+        if rc not in _passing(script):
             stopped = i
             break
     role_changed = [r["n"] for r in runs if r["script"] in ROLE_TOOLS and r["rc"] == 0]

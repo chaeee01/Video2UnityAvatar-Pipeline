@@ -220,6 +220,28 @@ def main():
         check("결정 = escalate · unsure · schema 통과", rec["label"]["action"]["type"] == "escalate"
               and {"unsure": True} in rec["label"]["evidence"] and not schema_errors(rec), schema_errors(rec))
 
+    print("8b. 역할표 도구 단계의 종료 코드 2(argparse 인자 오류) — 통과로 보지 않는다")
+    with tempfile.TemporaryDirectory() as tmp:
+        vol, run, pend, _, fp = plan_until_pending(tmp)
+        roles_before = sha(vol / "data" / "06_rig" / CH / "clip_roles.json")
+        calls = []
+        base = fake_runner(run, calls)
+
+        def argerr(argv, env):
+            if argv[1].endswith(RS.ROLE_TOOLS) and "--dry-run" not in argv:
+                calls.append(list(argv))
+                return 2, "usage: set_clip_option.py ... error: 가짜 인자 오류\n"
+            return base(argv, env)
+        r = RS.execute_pending(resume_world(tmp, vol, run, calls, runner=argerr), pend, grant(pend), fp, **KW)
+        check("status stopped · 단계 1 에서 멈춤 · 종료 코드 2", r["status"] == "stopped" and r["steps"][-1]["n"] == 1
+              and r["steps"][-1]["rc"] == 2, r)
+        check("둘째 단계(오케스트레이터) 실행 0", len(r["steps"]) == 1
+              and not [c for c in real(calls) if "orchestrate.py" in c[1]], real(calls))
+        check("역할표 그대로(바이트 같음) · '역할표는 이미 바뀌었다' 없음",
+              sha(vol / "data" / "06_rig" / CH / "clip_roles.json") == roles_before and "역할표는 이미" not in r["why"], r["why"])
+        check("오케스트레이터 단계의 2 는 여전히 통과(사람 개입 · 판정은 뒤에서)", RS._passing("orchestrate.py") == (0, 2)
+              and all(RS._passing(t) == (0,) for t in RS.ROLE_TOOLS))
+
     print("9. 판정 확인 못 함 — after() None · 새 G4 판정 없음")
     with tempfile.TemporaryDirectory() as tmp:
         vol, run, pend, _, fp = plan_until_pending(tmp)

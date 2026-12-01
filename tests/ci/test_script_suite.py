@@ -70,6 +70,7 @@ SKIP = {
     "test_gate_s2.py": NO_REAL,
     "test_gate_g2.py": NO_REAL,
     "test_handoff_live.py": MIRROR,     # 2026-11-29 — 맥 미러 run 6건으로 live 대 평가 세트 S5 비교
+    "test_handoff_http.py": "FastAPI 필요",   # 2026-12-02 — HTTP 승인 창구 2단계. CI 의존성과 함께 3단계에서 RUN 으로 옮긴다
 }
 
 TAIL = 30
