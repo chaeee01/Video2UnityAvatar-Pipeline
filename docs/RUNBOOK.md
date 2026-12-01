@@ -121,7 +121,7 @@ sshd 직접 접속과 세 환경 통합 이미지를 더해, 원커맨드 Pod �
      2026-11-05), 접속은 프록시 SSH(PTY 전용, scp 불가)뿐.
 2. **배포**: Storage → `pipeline-vol` → 해당 템플릿으로 Deploy.
 3. **볼륨에서 이어 붙일 것** — 이미지에 넣을 수 없거나 넣지 않은 것은 이 셋뿐이다:
-   - **SMPL 계열 3개 (wham)** — 라이선스상 재배포 불가라 이미지에서 뺐다. 볼륨에서 이미지 경로로 링크한다:
+   - **SMPL 계열 3개 (wham)** — 라이선스상 재배포 불가라 이미지에서 뺐다. 볼륨에서 이미지 경로로 링크한다(빠뜨리면 S5 가 `Path dataset/body_models/smpl/ does not exist` 로 실패한다 — `--from` 이면 산출물을 옮긴 뒤 실패, 2026-12-01 Pod):
 
      ```bash
      B=/workspace/repos/WHAM/dataset/body_models
@@ -267,9 +267,9 @@ python3 scripts/orchestrate.py --name <샘플> --resume
 |---|---|
 | `--dry-run` | 실행할 명령과 분기만 출력한다 (파이프라인 단계는 실행하지 않는다). 단 Blender 구간 판정(pod → mac 경계, 또는 mac 구간에서 시작할 때)은 dry-run 에서도 한다 — Blender 를 `--background --factory-startup` 으로 한 번 띄워 애드온만 읽고 아무것도 쓰지 않는다(맥 실측 약 2초). 그래야 dry-run 이 실제 실행과 같은 분기를 보여 준다 (2026-11-21~) |
 | `--until <단계>` | 그 단계까지만 돌고 멈춘다 (예: `5-2`). 이미 마친 단계나 이 트랙에 없는 단계를 주면 종료 코드 1 (2026-11-26~) |
-| `--from <단계>` | **그 단계부터 다시 돈다** (`--resume` · `--run` 과 함께, 2026-11-26~). 그 단계와 뒤 단계의 마커는 `done/<단계>.done.superseded_<일시>` 로, 다시 돌 단계가 덮을 산출물은 `<이름>_from<일시>` 로 옮겨 보존한다(지우지 않는다 · 자동 삭제 없음 — S5 는 `04_wham/<이름>_masked` 폴더째, S3 는 `03_trellis2/<이름>` 폴더째, BAKE 는 `animated.blend` 만 — 굽기 폴더의 고정 npz 표지는 그대로). 옮기기 전에 그 단계를 이 기계에서 돌 수 있는지(환경 · Blender 구간) 먼저 보고, 안 되면 아무것도 바꾸지 않고 종료 코드 2 — 환경 폴더(`micromamba/envs`) 자체가 없는 기계(맥)에서 GPU 단계를 주는 경우도 포함(2026-11-29~). 계획 → 이동 → 완료 순서로 `run.json` 의 `from` 에 남는다. `--dry-run` 과 함께면 무효화할 마커 · 옮길 산출물 · 다시 돌 순서만 출력한다. 외형 트랙에서 리그를 바꾸는 단계(5-2 ~ 5-4b)를 포함하는데 그 리그가 `06_rig/*/character.json` 의 `rig_dir` 이면(채택 리그) 종료 코드 1 |
+| `--from <단계>` | **그 단계부터 다시 돈다** (`--resume` · `--run` 과 함께, 2026-11-26~). 그 단계와 뒤 단계의 마커는 `done/<단계>.done.superseded_<일시>` 로, 다시 돌 단계가 덮을 산출물은 `<이름>_from<일시>` 로 옮겨 보존한다(지우지 않는다 · 자동 삭제 없음 — S5 는 `04_wham/<이름>_masked` 폴더째, S3 는 `03_trellis2/<이름>` 폴더째, BAKE 는 `animated.blend` 만 — 굽기 폴더의 고정 npz 표지는 그대로). 옮기기 전에 그 단계를 이 기계에서 돌 수 있는지(환경 · Blender 구간) 먼저 보고, 안 되면 아무것도 바꾸지 않고 종료 코드 2 — 환경 폴더(`micromamba/envs`) 자체가 없는 기계(맥)에서 GPU 단계를 주는 경우도 포함(2026-11-29~). 계획 → 이동 → 완료 순서로 `run.json` 의 `from` 에 남는다. `--dry-run` 과 함께면 무효화할 마커 · 옮길 산출물 · 다시 돌 순서만 출력한다. 외형 트랙에서 리그를 바꾸는 단계(5-2 ~ 5-4b)를 포함하는데 그 리그가 `06_rig/*/character.json` 의 `rig_dir` 이면(채택 리그) 종료 코드 1. 2026-12-01 Pod 실측(볼륨 run 사본) — 동작 `--from S2` 126.6초(마스크 240/240 · S5 pkl · G4 동일), 외형 `--from 5-2` 88.9초(G2r 동일, FBX 동작 값 동일), 채택 리그 정지 확인. 5-4b 패스별 중간 파일과 `5-5_pre.log` 는 보존 대상이 아니다(덮인다) |
 | `--section pod\|mac` | 그 구간만 돈다 (기본: 마커가 가리키는 다음 단계부터) |
-| `--resume` / `--run <폴더>` | 최신 run 또는 지정 run 을 이어받는다. run 의 트랙(새 run 은 `run.json` 의 `track` · 동작이면 `character`, 예전 run 은 동작 전용 마커 BAKE · G4 · CLIPFBX(`.superseded_` 포함) · `motion_51` / 외형 전용 마커 G1a · S3 · 5-2 이후)과 명령의 트랙(`--motion` 유무)이 다르면 아무것도 바꾸지 않고 종료 코드 1 + 맞는 명령 안내(2026-11-29~). 가를 증거가 없는 예전 run 은 명령을 따른다 |
+| `--resume` / `--run <폴더>` | 최신 run 또는 지정 run 을 이어받는다. run 의 트랙(새 run 은 `run.json` 의 `track` · 동작이면 `character`, 예전 run 은 동작 전용 마커 BAKE · G4 · CLIPFBX(`.superseded_` 포함) · `motion_51` / 외형 전용 마커 G1a · S3 · 5-2 이후)과 명령의 트랙(`--motion` 유무)이 다르면 아무것도 바꾸지 않고 종료 코드 1 + 맞는 명령 안내(2026-11-29~). 가를 증거가 없는 예전 run 은 명령을 따른다. 볼륨의 실제 동작 run 사본으로 정지 확인(2026-12-01) |
 | `--point x,y` | S2 시작 좌표 (기본: 프레임 중앙) |
 | `--keyframe <png>` | S3 키프레임 직접 지정 — G1a 를 건너뛴다(파일명에 `_f<번호>` 필요) |
 | `--force-keyframe` | G1a 가 "다리 벌린 프레임 없음 + 다리 움직임" 으로 인계할 때 강행 |
@@ -333,7 +333,7 @@ python3 scripts/orchestrate.py --motion --character listener --name <클립> --r
   오케스트레이터는 수용 기록을 쓰지 않는다. 시도마다 판정 JSON 을 `run/gates/g4_<클립>_try<n>.json` 으로 남긴다.
   (2026-11-23 까지는 BAKE 를 마친 run 의 `--resume` 이 `KeyError: 'name'` 으로 죽어 이 경로가 막혀 있었다 — 2026-11-26 고침.)
 - **다시 굽기 (역할표 · 리그를 고친 뒤, 2026-11-26~)**: `--resume --from BAKE` — 이전 `animated.blend` · G4 판정 · 클립 FBX 는
-  `_from<일시>` 로 보존하고 BAKE → G4 → CLIPFBX 를 다시 돈다. FBX 만 다시 내보낼 때는 `--from CLIPFBX`.
+  `_from<일시>` 로 보존하고 BAKE → G4 → CLIPFBX 를 다시 돈다. FBX 만 다시 내보낼 때는 `--from CLIPFBX`. 다시 구운 FBX · blend 는 바이트가 아니라 동작 값이 같다(2026-12-01).
 - **CLIPFBX**: `07_unity/<캐릭터>/<캐릭터>@<납품 이름>.fbx` (`--armature-only --take-name <납품 이름>`, 6절).
   같은 이름이 있으면 `.prev_<일시>` 로 옮긴다.
 - 2026-11-06 실측: 11/02 listener 4편을 다시 구운 결과가 납품본과 **전 프레임 정점 위치 일치**, G4 수치 · 판정 동일.
