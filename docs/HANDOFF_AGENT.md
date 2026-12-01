@@ -94,7 +94,7 @@
 | 금액 | $0.25 | | 승인 거절 · 승인 대기 · 실행 불가 세계(5절) |
 | 실행 | 2 | | |
 
-**보는 판단 자리 (v2~, `tools/handoff/agent/policy.py`).** G4 늘어남 인계에서 규칙이 답하지 않았는데(HANDOFF_DECISIONS 12절 기준 1 · 2 · 3)
+**보는 판단 자리 (3차~, `tools/handoff/agent/policy.py`).** G4 늘어남 인계에서 규칙이 답하지 않았는데(HANDOFF_DECISIONS 12절 기준 1 · 2 · 3)
 `plan(type=accept, gate=edges)` 가 오면 계획을 만들지 않고 거부한다("1단계는 화면을 볼 수 없다 — 넘겨라"). plan 없이 `decide(accept {edges})` 로
 가도 escalate `{other, detail: 보는 판단 자리(12절 기준 1·2·3)}` · unsure 로 바꾸고 모델의 원래 결정을 남긴다. 두 경우 모두 trace 의
 `view_judgment` 에 적는다. 규칙이 답한 수용(`walk-sweep-accept` · `run-sweep-by-verdict`) · 바닥 재굽기 · `set_role`(기준 8)은 대상이 아니다.
@@ -169,7 +169,7 @@ S5 조치(기준 5 · 6)는 advise 등급이라 명령 틀이 없어 실행되�
 | 가림 | `tools/handoff/agent/redact.py` |
 | 결정 기록 | `tools/handoff/agent/record.py` |
 | 모델 — Gemini · 가짜 · 단가 | `model_gemini.py` · `model_fake.py` · `pricing.py`(2026-11-29 조회 단가) |
-| 프롬프트(판 번호) | `tools/handoff/agent/prompts/agent_v1.md` · `agent_v2.md` + 기준 문서 절(`prompt.py` — v1 은 원문 `{{POLICY}}`, v2 는 거른 `{{POLICY_FILTERED}}`) |
+| 프롬프트(판 번호) | `tools/handoff/agent/prompts/agent_v1.md` · `agent_v2.md` + 기준 문서 절(`prompt.py` — 프롬프트 agent_v1 은 원문 `{{POLICY}}`, 프롬프트 agent_v2 는 거른 `{{POLICY_FILTERED}}`) |
 | 보는 판단 자리 · 실행 계획 조건 · 누출 거르기 | `tools/handoff/agent/policy.py` |
 | CLI | `tools/handoff/agent/main.py` |
 | 역할표 옵션 도구 | `tools/review/set_clip_option.py` |
