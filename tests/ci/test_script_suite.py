@@ -55,6 +55,8 @@ RUN = [
     "test_handoff_agent_eval.py",   # 에이전트 CLI · 오프라인 평가 실행기 · 재현 사례 사본 준비 (가짜 모델)
     # 2026-12-01 — HTTP 승인 창구 1단계: 승인된 대기 계획 실행 (끝까지 실행, 가짜 모델 · 가짜 실행기)
     "test_handoff_resume.py",
+    # 2026-12-02 — HTTP 승인 창구 2단계: HTTP 층 (TestClient · 가짜 모델 · 가짜 실행기, requirements-ci 의 fastapi)
+    "test_handoff_http.py",
 ]
 
 MIRROR = "미러 필요"
@@ -70,7 +72,6 @@ SKIP = {
     "test_gate_s2.py": NO_REAL,
     "test_gate_g2.py": NO_REAL,
     "test_handoff_live.py": MIRROR,     # 2026-11-29 — 맥 미러 run 6건으로 live 대 평가 세트 S5 비교
-    "test_handoff_http.py": "FastAPI 필요",   # 2026-12-02 — HTTP 승인 창구 2단계. CI 의존성과 함께 3단계에서 RUN 으로 옮긴다
 }
 
 TAIL = 30
@@ -88,9 +89,12 @@ CASES = [pytest.param(n, id=n) for n in RUN] + \
 
 
 @pytest.mark.parametrize("name", CASES)
-def test_script(name):
+def test_script(name, capsys):
     r = subprocess.run([sys.executable, str(TESTS / name)], cwd=REPO,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=TIMEOUT_S)
     if r.returncode != 0:
         tail = "\n".join(r.stdout.splitlines()[-TAIL:])
         pytest.fail(f"{name} 종료 코드 {r.returncode} — 출력 마지막 {TAIL}줄:\n{tail}", pytrace=False)
+    lines = r.stdout.splitlines()
+    with capsys.disabled():                  # 통과한 시험도 검사 수 · 마지막 줄을 CI 로그에 남긴다(건너뜀으로 끝난 0 과 구별)
+        print(f"\n    [{name}] ✅ {sum('✅' in l for l in lines)}개 · 마지막 줄: {(lines or [''])[-1][:160]}")

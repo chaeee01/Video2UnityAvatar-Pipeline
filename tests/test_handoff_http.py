@@ -450,7 +450,9 @@ def main():
           "GrantedApproval(" not in (REPO / "tools/handoff/agent/resume.py").read_text()
           and "RS.GrantedApproval(" in (REPO / "tools/handoff/http/app.py").read_text())
 
-    print("\n" + ("✅ 전부 통과" if OK else "❌ 실패 있음"))
+    same = Path(EXEC_PY).resolve() == Path(sys.executable).resolve()
+    print("\n" + ("✅ 전부 통과" if OK else "❌ 실패 있음")
+          + f" (실행용 인터프리터: {'이 인터프리터' if same else '다른 인터프리터 ' + Path(EXEC_PY).name})")
     return 0 if OK else 1
 
 
