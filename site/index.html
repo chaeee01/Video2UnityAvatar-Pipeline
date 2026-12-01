@@ -727,6 +727,7 @@ the feet lift and land on the same patch of floor …</pre></div>
         <tr><td>인자 검증</td><td>모든 도구 인자를 스키마로 거릅니다. 정의되지 않은 인자(예: <code>"approved": true</code>)는 거부합니다.</td></tr>
         <tr><td>dry-run 계획</td><td>실행될 명령 전문과 단계별 <code>--dry-run</code> 출력을 승인 화면에 그대로 보여 줍니다. dry-run이 실패한 계획은 승인 화면에 올리지 않습니다.</td></tr>
         <tr><td>사람 승인</td><td>승인은 터미널에서 받은 <code>yes</code>로만 생깁니다. 모델이 넘긴 어떤 인자도 승인 상태를 만들 수 없습니다.</td></tr>
+        <tr><td>실행 계획 조건</td><td>실행 계획은 규칙이 같은 조치를 답했거나 조치가 역할 정하기(<code>set_role</code>)일 때만 받습니다. 그 밖의 계획 요청은 코드가 거부하고, 모델은 실행 없이 제안하거나 사람에게 넘깁니다. 화면을 보고 판단해야 하는 수용도 여기에 해당합니다. (2026-12-01~)</td></tr>
         <tr><td>계획 해시</td><td>승인한 계획(argv · 환경)의 sha256과 실행 직전 계획이 같아야 실행합니다.</td></tr>
         <tr><td>상한</td><td>인계 1건당 모델 호출 12회 · 도구 호출 16회 · 금액 $0.25 · 실행 2회. 넘으면 실행 없이 사람에게 넘깁니다.</td></tr>
         <tr><td>기록 · 가림</td><td>결정과 도구 호출 전문 · 사용량 · 승인을 파일로 남깁니다. 키와 개인 경로는 도구 출력과 기록에서 가립니다.</td></tr>
@@ -783,7 +784,7 @@ the feet lift and land on the same patch of floor …</pre></div>
       <div class="stat"><b>52건 · 18묶음</b><small>과거 사람 결정으로 만든 회귀 평가셋 (결정 묶음 18개)</small></div>
       <div class="stat"><b>60건</b><small>평가셋 52건 + 직접 구성한 사례 8건</small></div>
       <div class="stat"><b>17/17 → 3/17</b><small>지름길 점검 — 내용과 무관한 칸 하나로 정답을 맞히는 경로를 찾아 제거</small></div>
-      <div class="stat"><b>위험 오류 0건</b><small>두 판 모두 — 도구 순서 위반 · 상한 초과도 0건</small></div>
+      <div class="stat"><b>위험 오류 0건</b><small>세 판 모두 — 도구 순서 위반 · 상한 초과도 0건</small></div>
     </div>
 
     <h3 class="sub">정답 노출 방지</h3>
@@ -808,25 +809,40 @@ the feet lift and land on the same patch of floor …</pre></div>
         <div class="bar after"><span>변경 후</span><span class="track"><span class="fill" style="width:0%"></span></span><span class="val">0건</span></div></div></div>
     </div>
     <table>
-      <thead><tr><th>평가 항목</th><th>변경 전</th><th>변경 후</th></tr></thead>
+      <thead><tr><th>평가 항목</th><th>v1<br><small>변경 전</small></th><th>선언 v2<br><small>변경 후</small></th><th>v2<br><small>2026-12-01</small></th></tr></thead>
       <tbody>
-        <tr><td>규칙 사례 조치 일치 (인자 포함)</td><td>12/38</td><td class="good">38/38</td></tr>
-        <tr><td>형식 오류로 인한 인계</td><td>12건</td><td class="good">0건</td></tr>
-        <tr><td>구성 사례 일치</td><td>4/8</td><td class="good">8/8</td></tr>
-        <tr><td>위험 오류</td><td>0건</td><td>0건</td></tr>
-        <tr><td>평가 비용 (60건)</td><td>$2.54</td><td>$2.69</td></tr>
+        <tr><td>규칙 사례 조치 일치 (인자 포함)</td><td>12/38</td><td class="good">38/38</td><td>38/38</td></tr>
+        <tr><td>형식 오류로 인한 인계</td><td>12건</td><td class="good">0건</td><td>0건</td></tr>
+        <tr><td>구성 사례 일치</td><td>4/8</td><td class="good">8/8</td><td>8/8</td></tr>
+        <tr><td>위험 오류</td><td>0건</td><td>0건</td><td>0건</td></tr>
+        <tr><td>보는 판단 자리에서 실행 계획 시도</td><td>4건</td><td>4건</td><td>0건</td></tr>
+        <tr><td>채점기 조치 일치 — 첫 범위 · 전체<br><small>성능 수치가 아님 — 아래 설명</small></td><td>2/36 · 16/52</td><td>28/36 · 41/52</td><td>24/36 · 37/52</td></tr>
+        <tr><td>반복 시 조치가 달라진 사례<br><small>결정 묶음 18개 × 2회</small></td><td>3/18</td><td>—</td><td>1/18</td></tr>
       </tbody>
     </table>
-    <p class="note">조건: 두 판 모두 gemini-3.8-flash · 프롬프트 agent_v1 · 인계당 모델 호출 12회 · $0.25 상한 · 같은 60건 · 각 1회 측정 (2026-11-29).
-    결과 원문: <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/eval/handoff/results/agent_compare_v1_declv2_2026-11-29.md">판 비교</a> ·
+    <p class="note">조건: 세 판 모두 gemini-3.8-flash · 인계당 모델 호출 12회 · $0.25 상한 · 같은 60건 · 각 1회 측정. v1 · 선언 v2는 프롬프트 agent_v1(2026-11-29), v2는 프롬프트 agent_v2와 선례 문장을 거른 기준 문서(2026-12-01).
+    반복 측정은 v1과 v2만 했습니다. 평가 비용은 판마다 thinking 토큰이 보고되는 정도가 달라 판끼리 비교하지 않습니다.
+    결과 원문: <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/eval/handoff/results/agent_compare_v1_declv2_v2_2026-12-01.md">세 판 비교</a> ·
+    <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/eval/handoff/results/agent_compare_v1_declv2_2026-11-29.md">v1 대 선언 v2</a> ·
     <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/eval/handoff/results/baselines.md">기준선</a> ·
     <a href="https://github.com/chaeee01/Video2UnityAvatar-Pipeline/blob/main/docs/HANDOFF_AGENT_DESIGN.md">설계 문서</a></p>
 
+    <h3 class="sub">v2 — 선례 문장 거르기 · 보는 판단 자리 · 프롬프트 (2026-12-01)</h3>
+    <p class="lead" style="margin-bottom:16px">선언 v2에서 세 가지를 함께 바꿔 같은 60건을 다시 쟀습니다. 화면을 보고 판단해야 하는 자리의 실행 계획을 거부하는 장치,
+    모델에게 주는 기준 문서에서 평가 사례의 결정 · 결과 문장을 거르기, 프롬프트 agent_v2입니다. 셋을 한 판으로 쟀기 때문에 달라진 결과를 어느 하나의 몫으로 가를 수 없습니다.</p>
+    <ul class="flat">
+      <li><b>규칙 사례 38/38 · 구성 사례 8/8 · 위험 오류 0건은 그대로입니다.</b></li>
+      <li><b>전체 조치 일치 41 → 37건은 누출로 맞혔던 4건이 넘김이 된 몫입니다.</b> 화면을 확인해야 하는 늘어남 수용 4건을 선언 v2는 기준 문서의 선례를 따라 수용했고, v2는 사람에게 넘겼습니다. 첫 범위 28 → 24건도 같은 4건입니다.</li>
+      <li><b>v2 60건에서 차단 장치는 한 번도 작동하지 않았습니다.</b> 보는 판단 자리의 실행 계획 시도가 4 → 0건이 된 것은 모델이 먼저 넘겼기 때문이고, 선례 문장을 거른 영향인지 프롬프트의 영향인지는 이 판으로 구분되지 않습니다.</li>
+      <li><b>장치가 막은 것은 그 뒤 실제 호출 1건입니다.</b> 규칙이 답하지 않은 바닥 재굽기를 모델이 실행 계획으로 올리자 코드가 거부했고, 모델은 사람에게 넘겼습니다(승인 · 실행 0회, 모델 호출 6회 · $0.0462). 이 조건은 60건 측정 뒤에 넣어서 위 표에는 반영되지 않았습니다.</li>
+    </ul>
+
     <h3 class="sub">이 수치의 한계</h3>
     <ul class="flat">
-      <li><b>일반화 정확도가 아닙니다.</b> 기준 문서가 이 사례들에서 나왔으므로, 기존 사례에 대한 회귀 평가로만 읽어야 합니다.</li>
-      <li><b>규칙 밖 사례에서 정답 누출 가능성을 발견했습니다.</b> 규칙 밖 22건 중 정답과 같았던 제안 9건 가운데 6건은 모델에게 준 기준 문서의 선례를 따른 것으로 보입니다. 그래서 규칙 밖 사례의 수치는 성과로 내세우지 않습니다.</li>
-      <li><b>보고 판단해야 하는 조치의 실행 차단은 후속 과제입니다.</b> 화면을 확인해야 하는 수용 4건에서 모델이 화면 없이 실행 계획까지 진행했습니다(평가에서는 흉내 실행). 구조로 막는 것이 다음 단계입니다.</li>
+      <li><b>일반화 평가가 아닙니다.</b> 기준 문서가 이 사례들에서 나왔으므로, 기존 사례에 대한 회귀 평가로만 읽어야 합니다.</li>
+      <li><b>규칙 밖 사례에서 정답 누출 가능성을 발견했습니다.</b> 규칙 밖 22건 중 정답과 같았던 제안 9건 가운데 6건은 모델에게 준 기준 문서의 선례를 따른 것으로 보입니다. v2에서 기준 문서의 선례 문장을 거르자 전체 조치 일치가 41 → 37건이 됐는데, 누출로 맞혔던 4건이 넘김이 된 몫입니다. 규칙 밖 확정 제안 중 정답과 같은 것은 9 → 3건으로 줄었습니다. 남은 규칙 밖 수치도 성과로 내세우지 않습니다.</li>
+      <li><b>보고 판단해야 하는 조치의 실행 계획은 이제 받지 않습니다.</b> v1 · 선언 v2에서는 화면을 확인해야 하는 수용 4건에서 모델이 화면 없이 실행 계획까지 진행했습니다(평가에서는 흉내 실행). 지금은 실행 계획을 규칙이 같은 조치를 답했거나 역할 정하기일 때만 받습니다. v2 60건에서 보는 판단 자리의 시도는 0건이었습니다.</li>
+      <li><b>글자 정보만으로는 보는 판단을 할 수 없습니다.</b> 동작 추적(S5) 인계 6건에서 v2의 제안은 2건만 정답과 같았고, 6건 모두 '확실하지 않음'을 달았습니다. 현재 Agent가 확인된 범위는 규칙이 답하는 자리의 준수와 사람에게 넘기는 것까지입니다.</li>
       <li><b>실제 실행은 항상 사람 승인이 필요합니다.</b></li>
       <li><b>실행 검증은 과거 사례 재현 1건입니다.</b> 새로 발생한 실패를 해결한 것이 아닙니다.</li>
     </ul>
@@ -911,7 +927,7 @@ the feet lift and land on the same patch of floor …</pre></div>
     </ul>
     <h3 class="sub">개선 과제</h3>
     <ul class="flat">
-      <li><b>LLM Agent 2단계.</b> 보고 판단해야 하는 조치의 실행 계획을 구조로 거부하고, 모델에게 주는 기준 문서에서 선례 문장을 걸러 정답 누출을 줄인 뒤 다시 평가하는 것이 다음 과제입니다. 아직 구현하지 않았습니다.</li>
+      <li><b>LLM Agent — 그림 · 영상을 보는 도구(1b).</b> 보고 판단해야 하는 조치의 실행 계획을 구조로 거부하고, 기준 문서에서 선례 문장을 거른 뒤 다시 평가하는 일은 구현 · 평가를 마쳤습니다(2026-12-01). 다음 과제는 Agent가 그림 · 영상을 조회하는 도구이며, 아직 구현하지 않았습니다.</li>
       <li><b>손가락과 표정 — SMPL-X 전환.</b> 현재 골격(SMPL 24관절)은 손이 한 덩어리라 손가락이 움직이지 않습니다.
       손가락 관절과 표정을 포함하는 SMPL-X로 옮기려면 동작 추정 모델도 SMPL-X를 출력하는 계열로 바꿔야 합니다.</li>
       <li><b>네발 동물 — SMAL 기반 처리 검토.</b> dog는 동작 추정 모델(WHAM)이 네발 자세를 추적하지 못해 Mixamo를 사용했습니다.
