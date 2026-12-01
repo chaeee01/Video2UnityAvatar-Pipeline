@@ -53,6 +53,8 @@ RUN = [
     "test_set_clip_option.py",      # 역할표 옵션 도구 — 허용 키 2개 · 백업 · dry-run · 거부
     "test_handoff_agent.py",        # 인계 에이전트 루프 — 가짜 모델 대본(승인 · 상한 · 규칙 · 인자 · 키 누출)
     "test_handoff_agent_eval.py",   # 에이전트 CLI · 오프라인 평가 실행기 · 재현 사례 사본 준비 (가짜 모델)
+    # 2026-12-01 — HTTP 승인 창구 1단계: 승인된 대기 계획 실행 (끝까지 실행, 가짜 모델 · 가짜 실행기)
+    "test_handoff_resume.py",
 ]
 
 MIRROR = "미러 필요"
