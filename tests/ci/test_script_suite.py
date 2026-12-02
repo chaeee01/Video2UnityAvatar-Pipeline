@@ -74,6 +74,9 @@ SKIP = {
     "test_handoff_live.py": MIRROR,     # 2026-11-29 — 맥 미러 run 6건으로 live 대 평가 세트 S5 비교
 }
 
+# 의존성이 없으면 스스로 건너뛰고 0 으로 끝나는 시험 — CI 에서는 그 길을 실패로 본다(맥에서 손으로 돌릴 때의 건너뜀은 그대로)
+MUST_RUN = {"test_handoff_http.py": "requirements-ci.txt 의 fastapi · starlette · pydantic · httpx"}
+
 TAIL = 30
 TIMEOUT_S = 900
 
@@ -96,5 +99,9 @@ def test_script(name, capsys):
         tail = "\n".join(r.stdout.splitlines()[-TAIL:])
         pytest.fail(f"{name} 종료 코드 {r.returncode} — 출력 마지막 {TAIL}줄:\n{tail}", pytrace=False)
     lines = r.stdout.splitlines()
+    n_ok = sum("✅" in l for l in lines)
     with capsys.disabled():                  # 통과한 시험도 검사 수 · 마지막 줄을 CI 로그에 남긴다(건너뜀으로 끝난 0 과 구별)
-        print(f"\n    [{name}] ✅ {sum('✅' in l for l in lines)}개 · 마지막 줄: {(lines or [''])[-1][:160]}")
+        print(f"\n    [{name}] ✅ {n_ok}개 · 마지막 줄: {(lines or [''])[-1][:160]}")
+    if name in MUST_RUN and (n_ok == 0 or any(l.startswith("건너뜀") for l in lines)):
+        pytest.fail(f"{name} 는 CI 에서 실제로 돌아야 한다 — 건너뜀으로 끝났거나 검사 0개 "
+                    f"(의존성 누락? {MUST_RUN[name]}):\n" + "\n".join(lines[-TAIL:]), pytrace=False)
