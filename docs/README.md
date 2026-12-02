@@ -19,6 +19,7 @@
 | 입력 영상 일괄 생성 스크립트(Veo 3.1 · Gemini Omni Flash) | 완료 — 영상 평가 · 선택은 사람 | [VIDEO_GENERATION.md](VIDEO_GENERATION.md) |
 | 인계 결정 기록 형식 · 평가 세트 · 채점기 · 비교 기준 | 완료 | [HANDOFF_DECISIONS.md](HANDOFF_DECISIONS.md) |
 | 인계 처리 에이전트 1단계(Gemini API Function Calling, 사람 승인 실행) | 완료 — 시험 볼륨 사본에서만 실행 | [HANDOFF_AGENT.md](HANDOFF_AGENT.md) |
+| 인계 HTTP 승인 창구(승인 대기 계획을 HTTP 로 승인 · 실행) | 완료 — 127.0.0.1 전용 · 사람이 직접 띄운 서버 · 시험 볼륨 사본 | [HANDOFF_AGENT 10절](HANDOFF_AGENT.md#10-http-승인-창구-2026-12-02--설계-b) |
 | 공개 페이지(GitHub Pages) | 운영 중 | <https://chaeee01.github.io/Video2UnityAvatar-Pipeline/> |
 
 ### 최신 검증 결과
@@ -29,6 +30,7 @@
 | CI | 시험 파일 33개 중 25 통과 · 8 건너뜀(미러 · Blender 필요) | 2026-11-29 · main `ff3cc85` 실행 로그 | Actions `tests` |
 | G4 납품 클립 역검증 | 98편 PASS 85 · ACCEPTED 13 · CHECK 0 (dog 제외) | 2026-10-26 | PROJECT_STATUS 10/26 항목 |
 | 에이전트 폐루프 재현 1건 | G4 바닥 CHECK → 승인 → BAKE 재실행 → PASS · 모델 호출 8 · 도구 호출 8 · $0.0681 | 2026-11-29 · 과거(10/26) 사례를 사본에서 재현 | HANDOFF_AGENT 7절 |
+| 에이전트 HTTP 승인 재현 1건 | 같은 사례 · HTTP 승인 → 실행 19초 → G4 PASS · 모델 호출 6 · $0.0486 | 2026-12-02 · agent_v2 · 사람이 직접 띄운 서버 | HANDOFF_AGENT 10절 |
 | 에이전트 오프라인 평가(60건) | 규칙 사례 인자 포함 일치 12/38(1차) → 38/38(2차 · 3차), 위험 오류 0 | 2026-11-29 · 12-01 · gemini-3.8-flash · 판마다 1회 · **성능 주장이 아닌 회귀 평가** | [AGENT_EVALUATION.md](AGENT_EVALUATION.md) |
 | 제작 현황 | 캐릭터 12종 · 클립 135편 누적 제작 / 출시 게임 적용 10종 · 115편 | 2026-11-23 / 2026-11-02 | PROJECT_STATUS 11/02 · 11/23 항목 |
 
@@ -69,7 +71,7 @@
 | [G3_BACKCHECK.md](G3_BACKCHECK.md) | G3 재투영 일관성 기준값의 근거(88편 역검증) |
 | [QUICKSTART.md](QUICKSTART.md) | 영상 1편 → 리깅된 FBX 짧은 판(검증된 범위 표시) |
 | [CONVENTIONS.md](CONVENTIONS.md) | 경로 · CLI · 좌표 · 단위 규약과 틀리기 쉬운 곳 |
-| [HANDOFF_AGENT.md](HANDOFF_AGENT.md) | 인계 처리 에이전트 — 사용법 · 도구 · 상한 · 사람 승인 · 구조상 보장 · 판 이력 |
+| [HANDOFF_AGENT.md](HANDOFF_AGENT.md) | 인계 처리 에이전트 — 사용법 · 도구 · 상한 · 사람 승인 · 구조상 보장 · 판 이력 · HTTP 승인 창구 |
 | [HANDOFF_AGENT_DESIGN.md](HANDOFF_AGENT_DESIGN.md) | 에이전트 설계안 — 범위 · 안전 원칙 · 평가 설계 · 단계 |
 | [HANDOFF_DECISIONS.md](HANDOFF_DECISIONS.md) | 결정 기록 형식 · 행동 목록 · 규칙 · 채점 정의 · 사람이 정한 기준 |
 | [AGENT_EVALUATION.md](AGENT_EVALUATION.md) | 에이전트 평가 안내 — 평가 세트 · 비교 기준 · 지름길 점검 · 60건 결과 · 한계 · 재현 방법 |
