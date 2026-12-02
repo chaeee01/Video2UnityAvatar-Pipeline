@@ -152,7 +152,7 @@ S5 조치(기준 5 · 6)는 advise 등급이라 명령 틀이 없어 실행되�
       --character lurker --clip-key idle --run run_lurker_idle_20261015_063849 [--dry-run]
   ```
 
-  원본은 읽기만, 사본 약 176 MB(27개 — 2026-11-29 dry-run). 사본의 역할표에서 그 항목만 결정 당시 상태(source = source_prev,
+  원본은 읽기만, 사본 183.2 MB(226개 — 2026-12-02 dry-run, 11/29 두 번째 준비의 MANIFEST 와 같은 목록. 27개는 02_sam2 를 빠뜨린 11/29 첫 dry-run 의 수치). 사본의 역할표에서 그 항목만 결정 당시 상태(source = source_prev,
   ground_align false)로 되돌리고 전후 · 모든 파일 sha256 을 `MANIFEST.txt` 에 남긴다. 그다음 사람이
   `PIPELINE_VOL=<새 폴더>/vol orchestrate.py --motion --character lurker --name lurker_idle --resume` 로 G4 바닥 CHECK(종료 코드 2)까지
   재현하고(수치가 10/26 과 다르면 멈춤), 에이전트가 맡는다. 성공 기준은 게이트 재판정 PASS.
@@ -176,6 +176,9 @@ S5 조치(기준 5 · 6)는 advise 등급이라 명령 틀이 없어 실행되�
 | 오프라인 평가 · 사본 준비 | `tools/eval/eval_handoff_agent.py` · `tools/eval/prepare_agent_volume.py` |
 | 시험 (가짜 모델, CI) | `tests/test_handoff_agent.py` · `tests/test_handoff_agent_eval.py` · `tests/test_set_clip_option.py` |
 | 의존성 (CI 밖) | `requirements-agent.txt` |
+| 승인된 대기 계획 실행 (10절) | `tools/handoff/agent/resume.py` · 시험 `tests/test_handoff_resume.py` |
+| HTTP 승인 창구 (10절) | `tools/handoff/http/`(`app.py` · `store.py` · `jobs.py` · `models.py` · `serve.py`) · 시험 `tests/test_handoff_http.py` |
+| 의존성 — HTTP 승인 창구 (CI 밖, 서버용) | `requirements-http.txt` (CI 는 `requirements-ci.txt` 의 fastapi · starlette · pydantic · httpx) |
 
 ## 9. 판 이력
 
@@ -245,3 +248,77 @@ ANY) · 같은 상한(인계당 모델 호출 12 · $0.25)으로 1회씩 잰다.
   근거 없이 실행 계획을 올리는 것보다 넘기는 쪽을 택했다. 60건을 다시 돌리지 않았으므로 3차 점수표(37/52)에는 이 변화가 반영되지 않았다.
   흔들림 판은 반복 결과에 도구 인자(plan 의 type)가 없어 이 칸을 정확히 셀 수 없다(규칙 밖에서 plan 이 있었던 것은 1차 `listener_fall_front` 두 회차, 3차 0) — 반복 결과에도
   도구 인자를 남기는 것은 백로그(PROJECT_STATUS 12/01).
+
+## 10. HTTP 승인 창구 (2026-12-02 — 설계 B)
+
+비대화형 루프(`--non-interactive`)가 남긴 승인 대기 파일을 계약으로 삼아, 사람이 HTTP 로 승인한 **그 계획 하나만** 실행한다.
+루프의 "실제 실행은 터미널 승인만" 규칙(`loop.py`)은 그대로다 — 실행 입구가 하나(`agent/resume.py`) 늘어난다.
+
+**구조**
+
+| 파일 | 하는 일 |
+|---|---|
+| `agent/resume.py` | 승인 대기 파일 실행. 검사 순서: 한 번만 → 승인 인자 → 대기 파일 해시 → 명령 틀 재생성 해시 → run 상태 지문 → 실제 데이터 · 인터프리터 → 사용 표지. 새 결정 기록을 쓰고, 되돌리기는 하지 않는다 |
+| `http/app.py` | 요청 4개, 루프백 · Host · 토큰 검사, 승인 코드, 만료, 상한 |
+| `http/store.py` | 상태 파일 `run/handoff/http_<id>.json`(0600), run 잠금 `.http_lock`, 재시작 훑기 |
+| `http/jobs.py` | 작업자 1개 — 에이전트 단계(계획 시점 지문 기록)와 실행 단계 |
+| `http/serve.py` | 시작 인자, 127.0.0.1 강제, 토큰 파일 |
+
+**요청 4개** — 모두 `Authorization: Bearer` 필수(예외 경로 없음).
+
+| 요청 | 하는 일 · 응답 |
+|---|---|
+| `POST /handoffs` | 본문 `{run, handoff?, character?}` → 202. 404 · 409(인계 자리가 아님 · run 잠금) · 422 · 429(서버 상한) |
+| `GET /handoffs/{id}` | 상태 · 결정 · 사용량 · 도구 호출 기록(가림) · 기록 파일 · 실행 결과 |
+| `GET /handoffs/{id}/plan` | 대기 파일 그대로(터미널 승인 화면과 같은 글 · argv 절대 경로 포함) |
+| `POST /handoffs/{id}/approval` | 본문 `{decision, plan_id, plan_hash, code, note?}` → 202(실행) · 200(거절) · 401(토큰 · 코드) · 409(상태 · 계획 · stale) · 410(만료) · 422 |
+
+**상태** — queued → running → awaiting_approval → executing → completed · changed · escalated · unverified · stopped.
+승인 전에 끝나는 상태: decided · rejected · expired · stale · invalidated(코드 5번 틀림) · error · interrupted(재시작 때 진행 중이던 것 — 다시 실행하지 않는다).
+실행 전 검사의 거부(지문 · "한 번만" 제외)는 실행 0 이고 새 코드로 다시 승인 대기가 된다.
+
+**안전장치**
+- 127.0.0.1 에만 묶는다(`--host` 가 다르면 띄우지 않는다). client · Host 헤더가 루프백이 아니면 403.
+- 토큰은 시작 때 새로 만들어 `~/.config/v2ua-handoff/token`(0600, 폴더 0700)에 둔다. 화면에 찍지 않고 종료 때 지운다. 환경 변수로 받는 길은 없다.
+- 일회용 승인 코드는 서버 표준 출력에만 찍고, 상태 파일에는 sha256 만 둔다(`hmac.compare_digest` 대조).
+  5번 틀리면 그 승인 대기는 무효다. 서버를 다시 켜면 새로 발급하고 옛 코드는 거부한다. 승인 · 거절이 받아들여질 때 소모된다.
+- 실행 조건: 계획 해시 · 명령 틀 재생성 · run 상태 지문(계획 시점) 대조, 한 번만(O_EXCL 표지).
+- 승인 시간 제한 12시간, 서버 전체 상한 3건 — 둘 다 시작 인자로만 바꾼다.
+- 요청 본문은 `extra=forbid`. 422 응답에 입력값을 싣지 않는다.
+- `/docs` · `/redoc` · `/openapi.json` 은 끈다(FastAPI 기본값은 토큰 없이 열리고 jsdelivr CDN 스크립트를 판 고정 없이 불러온다).
+
+**사용법** — 사람이 자기 터미널 창 1에서 서버를 띄우고, 창 2에서 curl 로 생성 · 상태 · 계획을 본 뒤, 서버 화면에 찍힌 승인 줄을 그대로 붙여 넣는다.
+
+```bash
+~/.venvs/handoff-http/bin/python tools/handoff/http/serve.py --data-root <사본>/vol/data --model gemini-3.8-flash \
+    --prompt-version agent_v2 --exec-python /usr/bin/python3
+```
+
+**한계**
+- 승인 코드의 보장은 **사람이 자기 터미널에서 직접 서버를 띄우고 그 표준 출력을 본인만 볼 때만** 성립한다 — 다른 프로세스(Claude Code 포함)가
+  서버를 띄우거나 출력을 파일 · 로그로 돌리면 성립하지 않는다. 승인 줄 · 코드는 채팅 · 메모 · 이슈에 붙이지 않는다.
+- 토큰 파일은 같은 macOS 사용자의 어떤 프로세스든 읽을 수 있다(토큰만으로는 승인할 수 없다 — 코드가 더 필요하다). 코드는 보낸 쪽(client)에 묶이지 않는다.
+- 승인 curl 줄은 셸 기록에 남는다. 승인 · 거절이 받아들여지면 그 코드는 무효지만, 계획 해시 불일치(409)로 거부된 경우에는 유효한 코드가 셸 기록에 남는다.
+  요청이 도는 동안 프로세스 목록의 curl 인자로도 보인다.
+- 서버 전체 상한은 "서버를 한 번 켠 동안" 이다 — 다시 켜면 0부터 센다.
+- 서버를 동시에 둘 띄우는 경우는 지원하지 않는다 — 토큰 파일이 사용자당 하나(`serve.py` 의 고정 경로)라 데이터 뿌리가 달라도 덮인다.
+  강제 종료(SIGKILL)로 남은 토큰 파일은 다음 시작 때 덮인다.
+- 고정한 FastAPI 0.128.8 · starlette 0.49.3 · uvicorn 0.39.0(맥 Python 3.9 를 지원하는 마지막 판)은 더 이상 보안 수정을 받지 않는다.
+- `after()` 가 None 인 조합(S5 인계의 `set_role`)은 대역으로만 시험했다.
+
+**재현 결과 실측 (2026-12-02, 사본 `~/agent_test_1202`)** — 7절의 재현 사례(10/26 lurker `idle` 바닥 인계), 인계 `h2026120209503317648c` · 계획 `3b3680852f0a`.
+
+| | 12/02 HTTP 승인 | 11/29 터미널 승인 |
+|---|---|---|
+| 프롬프트 | agent_v2 | agent_v1 |
+| 모델 호출 · 도구 호출 | 6 · 6 | 8 · 8 |
+| 토큰 (입력 / 출력) | 63,658 / 222 | 88,629 / 439 |
+| 금액 | $0.0486 | $0.0681 |
+| 대기 → 승인 | 19분 33초(사람) | — (터미널 즉시) |
+| 실행 | 19초(BAKE · G4 · CLIPFBX) | BAKE 지시 → G4 18초 |
+| 결과 | G4 바닥 CHECK(−0.0657 · 연속 13) → PASS(−0.02 · 0), 10/26 최종 판정과 31칸(경로 칸 2개 제외) 일치 | 같은 판정 |
+
+- 11/29 기록의 30칸과의 차이는 세는 방식 차이로 보이나 11/29 의 세는 방식은 확인하지 못했다.
+- 호출 수 차이는 설계 B 에 실행 · decide 호출이 없는 몫이고 프롬프트 판도 다르다 — 그대로 비교하는 수치가 아니다.
+- `~/data` 원본 226개 sha256 불변. 토큰 · 코드 · 키 문자열은 기록 · 상태 파일에서 0건. 증거 `~/data_verify_http_1202/`.
+- 대기 때 trace 에 `request_approval` 호출 기록이 빠진다(loop 동작 — PROJECT_STATUS 9절 백로그).
