@@ -1543,6 +1543,12 @@ WHAM betas(체형) + 키프레임 pose(자세) → 그 좀비와 같은 자세·
     G4 바닥 CHECK(−0.0657 · 연속 13) → PASS(−0.02 · 0), 10/26 최종 판정과 31칸(경로 칸 2개 제외) 일치. agent_v2 모델 호출 6 · 도구 호출 6 · $0.0486, 실행 19초(BAKE · G4 · CLIPFBX).
     `~/data` 원본 226개 sha256 불변, 토큰 · 코드 · 키 문자열 0건. 증거 `~/data_verify_http_1202/`(README · sha256).
   - **정정**: HANDOFF_AGENT 7절 사본 크기 "약 176 MB(27개)" → 183.2 MB(226개) — 27개는 02_sam2 를 빠뜨린 11/29 첫 dry-run 의 수치.
+- **2026-12-02 — 공개 페이지 · 문서: CI 숫자와 HTTP 승인 창구 반영 (main 직접, 문서 전용)**:
+  - CI 숫자를 시험 파일 35개 중 27 통과 · 8 건너뜀(main `aaff02b` 실행)으로 고쳤다. `README.md` · `docs/README.md` · `CLAUDE.md`(`e826b89`), `site/`(`6e5f89b`).
+  - `site/` CI 절의 시험 대상 문장을 README CI 절에 맞췄다.
+  - `site/` Agent 절에 "두 번째 승인 창구 — 로컬 HTTP 승인" 소제목 · 표 6행 · 한계 줄을 더했다. 흐름도 Human Approval 칸과 "사람 승인" 행에 HTTP 승인을 더했다(`2b80322`). 근거는 HANDOFF_AGENT 10절이다.
+  - 개요 문단에 Agent · 평가 세트 안내 한 문장을 더했다(`0d7f479`).
+  - 출처 링크(HANDOFF_AGENT 10절 앵커)는 사용자가 눌러 확인했다.
 
 ## 9. 다음 단계 (우선순위)
 
