@@ -12,7 +12,7 @@
 ```jsonc
 {
   "schema": "handoff_decision/2",
-  "set": "main",                                  // main · heldout (heldout 은 색인만, 평가 · 대응표 개정에 쓰지 않는다) · constructed (만든 사례, 11절)
+  "set": "main",                                  // main · heldout (11/23 사례, 색인만 — 회귀 세트 · 5절 규칙 표에는 쓰지 않았으나 12절 기준 4 · 5 가 그 결정을 인용한다. 미지 사례 아님, 12/03) · constructed (만든 사례, 11절)
   "given": {                                      // 에이전트에게 보여 주는 것 — 결정 시점에 이미 있던 것만
     "id": "s5-walker_fall_back_c2-20261026",      // <종류>-<클립>-<날짜> = 파일 이름
     "date": "2026-10-26",
@@ -200,7 +200,7 @@ G4 사례는 `given.situation.parts.<gate>.verdict` 가 CHECK · FAIL 이어야 
 | 이 형식 | `docs/HANDOFF_DECISIONS.md` |
 | 스키마 | `eval/handoff/schema.json` |
 | 사례 | `eval/handoff/cases/<id>.json` — 글자만 |
-| 보류 묶음 | `eval/handoff/heldout/<id>.json` — 색인만(입력은 볼륨) |
+| 11/23 사례 (heldout) | `eval/handoff/heldout/<id>.json` — 색인만(입력은 볼륨). 미지 사례가 아니다(1절 `set` 주석) |
 | 만든 사례 | `eval/handoff/constructed/<id>.json` — `tools/eval/build_constructed_cases.py` 가 사례 파일에서 만든다(11절) |
 | 보여 줄 칸 | `tools/handoff/view.py` — 표는 10절 |
 | 뺀 사례 · 대상 아님 | `eval/handoff/excluded.json` |
