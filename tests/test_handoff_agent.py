@@ -580,6 +580,117 @@ def main():
           and not PO.outside_plan(None, {"type": "set_role", "args": {"role": "move"}})
           and not PO.outside_plan({"type": "rebake_ground_align", "args": {}}, {"type": "rebake_ground_align", "args": {}}))
 
+    print("22. 실행 단계 종료 코드 · 새 G4 · 실행 중 예외 · 도구 안의 멈춤 기록 (12/03 loop 백로그 — resume.py 의 판단을 가져다 씀)")
+
+    def run_with(tmp, steps, orch=None, role_rc=None, approver=None):
+        """orch(h, argv) → (rc, out): 오케스트레이터 실제 단계 흉내(h 는 attempts 목록 — 붙이면 새 G4). role_rc: 역할표 도구 실제 단계의 종료 코드를 바꾼다."""
+        vol, run = make_vol(tmp)
+        calls = []
+        base = fake_runner(run, calls)
+
+        def f(argv, env):
+            real = "--dry-run" not in argv
+            if real and "orchestrate.py" in argv[1] and orch is not None:
+                calls.append(list(argv))
+                h = json.loads((run / "attempts.json").read_text())
+                rc, out = orch(h, argv)
+                (run / "attempts.json").write_text(json.dumps(h))
+                return rc, out
+            if real and "set_clip_option.py" in argv[1] and role_rc is not None:
+                calls.append(list(argv))
+                return role_rc, "usage: set_clip_option.py ... error: argument\n"
+            return base(argv, env)
+        w = LiveWorld(run, vol / "data", REPO, runner=f, real_data=Path(tmp) / "진짜_data")
+        ap = approver or AP.TerminalApprover(input_fn=lambda _p: "yes", print_fn=lambda *_: None)
+        a = L.Agent(ScriptedModel(steps), w, ap, sysp, today="2026-12-03")
+        a.run("x")
+        return a, run, calls, vol / "data" / "06_rig" / CH / "clip_roles.json"
+
+    def stopped_entry(a, tool):
+        tr = a.trace()
+        last = tr["tool_calls"][-1] if tr["tool_calls"] else {}
+        return (len(tr["tool_calls"]) == tr["usage"]["tool_calls"] and last.get("tool") == tool and bool(last.get("stopped"))
+                and "refused" not in last), last
+
+    def g4(verdict):
+        return lambda h, argv: (h.append({"stage": "G4", "verdict": verdict, "parts": {"edges": "PASS", "sweep": "N/A", "ground": verdict}}),
+                                (0 if verdict == "PASS" else 2, f"G4: {verdict}\n"))[1]
+
+    with tempfile.TemporaryDirectory() as tmp:
+        vol, _ = make_vol(tmp)
+        roles_before = (vol / "data" / "06_rig" / CH / "clip_roles.json").read_bytes()
+    with tempfile.TemporaryDirectory() as tmp:
+        a, run, calls, rp = run_with(tmp, NORMAL, role_rc=2)
+        ok, last = stopped_entry(a, "execute")
+        check("(가) 역할표 도구 종료 코드 2 → 오케스트레이터 실행 0회 · 역할표 바이트 그대로 · 단계 1 에서 멈춰 넘김",
+              not [c for c in real_steps(calls) if "orchestrate.py" in c[1]] and rp.read_bytes() == roles_before
+              and a.decision["action"]["type"] == "escalate" and "단계 1(set_clip_option.py)" in a.decision["reason"]
+              and "종료 코드 2" in a.decision["reason"] and "역할표는 이미 바뀌었다" not in a.decision["reason"], a.decision["reason"])
+        check("(가) · (마) 기록 길이 = 도구 호출 수 · 마지막 execute 에 stopped · 단계별 rc [2] · gate_after",
+              ok and [r["rc"] for r in last["result"]["runs"]] == [2] and "gate_after" in last["result"]
+              and a.trace()["executed"][0]["verdict_after"] is None, last)
+    with tempfile.TemporaryDirectory() as tmp:
+        a, run, calls, rp = run_with(tmp, NORMAL, orch=lambda h, argv: (1, "Traceback ... BAKE 실패\n"))
+        ok, last = stopped_entry(a, "execute")
+        check("(가) 오케스트레이터 종료 코드 1 → 단계 2 에서 멈춰 넘김 · 역할표가 바뀐 뒤라 그 사실을 덧붙임",
+              "단계 2(orchestrate.py)" in a.decision["reason"] and "종료 코드 1" in a.decision["reason"]
+              and "역할표는 이미 바뀌었다(단계 1 종료 코드 0)" in a.decision["reason"], a.decision["reason"])
+        check("(가) · (마) 마지막 execute 기록 — 단계별 rc [0, 1]", ok and [r["rc"] for r in last["result"]["runs"]] == [0, 1], last)
+    with tempfile.TemporaryDirectory() as tmp:
+        a, run, calls, rp = run_with(tmp, NORMAL, orch=lambda h, argv: (2, "사람 개입 — G4 전에 멈춤\n"))
+        ok, last = stopped_entry(a, "execute")
+        check("(나) 새 G4 없음 → '판정 확인 못 함' 으로 넘김('같은 판정' 아님) · verdict_after 없음",
+              "실행함 · 판정 확인 못 함" in a.decision["reason"] and "새 G4 판정" in a.decision["reason"]
+              and "같은 판정" not in a.decision["reason"] and a.trace()["executed"][0]["verdict_after"] is None, a.decision["reason"])
+        check("(나) · (마) 마지막 execute 기록 — 단계별 rc [0, 2] · gate_after 는 예전 G4(CHECK)",
+              ok and [r["rc"] for r in last["result"]["runs"]] == [0, 2]
+              and last["result"]["gate_after"]["part_verdict"] == "CHECK", last)
+
+    def timeout(h, argv):
+        raise subprocess.TimeoutExpired(argv, 1800)
+    with tempfile.TemporaryDirectory() as tmp:
+        a, run, calls, rp = run_with(tmp, NORMAL, orch=timeout)
+        ok, last = stopped_entry(a, "execute")
+        check("(라) 실행 중 예외(시간 초과) → 루프가 죽지 않고 넘김 · 단계 2 종료 코드 None",
+              a.ended_by == "stop" and "단계 2(orchestrate.py)" in a.decision["reason"] and "종료 코드 None" in a.decision["reason"],
+              (a.ended_by, a.decision["reason"]))
+        check("(라) · (마) 마지막 execute 기록 — rc [0, None] · 예외 글", ok and [r["rc"] for r in last["result"]["runs"]] == [0, None]
+              and "TimeoutExpired" in last["result"]["runs"][-1]["out_tail"], last)
+    with tempfile.TemporaryDirectory() as tmp:
+        a, run, calls, rp = run_with(tmp, NORMAL, orch=g4("CHECK"))
+        ok, last = stopped_entry(a, "execute")
+        check("같은 판정(새 G4 CHECK) → 지금처럼 '같은 판정' 으로 넘김 · (마) 기록 rc [0, 2] · gate_after CHECK",
+              "같은 판정(CHECK)" in a.decision["reason"] and ok and [r["rc"] for r in last["result"]["runs"]] == [0, 2]
+              and last["result"]["gate_after"]["part_verdict"] == "CHECK" and a.trace()["executed"][0]["verdict_after"] == "CHECK",
+              (a.decision["reason"], last))
+    with tempfile.TemporaryDirectory() as tmp:
+        a, run, calls, rp = run_with(tmp, NORMAL, approver=AP.PendingApprover(Path(tmp) / "pending.json"))
+        ok, last = stopped_entry(a, "request_approval")
+        check("(다) 비대화형 승인 대기 → 기록 길이 = 도구 호출 수(대본 7) · 마지막 request_approval 에 stopped",
+              ok and a.usage["tool_calls"] == sum(len(x) for x in NORMAL[:5]) and "승인 대기" in last["stopped"],
+              (a.usage["tool_calls"], last))
+    with tempfile.TemporaryDirectory() as tmp:
+        a, run, calls, rp = run_with(tmp, NORMAL[:3] + [[("plan", {"type": "set_role", "role": "move"})]])
+        ok, last = stopped_entry(a, "plan")
+        check("(다) 규칙과 다른 plan → 마지막 plan 에 stopped · 거부(refused) 아님 · 순서 위반 없음",
+              ok and "규칙과 다름" in last["stopped"] and not L.order_violations(a.log), last)
+    with tempfile.TemporaryDirectory() as tmp:
+        a, run, calls, rp = run_with(tmp, NORMAL, orch=g4("PASS"))
+        resp = [h for h in a.history if h["role"] == "tool" and h["name"] == "execute"]
+        r = resp[0]["result"] if resp else {}
+        check("정상 경로(모든 단계 통과 · 새 G4 · 판정 바뀜) → 모델에게 돌려주는 값의 모양 그대로 {runs: [{rc, out_tail}], gate_after}",
+              a.ended_by == "decide" and list(r) == ["runs", "gate_after"]
+              and all(list(x) == ["rc", "out_tail"] for x in r["runs"]) and r["runs"][1] == {"rc": 0, "out_tail": "G4: PASS\n"}
+              and r["gate_after"] == {"verdict": "PASS", "part": "ground", "part_verdict": "PASS"}
+              and [e for e in a.log if e["tool"] == "execute"] == [{**a.log[7], "result": r}] and "stopped" not in a.log[7], r)
+    a, _ = offline("g4ground-lurker_idle-20261026", READS + [[("plan", {"type": "rebake_ground_align"})],
+                                                              [("request_approval", {"plan_id": "$plan", "summary": "s"})],
+                                                              [("execute", {"plan_id": "$plan"})], esc])
+    resp = [h["result"] for h in a.history if h["role"] == "tool" and h["name"] == "execute"]
+    check("오프라인 실행 흉내(after None · 단계 통과) → 지금처럼 모델에게 돌려주고 대본의 decide 로 끝남",
+          a.ended_by == "decide" and resp == [{"runs": [{"rc": 0, "out_tail": "(오프라인 평가 — 실행 흉내, 아무것도 바꾸지 않았다)"}],
+                                                "gate_after": None}], resp)
+
     print("\n" + ("✅ 전체 통과" if OK else "❌ 실패 있음"))
     return 0 if OK else 1
 
