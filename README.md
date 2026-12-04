@@ -195,7 +195,7 @@ LLM 이 도구 12종을 불러 상태를 조회하고 규칙 4개와 대조해 �
 (v1 요약 [`agent_v1_offline_gemini-3.8-flash_2026-11-29.md`](eval/handoff/results/agent_v1_offline_gemini-3.8-flash_2026-11-29.md) ·
 [판 비교](eval/handoff/results/agent_compare_v1_declv2_2026-11-29.md) · [기준선](eval/handoff/results/baselines.md))
 
-비전 모델 판단 검증(2026-12-04) — 늘어남이 눈에 띄는지에 대한 사람 1명의 판단 40건과 Gemini 2방식(이미지 25장 · 영상) × 3회를 비교했다. 사람 '모르겠음'을 뺀 38건에서 두 방식 모두 31건 일치, 기준선 "항상 안 남" 27건 — 차이를 우연과 가를 수 없어 에이전트에 붙이지 않았다. 결과 [`eval/vlm_check/results/2026-12-04.md`](eval/vlm_check/results/2026-12-04.md) · 스크립트 [`tools/vlm_check/`](tools/vlm_check/)
+비전 모델 판단 검증(2026-12-04) — 늘어남이 눈에 띄는지에 대한 사람 1명의 판단(정면 재생 1초 구간, 1차 40건 · 2차 148건)과 두 회사 네 모델(Gemini 3.8 Flash · 4 Neon, Claude Fable 5.2 · Opus 5.5)의 12개 조건(모델 등급 · 예시 유무 · 영상 · 13장 · 25장)을 비교했다. 2차에서 사람 '모르겠음'을 뺀 143건 중 일치는 가장 높은 조건이 120건, 기준선 "항상 안 남" 113건 — 우연과 구별되지 않았고, 사람 "티 남" 30건 중 놓친 것이 조건에 따라 13 ~ 24건이었다. 결과 전에 고정한 승격 기준을 12개 조건 모두 넘지 못해 에이전트에 붙이지 않았다. 결과 [1차](eval/vlm_check/results/2026-12-04.md) · [2차](eval/vlm_check/results/2026-12-04_b.md) · 스크립트 [`tools/vlm_check/`](tools/vlm_check/)
 
 ## Quick Start
 
@@ -252,7 +252,7 @@ GPU 단계(S2 · S3 · S5, 리깅 5-1 SMPL 메쉬 생성)와 Blender 단계(리�
 | `tools/site/` | 공개 페이지 소재 생성 · 조립 |
 | `tools/eval/` · `eval/handoff/` | 인계 결정 평가 세트 생성(`build_handoff_cases.py`) · 채점(`score_handoff.py`) · 지름길 점검 · 사례(`eval/handoff/cases`) · 점수표(`results/`) |
 | `tools/handoff/` | 인계 처리 — 예측 형식 · 규칙 층 · 상황 묶음(멈춘 run → given) · 비교 기준(LLM 호출 없음), `agent/` 는 인계 처리 에이전트 1단계(Gemini API Function Calling). 오케스트레이터는 이것을 가져오지 않는다 |
-| `tools/vlm_check/` · `eval/vlm_check/` | 비전 모델 판단 검증 실험(2026-12-04) — 사례 · 표시 화면 생성(`make_cases.py` · `page.html`), 모델 호출(`run_model.py`), 채점(`score.py`) · 결과(`results/`). 영상 · 라벨 · 응답 원문은 레포 밖. 에이전트 코드와 독립 |
+| `tools/vlm_check/` · `eval/vlm_check/` | 비전 모델 판단 검증 실험(2026-12-04, 1차 · 2차) — 사례 · 표시 화면 생성(`make_cases.py` · `make_sheet2.py` · `page.html`), 모델 호출(`run_model.py` · `run_model_b.py`, 단가 `prices.py`), 채점(`score.py` · `score_b.py`) · 결과(`results/`). 영상 · 라벨 · 응답 원문은 레포 밖. 에이전트 코드와 독립 |
 | `site/` | 공개 페이지(GitHub Pages, `.github/workflows/pages.yml` 로 자동 배포) |
 | `.github/workflows/` | `pages.yml` 공개 페이지 배포 · `tests.yml` 시험 자동 실행(push 마다, ubuntu-24.04 · Python 3.9) |
 | `docker/` | 환경 이미지 Dockerfile — 환경별(`Dockerfile.env` · `Dockerfile.env-split`), sshd 층(`Dockerfile.sshd` · `start.sh`), 통합(`Dockerfile.all`) — 와 빌드 스크립트 (GHCR 비공개) |
@@ -287,6 +287,6 @@ GPU 단계(S2 · S3 · S5, 리깅 5-1 SMPL 메쉬 생성)와 Blender 단계(리�
 - **영상 생성** — 모델이 지시를 따르지 않는 경우가 있어 생성 뒤 수치로 거른다. 영상 평가와 선택은 사람이 한다.
 - **세부 묘사** — 얼굴 같은 세부는 해상도 · 면 수 · 시드를 바꿔도 좋아지지 않았다. 사람의 리터치 영역이다.
 - **골격** — SMPL 24관절이라 손가락 · 표정이 없다(SMPL-X 전환 검토). 네발 동물(dog)은 WHAM 이 추적하지 못해 Mixamo 를 썼다.
-- **에이전트** — 글자 정보만 본다. 3차(정답 누출 차단)까지 구현 · 평가 완료(2026-12-01) — 글자 정보만 보는 1단계는 규칙 자리의 준수와 안전한 넘김까지다. 그림을 보는 도구는 검토했지만 만들지 않았다(2026-12-03): 재생 화면을 보고 정하는 자리 5건의 정답이 모두 수용이고 반대쪽 정답이 0건이며 보는 화면 조건의 기록이 없어 평가할 수 없다. 대신 넘길 때 사람에게 볼 프레임 위치를 붙이고, 사람의 보는 판단을 기록하는 도구를 넣었다(2026-12-04) — 모델은 여전히 글자만 본다. 다시 열 조건은 같은 화면 조건에서 보임 5건 이상 · 안 보임 5건 이상(잠정)과 보는 화면 조건이 정해지는 것. 다음 과제는 미지 사례 측정 — 입력 고정 → 새 인계에서 에이전트 먼저 → 사람 결정과 비교(아직 하지 않음).
+- **에이전트** — 글자 정보만 본다. 3차(정답 누출 차단)까지 구현 · 평가 완료(2026-12-01) — 글자 정보만 보는 1단계는 규칙 자리의 준수와 안전한 넘김까지다. 그림을 보여 주는 방식은 사람 라벨로 시험했지만(2026-12-04, 1차 40건 · 2차 148건, 두 회사 네 모델 · 12개 조건) 결과 전에 고정한 승격 기준을 넘은 조건이 없어 붙이지 않았다 — 2차 143건에서 가장 높은 일치 120건 대 "항상 안 남" 113건으로 우연과 구별되지 않았다. 넘길 때 사람에게 볼 프레임 위치를 붙이고 사람의 보는 판단을 기록하는 데까지다 — 모델은 여전히 글자만 본다. 다시 열 조건은 보는 화면 조건이 정해지는 것과 사람 2명 이상, 다음에 시험할 가설은 문제 부위를 확대해 주는 입력. 다음 과제는 미지 사례 측정 — 입력 고정 → 새 인계에서 에이전트 먼저 → 사람 결정과 비교(아직 하지 않음).
 - **환경** — 빈 볼륨에서 시작하는 재현은 검증하지 않았다. 이미지 빌드 · push 는 수동이다.
 - 백로그: EH-211 T포즈 rest 통일, gate_s2 보강 — [PROJECT_STATUS](docs/PROJECT_STATUS.md) 9절
