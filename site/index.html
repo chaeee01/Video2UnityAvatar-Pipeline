@@ -215,7 +215,8 @@ td code{white-space:nowrap}
   .sec{padding:56px 0}
   table{font-size:.82rem}
   .media-row.feat{grid-template-columns:1fr}
-  .media-row.feat figure:nth-child(n) video{aspect-ratio:auto}
+  .media-row.feat figure:nth-child(1) video{aspect-ratio:860/540}  /* 파일 크기(unity_ingame_1.mp4) — auto 면 불러오기 전 300×150 으로 그려져 앵커 이동이 덜 간다 */
+  .media-row.feat figure:nth-child(2) video{aspect-ratio:810/720}  /* 파일 크기(bake_walker_hit.mp4) */
   .media-row.grid2{grid-template-columns:1fr}
   .hero .stats{grid-template-columns:repeat(2,1fr)}
   .meta span{white-space:normal}
