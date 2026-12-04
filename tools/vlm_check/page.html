@@ -39,9 +39,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:12px;
   <div class="card">
     <h1>보기 판단 표시</h1>
     <p id="instrStart">__INSTRUCTION__</p>
-    <p class="sub">모두 45번이고 10~15분쯤 걸립니다. 답은 이 브라우저에 중간 저장되어, 창을 닫았다가 다시 열면 이어서 할 수 있습니다.</p>
-    <p class="sub"><b>먼저 전체 화면으로 바꾼 뒤 시작하세요.</b> 시작할 때의 창 크기로 표시 크기를 정하고 끝까지 고정합니다(최대 540×960, 줄이기만 하고 늘리지 않음). 도중에 창 크기를 바꾸면 원래 크기로 되돌려야 이어집니다.</p>
-    <p class="sub" id="sizeNote"></p>
+__START_NOTES__    <p class="sub" id="sizeNote"></p>
     <div class="row">
       <button id="btnFull">전체 화면</button>
       <button id="btnStart" class="primary">시작</button>
@@ -68,7 +66,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:12px;
 <section id="end" class="screen">
   <div class="card">
     <h1>끝났습니다</h1>
-    <p>아래 버튼으로 결과 JSON(<code>vlm_labels_1204.json</code>)을 내려받으세요. 내려받기 폴더에 저장됩니다.</p>
+    <p>아래 버튼으로 결과 JSON(<code>__FILENAME__</code>)을 내려받으세요. 내려받기 폴더에 저장됩니다.</p>
     <div class="row"><button id="btnDown" class="primary">결과 내려받기</button></div>
     <p class="sub" id="endNote"></p>
   </div>
@@ -84,7 +82,8 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:12px;
 const TRIALS = __TRIALS__;
 const INSTRUCTION = __INSTRUCTION_JSON__;
 const MADE = "__MADE__";
-const STORE = "vlm_check_1204_state";
+const STORE = "__STORE__";
+const TARGET = __TARGET__;
 const MAXW = 540, MAXH = 960, PANEL = 260, GAP = 24, PAD = 16;
 const $ = s => document.querySelector(s);
 const cv = $("#cv"), cx = cv.getContext("2d"), dec = $("#dec");
@@ -131,7 +130,8 @@ function fit(){
 function sizeNote(){
   const f = fit();
   $("#sizeNote").textContent = `지금 창 ${f.win_w}×${f.win_h} → 표시 크기 ${f.css_w}×${f.css_h} (최대 540×960)` +
-    (f.scale < 0.5 ? " — 창이 작습니다. 전체 화면을 권합니다." : "");
+    (f.scale < 0.5 ? " — 창이 작습니다. 전체 화면을 권합니다." : "") +
+    (TARGET ? ((f.css_w === TARGET.css_w && f.css_h === TARGET.css_h) ? ` — 1차와 같은 크기(${TARGET.css_w}×${TARGET.css_h})` : ` — 1차(${TARGET.css_w}×${TARGET.css_h})와 다릅니다. 창 크기를 맞춰 주세요`) : "");
 }
 function sameSize(){ return st && st.display && innerWidth === st.display.win_w && innerHeight === st.display.win_h; }
 
@@ -198,7 +198,7 @@ function finish(){
 $("#btnDown").addEventListener("click", () => {
   const out = Object.assign({}, st); delete out.idx;
   const blob = new Blob([JSON.stringify(out, null, 1)], {type: "application/json"});
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vlm_labels_1204.json";
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "__FILENAME__";
   document.body.appendChild(a); a.click(); a.remove();
 });
 

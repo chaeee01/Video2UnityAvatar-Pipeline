@@ -15,3 +15,21 @@ MODEL_FORMAT = ("\n\n[답 형식] 위의 \"티 남\" · \"안 남\" · \"모르�
 
 def model_text():
     return HUMAN + MODEL_FORMAT
+
+
+# 2차(2026-12-04_b) — 같은 사람용 문장(HUMAN)에 입력 형식에 맞는 답 형식 안내만 바꾼다.
+FORMAT_HEAD = ("\n\n[답 형식] 위의 \"티 남\" · \"안 남\" · \"모르겠음\" 을 각각 \"visible\" · \"not_visible\" · \"unsure\" 로 하여 "
+               "JSON {\"answer\": \"visible|not_visible|unsure\", \"reason\": \"한 문장\"} 하나로만 답한다. ")
+FORMAT_TAIL = {
+    "video25": "주어진 것은 24fps 로 재생되는 25프레임(약 1.04초)이다.",
+    "frames25": "주어진 것은 24fps 로 재생되는 25프레임(약 1.04초)이다.",
+    "frames13": "주어진 것은 24fps 로 재생되는 25프레임(약 1.04초) 구간에서 한 장 건너 뽑은 13장(12fps 간격, 순서대로)이다.",
+}
+EXAMPLES_INTRO = "아래는 사람이 같은 화면 조건에서 표시한 예시 6건이다. 각 예시 뒤에 사람의 답을 적었다."
+EXAMPLE_LABEL = "예시 {k}/6 — 사람의 답: {ko}({en})"
+TARGET_INTRO = "이제 판단할 건:"
+KO = {"visible": "티 남", "not_visible": "안 남"}
+
+
+def format_text(fmt):
+    return FORMAT_HEAD + FORMAT_TAIL[fmt]

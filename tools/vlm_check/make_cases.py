@@ -161,9 +161,18 @@ def encode(rig_root, case, out_mp4):
     return dict(frames=int(st["nb_read_frames"]), w=st["width"], h=st["height"], rate=st["r_frame_rate"])
 
 
-def write_page(out, ids, made):
+START_NOTES_1 = ('    <p class="sub">모두 45번이고 10~15분쯤 걸립니다. 답은 이 브라우저에 중간 저장되어, 창을 닫았다가 다시 열면 이어서 할 수 있습니다.</p>\n'
+                 '    <p class="sub"><b>먼저 전체 화면으로 바꾼 뒤 시작하세요.</b> 시작할 때의 창 크기로 표시 크기를 정하고 끝까지 고정합니다'
+                 '(최대 540×960, 줄이기만 하고 늘리지 않음). 도중에 창 크기를 바꾸면 원래 크기로 되돌려야 이어집니다.</p>\n')
+
+
+def write_page(out, ids, made, start_notes=START_NOTES_1, store="vlm_check_1204_state", filename="vlm_labels_1204.json",
+               target=None):
+    """표시 화면을 쓴다. 기본값은 1차(2026-12-04) 화면과 글자까지 같다."""
     tpl = (Path(__file__).resolve().parent / "page.html").read_text()
-    page = (tpl.replace("__TRIALS__", json.dumps(ids))
+    page = (tpl.replace("__START_NOTES__", start_notes).replace("__STORE__", store).replace("__FILENAME__", filename)
+               .replace("__TARGET__", json.dumps(target))
+               .replace("__TRIALS__", json.dumps(ids))
                .replace("__INSTRUCTION__", html.escape(instruction.HUMAN))
                .replace("__INSTRUCTION_JSON__", json.dumps(instruction.HUMAN, ensure_ascii=False))
                .replace("__MADE__", made))
