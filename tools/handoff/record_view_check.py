@@ -9,6 +9,8 @@
 결과: <run>/handoff/decision_human_<일시>.json — decided_by.kind = human, label.evidence 에 {"view_check": {...}}
 (+ 같은 run 에 에이전트 결정 기록이 있으면 가장 최근 것을 {"agent_record": "handoff/<파일>"} 로 잇는다. 없어도 쓴다).
 덮어쓰지 않는다(새 파일만 — 이미 있으면 멈춘다). --dry-run 은 쓸 내용만 보여 준다.
+순서: 화면을 본다 → 이 명령으로 남긴다 → 조치한다. G4 를 다시 판정(--resume)하거나 --from BAKE 를 시작한 뒤에는 그 인계가
+시도 이력의 마지막이 아니어서 "멈추지 않았다" 로 멈춘다(docs/HANDOFF_AGENT.md 6절).
 
 실제 데이터의 run 에도 쓸 수 있다 — 사람이 결정을 남기는 도구라 tools/review/accept_clip.py 와 같은 관례(대상 경로를 사람이 준다)다.
 run 의 다른 파일(attempts · 판정 · 역할표)은 읽기만 한다.

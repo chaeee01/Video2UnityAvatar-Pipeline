@@ -262,6 +262,57 @@ def main():
         outs = dump([w.run_status(), w.attempts(), w.gate_result("G4"), w.rig_state(), w.view(), w.rules_check()])
         check("조회 도구 응답에 없음", "view_check" not in outs and "표식" not in outs and "decision_human" not in outs)
 
+    print("9. 조치 뒤 기록 — 수용(accept_clip) 뒤 · 다시 판정 뒤 · 고침(--from) 뒤")
+    # 오케스트레이터는 Blender 가 필요해 여기서 돌리지 않는다. 시도 이력 항목은 scripts/orchestrate.py 가 쓰는 모양 그대로 붙인다
+    # (g4_verdict: G4 재판정 · do_from: --from 시작 즉시 FROM(사람 지시)). 수용 판정은 scripts/g4_rules.apply_acceptance 로 낸다.
+    sys.path.insert(0, str(REPO / "scripts"))
+    import g4_rules                                                                         # noqa: E402
+    with tempfile.TemporaryDirectory() as tmp:
+        vol, run = make_seat(tmp)
+        d = vol / "data"
+        roles = d / "06_rig" / CH / "clip_roles.json"
+        gf = run / "gates" / f"g4_{KEY}_try1.json"
+        base = ["--run", str(run), "--data-root", str(d), "--action", "accept", "--visible", "no", "--screen", "unity_game_camera"]
+        r = json.loads(roles.read_text())
+        r["clips"][KEY].pop("accepted", None)                     # 가짜 볼륨의 역할표에는 edges 수용이 이미 있다 — 비우고 시작
+        roles.write_text(json.dumps(r, ensure_ascii=False))
+        p = subprocess.run([sys.executable, str(REPO / "tools/review/accept_clip.py"), "--roles", str(roles), "--clip", KEY,
+                            "--gate", "edges", "--g4", str(gf), "--reason", "시험 수용", "--date", "2026-12-04"],
+                           capture_output=True, text=True)
+        rc, out = rv(base + ["--dry-run"])
+        check("수용 기록 뒤 · 다시 돌리기 전 → 기록할 수 있다", p.returncode == 0 and rc == 0, p.stderr[-200:])
+        g4 = json.loads(gf.read_text())
+        acc = json.loads(roles.read_text())["clips"][KEY]["accepted"]
+        ev, er, _ = g4_rules.apply_acceptance("edges", "CHECK", g4["edges"]["reasons"],
+                                              {"max10": g4["edges"]["max10"], "longest": g4["edges"]["longest"]}, acc)
+        g4.update(verdict="ACCEPTED", edges={**g4["edges"], "verdict": ev, "reasons": er})
+        kept = run / "gates" / f"g4_{KEY}_try2.json"
+        kept.write_text(json.dumps(g4, ensure_ascii=False))
+        hist = json.loads((run / "attempts.json").read_text())
+        (run / "attempts.json").write_text(json.dumps(hist + [{
+            "stage": "G4", "verdict": "ACCEPTED", "parts": {"edges": ev, "sweep": "N/A", "ground": "PASS"}, "reasons": er,
+            "gate_json": str(kept), "elapsed_s": 1.0, "at": "2026-12-04T10:00:00"}], ensure_ascii=False))
+        rc, out = rv(base + ["--dry-run"])
+        check("다시 판정(ACCEPTED) 뒤 → 멈춤 · '멈추지 않았다' · 인계 []", ev == "ACCEPTED" and rc != 0
+              and "멈추지 않았다" in out and "[]" in out, out[-200:])
+        check("  쓴 파일 없음", not (run / "handoff").exists() or not list((run / "handoff").glob("decision_human_*")))
+    with tempfile.TemporaryDirectory() as tmp:
+        vol, run = make_seat(tmp)
+        base = ["--run", str(run), "--data-root", str(vol / "data"), "--action", "seam_smooth", "--visible", "yes",
+                "--screen", "blender_playback"]
+        cf = vol / "data" / "06_rig" / CH / "character.json"
+        cfg = json.loads(cf.read_text())
+        cfg["seam_smooth"] = {"L_Hip|L_Knee": 2}                    # 고침 — character.json 만 고치고 아직 --from 은 안 돌림
+        cf.write_text(json.dumps(cfg, ensure_ascii=False))
+        rc, _ = rv(base + ["--dry-run"])
+        check("고침 전(character.json 만 고친 때도 같다 — 시도 이력이 그대로) → 기록할 수 있다", rc == 0)
+        hist = json.loads((run / "attempts.json").read_text())
+        (run / "attempts.json").write_text(json.dumps(hist + [{
+            "stage": "BAKE", "verdict": "FROM(사람 지시)", "redo": ["BAKE", "G4", "CLIPFBX"], "markers": [], "moves": [],
+            "at": "2026-12-04T10:00:00"}], ensure_ascii=False))
+        rc, out = rv(base + ["--dry-run"])
+        check("--from BAKE 시작 뒤 → 멈춤 · '멈추지 않았다' · 인계 []", rc != 0 and "멈추지 않았다" in out and "[]" in out, out[-200:])
+
     print("\n전부 통과" if OK else "\n실패 있음")
     return 0 if OK else 1
 
