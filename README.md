@@ -195,6 +195,8 @@ LLM 이 도구 12종을 불러 상태를 조회하고 규칙 4개와 대조해 �
 (v1 요약 [`agent_v1_offline_gemini-3.8-flash_2026-11-29.md`](eval/handoff/results/agent_v1_offline_gemini-3.8-flash_2026-11-29.md) ·
 [판 비교](eval/handoff/results/agent_compare_v1_declv2_2026-11-29.md) · [기준선](eval/handoff/results/baselines.md))
 
+비전 모델 판단 검증(2026-12-04) — 늘어남이 눈에 띄는지에 대한 사람 1명의 판단 40건과 Gemini 2방식(이미지 25장 · 영상) × 3회를 비교했다. 사람 '모르겠음'을 뺀 38건에서 두 방식 모두 31건 일치, 기준선 "항상 안 남" 27건 — 차이를 우연과 가를 수 없어 에이전트에 붙이지 않았다. 결과 [`eval/vlm_check/results/2026-12-04.md`](eval/vlm_check/results/2026-12-04.md) · 스크립트 [`tools/vlm_check/`](tools/vlm_check/)
+
 ## Quick Start
 
 레포별 의존성이 충돌(torch 1.11-2.5, CUDA 11.3-12.4)해 환경을 하나로 합치지 않고 sam2 · trellis2 · wham 으로 나눈다.
@@ -250,6 +252,7 @@ GPU 단계(S2 · S3 · S5, 리깅 5-1 SMPL 메쉬 생성)와 Blender 단계(리�
 | `tools/site/` | 공개 페이지 소재 생성 · 조립 |
 | `tools/eval/` · `eval/handoff/` | 인계 결정 평가 세트 생성(`build_handoff_cases.py`) · 채점(`score_handoff.py`) · 지름길 점검 · 사례(`eval/handoff/cases`) · 점수표(`results/`) |
 | `tools/handoff/` | 인계 처리 — 예측 형식 · 규칙 층 · 상황 묶음(멈춘 run → given) · 비교 기준(LLM 호출 없음), `agent/` 는 인계 처리 에이전트 1단계(Gemini API Function Calling). 오케스트레이터는 이것을 가져오지 않는다 |
+| `tools/vlm_check/` · `eval/vlm_check/` | 비전 모델 판단 검증 실험(2026-12-04) — 사례 · 표시 화면 생성(`make_cases.py` · `page.html`), 모델 호출(`run_model.py`), 채점(`score.py`) · 결과(`results/`). 영상 · 라벨 · 응답 원문은 레포 밖. 에이전트 코드와 독립 |
 | `site/` | 공개 페이지(GitHub Pages, `.github/workflows/pages.yml` 로 자동 배포) |
 | `.github/workflows/` | `pages.yml` 공개 페이지 배포 · `tests.yml` 시험 자동 실행(push 마다, ubuntu-24.04 · Python 3.9) |
 | `docker/` | 환경 이미지 Dockerfile — 환경별(`Dockerfile.env` · `Dockerfile.env-split`), sshd 층(`Dockerfile.sshd` · `start.sh`), 통합(`Dockerfile.all`) — 와 빌드 스크립트 (GHCR 비공개) |

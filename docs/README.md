@@ -32,6 +32,7 @@
 | 에이전트 폐루프 재현 1건 | G4 바닥 CHECK → 승인 → BAKE 재실행 → PASS · 모델 호출 8 · 도구 호출 8 · $0.0681 | 2026-11-29 · 과거(10/26) 사례를 사본에서 재현 | HANDOFF_AGENT 7절 |
 | 에이전트 HTTP 승인 재현 1건 | 같은 사례 · HTTP 승인 → 실행 19초 → G4 PASS · 모델 호출 6 · $0.0486 | 2026-12-02 · agent_v2 · 사람이 직접 띄운 서버 | HANDOFF_AGENT 10절 |
 | 에이전트 오프라인 평가(60건) | 규칙 사례 인자 포함 일치 12/38(1차) → 38/38(2차 · 3차), 위험 오류 0 | 2026-11-29 · 12-01 · gemini-3.8-flash · 판마다 1회 · **성능 주장이 아닌 회귀 평가** | [AGENT_EVALUATION.md](AGENT_EVALUATION.md) |
+| 비전 모델 판단 검증(늘어남 "티 남 / 안 남") | 사람 '모르겠음' 제외 38건 중 images 다수결 31 · video 다수결 31 일치, 기준선 "항상 안 남" 27 · G4 기준값 23 — 우연과 가를 수 없어 에이전트에 붙이지 않음 | 2026-12-04 · gemini-3.8-flash · 사람 1명 · 40건 × 2방식 × 3회 · **성능 주장이 아님** | [eval/vlm_check/results/2026-12-04.md](../eval/vlm_check/results/2026-12-04.md) |
 | 제작 현황 | 캐릭터 12종 · 클립 135편 누적 제작 / 출시 게임 적용 10종 · 115편 | 2026-11-23 / 2026-11-02 | PROJECT_STATUS 11/02 · 11/23 항목 |
 
 ### 진행 중 · 알려진 문제
@@ -90,7 +91,7 @@
 | ① 사람을 위한 설명 · 실행 문서 | README · ARCHITECTURE · VIDEO_GENERATION · AGENT_EVALUATION · RESULTS · QUICKSTART · CONVENTIONS · 이 문서, RUNBOOK 의 5.8절 밖 | 자유롭게. 다만 아래 줄 번호 제약을 본다 |
 | ② 에이전트에 주는 실행 규칙 · 판단 기준 | **RUNBOOK `## 5.8.` 절**, **HANDOFF_DECISIONS `## 3.` · `## 5.` · `## 12.` 절**, `tools/handoff/agent/prompts/agent_v1.md` | **문서 정리로 고치지 않는다.** 별도 개발 과제로 분리하고 같은 조건 재평가가 필요하다 |
 | ③ 과거 사례와 평가 정답 | `eval/handoff/cases/` · `constructed/` · `heldout/` · `excluded.json` | 손으로 고치지 않는다(생성 스크립트가 만든다) |
-| ④ 평가 결과 · 개발 기록 | `eval/handoff/results/`, PROJECT_STATUS 8절 | 덮어쓰지 않는다. 새 결과는 새 파일, 새 기록은 맨 아래에 추가 |
+| ④ 평가 결과 · 개발 기록 | `eval/handoff/results/` · `eval/vlm_check/results/`, PROJECT_STATUS 8절 | 덮어쓰지 않는다. 새 결과는 새 파일, 새 기록은 맨 아래에 추가 |
 
 **②가 읽히는 방식.** `tools/handoff/agent/prompt.py` 가 실행할 때마다 위 네 절을 **제목 문자열로 찾아 통째로** 시스템 프롬프트에 붙인다
 (제목부터 다음 `## ` 전까지). 그 절의 글자를 바꾸거나 제목을 바꾸면 에이전트의 입력이 바뀐다 — 기존 평가 결과와 같은 조건이 아니게 된다.
