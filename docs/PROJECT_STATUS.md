@@ -1573,6 +1573,7 @@ WHAM betas(체형) + 키프레임 pose(자세) → 그 좀비와 같은 자세·
   - 기록 순서는 "화면을 본다 → 기록한다 → 조치한다" — `build_given` 이 시도 이력의 마지막 G4 CHECK/FAIL 만 인계로 돌려주어, G4 재판정(`--resume` → ACCEPTED) 뒤 · `--from BAKE` 시작 뒤에는 "이 run 은 그 인계 자리에서 멈추지 않았다 (인계: [])" 로 멈춘다(수용 기록만 넣고 다시 돌리기 전 · character.json 만 고친 때는 기록 가능). HANDOFF_AGENT 6절.
   - 실제 run 에는 재생 프레임이 대개 없다(오케스트레이터가 만들지 않음 — 9절). accept_clip `--reason` 에 보임 / 안 보임을 쓰면 G4 reasons 를 거쳐 모델에게 갈 수 있어 쓰지 않는다(tools/review/README). 12절 기준 2 의 보는 화면 조건 8가지는 사용자가 정할 것으로 HANDOFF_AGENT 6절에 적었다.
   - 시험: test_handoff_view_check 48개(새 파일 — CI 27 → 28 passed · 8 skipped), agent 148 · resume 45 · http 90 · agent_eval 51 그대로.
+  - CI 숫자 · 그림 도구 서술 갱신(12/04): README · docs/README · CLAUDE.md · 공개 페이지의 CI 숫자를 36개 중 28 통과 · 8 건너뜀(main `8f74b60`)으로, README · docs/README · HANDOFF_AGENT · HANDOFF_AGENT_DESIGN 의 "다음 과제는 그림 도구(1b)" 를 "12/03 검토 뒤 접음 · 12/04 볼 프레임 위치 · 보는 판단 기록 · 다음 과제 미지 사례 측정" 으로 고쳤다(과거 기록 · AGENT_EVALUATION 은 그대로).
 
 ## 9. 다음 단계 (우선순위)
 
