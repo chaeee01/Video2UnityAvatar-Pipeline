@@ -111,6 +111,7 @@ WHAM 의 SMPL 몸(체형 포함)을 외형 경로의 리깅에 그대로 사용�
 - `scripts/gen_veo_batch.py` — 프롬프트 시트와 참조 이미지로 여러 편을 일괄 요청, 모델별 요청 형식 처리, 요청 상한(`--daily-cap`), 편마다 요청 기록과 G0 실측 저장
 - 동작 평가 · 프롬프트 수정 · 최종 영상 선택은 사람이 한다
 - 사례: 달리기 프롬프트 수정으로 접지 중 발 쓸기 −0.003 → −0.549(왼발). 오른발은 기준 미달이라 예외 승인으로 썼다
+- 이 사례는 조건마다 한 편이다. 프롬프트 문구의 효과를 반복 생성으로 검증하는 실험은 별도 저장소 [foot-sweep-prompt-study](https://github.com/chaeee01/foot-sweep-prompt-study)에서 진행한다 (2026-12-04 설계 완료 · 실험 전)
 
 상세: [`docs/VIDEO_GENERATION.md`](docs/VIDEO_GENERATION.md)
 
