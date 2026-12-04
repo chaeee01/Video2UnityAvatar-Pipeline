@@ -18,6 +18,7 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from handoff.agent import approval as AP, loop as L, record as RC      # noqa: E402
+from handoff.agent.view_frames import summary, view_frames      # noqa: E402
 from handoff.agent.prompt import REPO, system_prompt                    # noqa: E402
 from handoff.agent.world import LiveWorld, WorldError                   # noqa: E402
 
@@ -83,6 +84,9 @@ def main():
     print(f"  결정 기록: {dec}\n  도구 기록: {tr}")
     if agent.pending:
         print(f"  승인 대기 파일: {agent.pending.path}")
+    vf = summary(view_frames(g, world.data))
+    if vf:
+        print(f"  {vf}")
     u = agent.usage
     print(f"  모델 호출 {u['model_calls']} · 도구 호출 {u['tool_calls']} · 토큰 {u['input_tokens']}/{u['output_tokens']} · ${u['cost_usd']:.4f}")
     return 0

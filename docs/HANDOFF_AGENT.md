@@ -137,6 +137,36 @@ S5 조치(기준 5 · 6)는 advise 등급이라 명령 틀이 없어 실행되�
 `decided_by` 에 `model` · `policy`(기준 문서 · 커밋) · `prompt_version` 을 남긴다. 도구 호출 전문 · 사용량 · 모델 설정 · 위반 · 승인은
 옆의 `_trace.json`.
 
+**보는 판단 자리 — 사람이 볼 프레임 · 사람의 보는 판단 기록 (2026-12-04).**
+
+- 규칙이 답하지 않는 G4-edges 자리(HANDOFF_DECISIONS 12절 기준 1 · 2 · 3)로 넘기면 결정 기록 `label.evidence` 에 `view_frames` 가 붙고
+  터미널에 한 줄이 찍힌다. 최악 프레임(`f_max10`)과 그 ±6프레임(잠정)의 정면 · 측면 재생 프레임 경로(데이터 뿌리 기준)이고, 없으면
+  `render_playback.py` 명령 안내 · 프레임 수 불일치 · blend 보다 오래됨을 적는다. **사람이 보는 용이다 — 모델은 이 경로도 그림도 받지
+  않는다**(도구 응답 · history · trace 밖, 시험이 바이트로 대조). HTTP 에서는 상태 응답의 `records` 에 있는 결정 기록을 연다.
+- 한계: **실제 run 에서는 재생 프레임이 대개 없다** — 오케스트레이터가 만들지 않는다(`tools/review/bake_character.sh` 만 만든다. 12/03
+  `~/data/runs` 의 G4 run 3개 중 0개). 그래서 넘길 때 대개 "없음" 안내가 뜬다.
+- 사람이 화면을 보고 정하면 `tools/handoff/record_view_check.py` 로 남긴다 — `run/handoff/decision_human_<일시>.json`
+  (handoff_decision/2, `decided_by.kind = human`, evidence `{"view_check": …}` — 보임 · 본 화면 · 재생/정지 · 프레임 · 누가 · 거리 · 메모,
+  같은 run 의 에이전트 결정 기록이 있으면 `agent_record` 로 잇는다). 실제 데이터의 run 에도 쓴다(`accept_clip.py` 와 같은 관례) —
+  새 파일만 만들고 덮어쓰지 않으며, run 의 다른 파일(시도 이력 · 판정 · 역할표)은 읽기만 한다. `--dry-run` 이 있다. 이 기록은 에이전트
+  입력으로 가지 않는다(조회 도구 · `build_given` 이 `handoff/` 폴더를 읽지 않는다 — 시험).
+- **순서: 화면을 본다 → `record_view_check` 로 남긴다 → 조치한다.** 기록 도구는 `build_given` 이 그 인계를 돌려줄 때만 쓸 수 있고,
+  `build_given` 은 시도 이력(`attempts.json`)의 마지막 항목이 그 G4 CHECK/FAIL 일 때만 돌려준다. 조치 뒤에는 이렇게 된다(가짜 run
+  시험 — `tests/test_handoff_view_check.py` 9절):
+  - 수용 — `accept_clip.py` 로 역할표에 `accepted` 를 넣은 뒤라도 **다시 돌리기 전**에는 기록할 수 있다(시도 이력이 그대로).
+    `--resume` 으로 G4 를 다시 판정해 `ACCEPTED` 가 시도 이력에 남으면 "이 run 은 그 인계 자리에서 멈추지 않았다 (인계: [])" 로
+    멈추고 아무것도 쓰지 않는다.
+  - 고침 — `character.json` 만 고친 때는 기록할 수 있다. `--resume --from BAKE` 를 시작하면 다시 굽기 전에 `FROM(사람 지시)` 항목이
+    시도 이력에 먼저 남아 같은 메시지로 멈춘다. 다시 구운 판이 또 G4 CHECK/FAIL 이면 새 판정으로 새 인계가 생기고 그것은 기록할 수
+    있지만, 고치기 전 판의 판단이 아니다(코드로 확인 — 시험 없음). 리그를 바꾸는 고침이면 고친 뒤 기록하는 given 의 리그 칸이 고친
+    뒤 값으로 읽힌다.
+- 남는 위험: `accept_clip.py` 의 `--reason` 글에 "보임 / 안 보임" 을 쓰면 G4 판정 reasons(`수용: …`)를 거쳐 모델에게 갈 수 있다
+  (지금 수용 사유와 같은 길). 그 글에는 쓰지 말고 `record_view_check` 로 남긴다.
+- **정해야 할 것**(사용자가 정함 — HANDOFF_DECISIONS 12절 기준 2 의 보는 화면 조건): ① 어떤 화면인가(Unity 게임 카메라 · Blender
+  재생 · 정지 프레임 · 원본 대조 영상) ② 거리(미터 또는 화면에서 캐릭터 키가 몇 픽셀) ③ 각도(정면 · 측면 · 게임 카메라 각도)
+  ④ 재생 속도 · 반복 재생 ⑤ 정지 화면을 써도 되는가 ⑥ 해상도 · 표시 크기 ⑦ 볼 범위(클립 전체 / 최악 프레임 근처) ⑧ 누가 정하는가
+  (사용자 / 게임팀), "티가 난다" 의 뜻(평소 재생 중 눈에 띔 / 멈춰서 보면 보임).
+
 ## 7. 평가
 
 평가 세트 · 비교 기준 · 지름길 점검 · 결과 · 한계 · 재현 방법을 한곳에 모은 안내는 [AGENT_EVALUATION.md](AGENT_EVALUATION.md). 아래는 평가 실행기의 동작이다.
