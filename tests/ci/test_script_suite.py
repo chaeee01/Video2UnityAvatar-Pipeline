@@ -57,6 +57,8 @@ RUN = [
     "test_handoff_resume.py",
     # 2026-12-02 — HTTP 승인 창구 2단계: HTTP 층 (TestClient · 가짜 모델 · 가짜 실행기, requirements-ci 의 fastapi)
     "test_handoff_http.py",
+    # 2026-12-04 — 보는 판단 자리: 사람에게 붙이는 볼 프레임 · 사람의 보는 판단 기록 (끝까지 실행, 가짜 run · 가짜 모델)
+    "test_handoff_view_check.py",
 ]
 
 MIRROR = "미러 필요"

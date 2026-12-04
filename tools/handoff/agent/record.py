@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .redact import Redactor
+from .view_frames import view_frames
 
 POLICY_PATH = "docs/RUNBOOK.md 5.8 · docs/HANDOFF_DECISIONS.md 3 · 5 · 12절"
 
@@ -67,7 +68,11 @@ def write(agent, run_dir, given, model_id, prompt_version, commit, roots=None):
     out.mkdir(parents=True, exist_ok=True)
     stem = f"decision_{datetime.now():%Y%m%d_%H%M%S_%f}"
     red = Redactor(roots=roots)
-    rec, _ = red.obj(decision_record(agent, given, model_id, prompt_version, commit))
+    rec = decision_record(agent, given, model_id, prompt_version, commit)
+    vf = view_frames(given or {}, getattr(agent.world, "data", None))     # 보는 판단 자리 — 사람이 볼 프레임(모델에게 가지 않는다)
+    if vf:
+        rec["label"]["evidence"].append({"view_frames": vf})
+    rec, _ = red.obj(rec)
     trace, _ = red.obj(agent.trace())
     rec["label"]["evidence"][0]["trace"] = f"handoff/{stem}_trace.json"
     (out / f"{stem}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n")
