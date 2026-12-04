@@ -254,7 +254,7 @@ td code{white-space:nowrap}
     <p class="tag">Steam 협동 공포 게임 <b>Empty House</b>에서 사용할 캐릭터와 애니메이션을 제작하기 위해 영상 생성, 3D 복원, SMPL 리깅, 모션 베이킹을 연결한 자동화 파이프라인을 1인으로 기획·설계·구축했습니다. 생성한 캐릭터와 애니메이션은 Unity 게임에 적용했습니다.
     이후 품질 게이트가 사람에게 넘긴 실패 건의 조치를 제안하는 LLM Agent(Gemini API Function Calling)와 그 평가셋을 더했습니다.</p>
     <div class="meta">
-      <span>AI·SW Maestro 17기</span><span>2026.07 – 2026.11</span>
+      <span>AI·SW Maestro 17기</span><span>2026.07 – 2026.12</span>
       <span>파이프라인 1인 기획·설계·구축</span>
       <span>Steam 출시 (Empty House, 3인 팀)</span>
       <span>Python · PyTorch · Blender · Unity</span>
@@ -284,8 +284,8 @@ td code{white-space:nowrap}
     그 Agent를 과거 사례로 만든 <a href="#evaluation">평가 세트</a>로 반복 측정한 결과를 다룹니다.<br>
     왼쪽은 파이프라인으로 만든 캐릭터가 실제 게임에서 움직이는 장면, 오른쪽은 입력 영상과 리깅·베이킹 결과를 나란히 놓은 비교입니다.</p>
     <div class="media-row feat">
-      <figure><video aria-label="Unity 게임 화면 — 플레이어 시점, walker 접근 · 피격 · 쓰러짐" src="assets/unity_ingame_1.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>Unity 게임 적용 — 플레이어 시점, walker 접근 · 피격 · 쓰러짐 (실제 게임 화면)</figcaption></figure>
-      <figure><video aria-label="원본 영상(좌)과 리그에 구운 동작(우) 비교" src="assets/bake_walker_hit.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>원본 생성 영상(좌) · SMPL 리그에 베이킹한 결과(우, Blender 렌더)</figcaption></figure>
+      <figure><video width="860" height="540" aria-label="Unity 게임 화면 — 플레이어 시점, walker 접근 · 피격 · 쓰러짐" src="assets/unity_ingame_1.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>Unity 게임 적용 — 플레이어 시점, walker 접근 · 피격 · 쓰러짐 (실제 게임 화면)</figcaption></figure>
+      <figure><video width="810" height="720" aria-label="원본 영상(좌)과 리그에 구운 동작(우) 비교" src="assets/bake_walker_hit.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>원본 생성 영상(좌) · SMPL 리그에 베이킹한 결과(우, Blender 렌더)</figcaption></figure>
     </div>
   </div>
 </section>
@@ -430,7 +430,7 @@ the feet lift and land on the same patch of floor …</pre></div>
       <p>수정 후에도 오른발은 기준에 조금 못 미쳤습니다. 자동 합격이 아니라 사람이 확인하고 예외로 승인해 느린 이동용 클립으로 썼고, 빠른 이동용은 다른 캐릭터의 달리기 동작을 이식한 판을 썼습니다(<a href="#cases">사례 ③</a>).
       이 발 쓸기 지표는 이후 G4의 판정 항목이 됐습니다.</p>
       <div class="media-row narrow">
-        <figure><video aria-label="listener 달리기 생성 영상 — 프롬프트 수정 전(좌) · 후(우)" src="assets/ba_prompt_listener_run.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>생성 영상 — 프롬프트 수정 전(좌) · 후(우). 같은 참조 이미지 · 같은 모델</figcaption></figure>
+        <figure><video width="608" height="540" aria-label="listener 달리기 생성 영상 — 프롬프트 수정 전(좌) · 후(우)" src="assets/ba_prompt_listener_run.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>생성 영상 — 프롬프트 수정 전(좌) · 후(우). 같은 참조 이미지 · 같은 모델</figcaption></figure>
       </div>
     </div>
 
@@ -440,7 +440,7 @@ the feet lift and land on the same patch of floor …</pre></div>
       <p>"디딘 발이 러닝머신 벨트처럼 뒤로 쓸려 간다"는 문장을 프롬프트에 넣으면 달리기의 발 쓸기 수치가 커집니다.
       대신 상체 자세가 사양에서 벗어나는 부작용을 실측으로 확인했고, 동작별로 접지 수치와 자세를 함께 보고 프롬프트를 정했습니다.</p>
       <div class="media-row">
-        <figure><video aria-label="걷기/달리기 — 문장 추가 전후 (각 쌍의 좌=전, 우=후)" src="assets/ba_gait_stalker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>걷기/달리기 — 문장 추가 전후 (각 쌍의 좌=전, 우=후)</figcaption></figure>
+        <figure><video width="1218" height="540" aria-label="걷기/달리기 — 문장 추가 전후 (각 쌍의 좌=전, 우=후)" src="assets/ba_gait_stalker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>걷기/달리기 — 문장 추가 전후 (각 쌍의 좌=전, 우=후)</figcaption></figure>
       </div>
     </div>
   </div>
@@ -454,7 +454,7 @@ the feet lift and land on the same patch of floor …</pre></div>
     외형과 동작을 영상에서 따로 복원한 뒤, 하나의 SMPL 골격 위에서 합칩니다.</p>
 
     <figure style="max-width:560px;margin:0 auto 48px">
-      <a href="assets/pipeline_v4.jpg"><img src="assets/pipeline_v4.jpg" alt="파이프라인 v4 구조도 — 입력 영상에서 분할(SAM2), 동작 복원(WHAM), 외형 복원(TRELLIS.2), SMPL 리깅, 동작 결합, 최종 평가로 이어지는 흐름" loading="lazy"></a>
+      <a href="assets/pipeline_v4.jpg"><img width="1600" height="1946" src="assets/pipeline_v4.jpg" alt="파이프라인 v4 구조도 — 입력 영상에서 분할(SAM2), 동작 복원(WHAM), 외형 복원(TRELLIS.2), SMPL 리깅, 동작 결합, 최종 평가로 이어지는 흐름" loading="lazy"></a>
       <figcaption>파이프라인 v4 — 동작 경로(WHAM)가 복원한 SMPL 몸 — 체형과 키프레임 자세가 반영된 정점 — 을 외형 경로의 리깅에 그대로 써서 양쪽 골격을 SMPL 24본으로 통일했습니다. 골격이 같아 리타겟팅 단계가 없습니다.</figcaption>
     </figure>
 
@@ -465,8 +465,8 @@ the feet lift and land on the same patch of floor …</pre></div>
         <p>캐릭터 레퍼런스 이미지를 첫 프레임으로 고정해 영상 생성 모델(Veo/Gemini)로 동작 영상을 만듭니다.
         프롬프트의 문구 하나가 보폭·접지·자세를 바꾸기 때문에, 동작별 프롬프트를 생성 결과의 발 접지 수치로 비교해 정했습니다.</p>
         <div class="media-row vert">
-          <figure><img src="assets/input_ref_walker.jpg" alt="walker 레퍼런스 이미지" loading="lazy"><figcaption>① 캐릭터 레퍼런스 이미지</figcaption></figure>
-          <figure><video aria-label="② 생성된 걷기 영상 (9:16)" src="assets/input_video_walker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>② 생성된 걷기 영상 (9:16)</figcaption></figure>
+          <figure><img width="669" height="1200" src="assets/input_ref_walker.jpg" alt="walker 레퍼런스 이미지" loading="lazy"><figcaption>① 캐릭터 레퍼런스 이미지</figcaption></figure>
+          <figure><video width="406" height="720" aria-label="② 생성된 걷기 영상 (9:16)" src="assets/input_video_walker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>② 생성된 걷기 영상 (9:16)</figcaption></figure>
         </div>
       </div>
     </div>
@@ -477,7 +477,7 @@ the feet lift and land on the same patch of floor …</pre></div>
         <h3>분할 — SAM2</h3>
         <p>배경을 지우고 캐릭터만 남긴 클립을 다음 단계로 넘깁니다. 마스크 품질은 게이트가 자동 검사합니다.</p>
         <div class="media-row vert1">
-          <figure><video aria-label="SAM2 마스크 — 인물만 분리된 클립" src="assets/s2_mask_walker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>SAM2 마스크 — 인물만 분리된 클립</figcaption></figure>
+          <figure><video width="406" height="720" aria-label="SAM2 마스크 — 인물만 분리된 클립" src="assets/s2_mask_walker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>SAM2 마스크 — 인물만 분리된 클립</figcaption></figure>
         </div>
       </div>
     </div>
@@ -489,7 +489,7 @@ the feet lift and land on the same patch of floor …</pre></div>
         <p>영상에서 프레임별 3D 자세와 위치를 SMPL 파라미터로 추정합니다.
         복원된 3D 몸을 원본 영상 위에 투영하면 추정이 얼마나 맞는지 눈으로 확인할 수 있습니다.</p>
         <div class="media-row vert1">
-          <figure><video aria-label="WHAM이 추정한 3D 몸(SMPL 정점)을 원본에 투영" src="assets/s5_wham_overlay_walker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>WHAM이 추정한 3D 몸(SMPL 정점)을 원본에 투영</figcaption></figure>
+          <figure><video width="405" height="720" aria-label="WHAM이 추정한 3D 몸(SMPL 정점)을 원본에 투영" src="assets/s5_wham_overlay_walker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>WHAM이 추정한 3D 몸(SMPL 정점)을 원본에 투영</figcaption></figure>
         </div>
       </div>
     </div>
@@ -501,7 +501,7 @@ the feet lift and land on the same patch of floor …</pre></div>
         <p>영상에서 자세가 좋은 키프레임 한 장을 자동 선별해 텍스처가 입혀진 3D 메쉬를 생성합니다.
         키프레임 선별 기준(팔이 몸에서 떨어진 자세 등)은 실패 사례를 분석해 규칙으로 만들었습니다.</p>
         <div class="media-row vert1">
-          <figure><video aria-label="TRELLIS.2 메쉬 턴테이블 — 키프레임 1장에서 생성" src="assets/s3_mesh_walker_turntable.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>TRELLIS.2 메쉬 턴테이블 — 키프레임 1장에서 생성</figcaption></figure>
+          <figure><video width="406" height="720" aria-label="TRELLIS.2 메쉬 턴테이블 — 키프레임 1장에서 생성" src="assets/s3_mesh_walker_turntable.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>TRELLIS.2 메쉬 턴테이블 — 키프레임 1장에서 생성</figcaption></figure>
         </div>
       </div>
     </div>
@@ -514,8 +514,8 @@ the feet lift and land on the same patch of floor …</pre></div>
         그 웨이트를 3단계(최근접 표면 → 메쉬 연결 전파 → 거리 폴백)로 전이합니다.
         가까운 표면만 따르면 손 정점이 허벅지 웨이트를 받습니다. 이 오배정은 부위 제약으로 막았습니다.</p>
         <div class="media-row eq">
-          <figure><img src="assets/s4_align_walker.jpg" alt="SMPL-TRELLIS 정렬 확인" loading="lazy"><figcaption>SMPL 몸(골격)을 메쉬 안에 정렬</figcaption></figure>
-          <figure><img src="assets/s4_transfer_walker.jpg" alt="웨이트 전이 부위 제약" loading="lazy"><figcaption>웨이트 전이의 부위 제약 — 팔·다리가 붙는 오배정 방지</figcaption></figure>
+          <figure><img width="1200" height="821" src="assets/s4_align_walker.jpg" alt="SMPL-TRELLIS 정렬 확인" loading="lazy"><figcaption>SMPL 몸(골격)을 메쉬 안에 정렬</figcaption></figure>
+          <figure><img width="1200" height="720" src="assets/s4_transfer_walker.jpg" alt="웨이트 전이 부위 제약" loading="lazy"><figcaption>웨이트 전이의 부위 제약 — 팔·다리가 붙는 오배정 방지</figcaption></figure>
         </div>
       </div>
     </div>
@@ -537,10 +537,10 @@ the feet lift and land on the same patch of floor …</pre></div>
         걷기·피격·쓰러짐·일어나기·포효 동작이 실제 게임에서 재생되는 장면입니다.
         2026-11에는 문서화된 레시피로 신규 캐릭터 2종과 클립 20편을 하루 만에 추가 제작해 게임에 적용했습니다(영상 생성 23회 시도 모두 성공).</p>
         <div class="media-row grid2">
-          <figure><video aria-label="walker — 접근 · 피격 · 쓰러짐" src="assets/unity_ingame_1.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>walker — 접근 · 피격 · 쓰러짐</figcaption></figure>
-          <figure><video aria-label="walker — 일어나기" src="assets/unity_ingame_2.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>walker — 일어나기</figcaption></figure>
-          <figure><video aria-label="listener · walker — 피격 · 쓰러짐" src="assets/unity_ingame_3.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>listener · walker — 피격 · 쓰러짐</figcaption></figure>
-          <figure><video aria-label="stalker — 발견 · 포효 · 피격" src="assets/unity_ingame_4.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>stalker — 발견 · 포효 · 피격</figcaption></figure>
+          <figure><video width="860" height="540" aria-label="walker — 접근 · 피격 · 쓰러짐" src="assets/unity_ingame_1.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>walker — 접근 · 피격 · 쓰러짐</figcaption></figure>
+          <figure><video width="860" height="540" aria-label="walker — 일어나기" src="assets/unity_ingame_2.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>walker — 일어나기</figcaption></figure>
+          <figure><video width="860" height="540" aria-label="listener · walker — 피격 · 쓰러짐" src="assets/unity_ingame_3.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>listener · walker — 피격 · 쓰러짐</figcaption></figure>
+          <figure><video width="860" height="540" aria-label="stalker — 발견 · 포효 · 피격" src="assets/unity_ingame_4.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>stalker — 발견 · 포효 · 피격</figcaption></figure>
         </div>
       </div>
     </div>
@@ -570,8 +570,8 @@ the feet lift and land on the same patch of floor …</pre></div>
       <b>딱 잘린 경계</b>(한 정점은 왼다리만, 옆 정점은 오른다리만 따름)에서 나온다는 것을 측정으로 확인하고, 경계 주변 띠만 스무딩하는 후처리를 구현했습니다.
       띠 밖 웨이트는 바뀌지 않아 기존 적용 클립의 회귀는 0건이었고, 격리해 둔 클립 18편을 다시 쓸 수 있게 됐습니다.</p>
       <div class="media-row eq">
-        <figure><img src="assets/seam_crotch_listener_s.jpg" alt="listener 가랑이 근접 — 왼쪽 수리 전(다리 사이 늘어난 막), 오른쪽 수리 후" loading="lazy"><figcaption>가랑이 — 수리 전(좌) · 후(우), listener 달리기 f34</figcaption></figure>
-        <figure><img src="assets/seam_armpit_listener_s.jpg" alt="listener 겨드랑이 근접 — 왼쪽 수리 전(허리 높이에서 찢겨 나온 조각), 오른쪽 수리 후" loading="lazy"><figcaption>겨드랑이 — 수리 전(좌) · 후(우), listener 달리기 f62</figcaption></figure>
+        <figure><img width="1200" height="750" src="assets/seam_crotch_listener_s.jpg" alt="listener 가랑이 근접 — 왼쪽 수리 전(다리 사이 늘어난 막), 오른쪽 수리 후" loading="lazy"><figcaption>가랑이 — 수리 전(좌) · 후(우), listener 달리기 f34</figcaption></figure>
+        <figure><img width="1200" height="750" src="assets/seam_armpit_listener_s.jpg" alt="listener 겨드랑이 근접 — 왼쪽 수리 전(허리 높이에서 찢겨 나온 조각), 오른쪽 수리 후" loading="lazy"><figcaption>겨드랑이 — 수리 전(좌) · 후(우), listener 달리기 f62</figcaption></figure>
       </div>
     </div>
 
@@ -599,8 +599,8 @@ the feet lift and land on the same patch of floor …</pre></div>
       문제 클립은 무릎만 드는 제자리걸음(쓸기 ≈ 0)이었고, 같은 SMPL 골격을 쓰는 다른 캐릭터의 달리기 동작을 이식해 고쳤습니다.
       이 지표는 G4의 판정 항목으로 넣었고, 클립마다 미끄러지지 않는 권장 이동 속도를 함께 공유합니다.</p>
       <div class="media-row eq">
-        <figure><video aria-label="문제판(좌) · 동작 출처(중) · 이식판(우)" src="assets/ba_slide_listener.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>문제판(좌) · 동작 출처(중) · 이식판(우)</figcaption></figure>
-        <figure><img src="assets/slide_listener_seq_s.jpg" alt="listener 달리기 — 위 수리 전, 아래 수리 후, 같은 시점 3프레임" loading="lazy"><figcaption>위: 수리 전(무릎만 드는 제자리걸음) · 아래: 수리 후(이식판)</figcaption></figure>
+        <figure><video width="911" height="540" aria-label="문제판(좌) · 동작 출처(중) · 이식판(우)" src="assets/ba_slide_listener.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>문제판(좌) · 동작 출처(중) · 이식판(우)</figcaption></figure>
+        <figure><img width="1200" height="750" src="assets/slide_listener_seq_s.jpg" alt="listener 달리기 — 위 수리 전, 아래 수리 후, 같은 시점 3프레임" loading="lazy"><figcaption>위: 수리 전(무릎만 드는 제자리걸음) · 아래: 수리 후(이식판)</figcaption></figure>
       </div>
     </div>
 
@@ -611,8 +611,8 @@ the feet lift and land on the same patch of floor …</pre></div>
       몸의 최저점이 바닥에 닿도록 루트 높이를 정렬하는 단계를 추가하고 같은 검사를 G4에 넣었습니다.
       이미 적용한 클립을 전부 다시 검사해 결함 2건을 더 찾아 교체했습니다.</p>
       <div class="media-row eq">
-        <figure><video aria-label="엎드린 몸이 공중에 뜸 — 수리 전(좌) · 후(우)" src="assets/ba_floor_stalker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>엎드린 몸이 공중에 뜸 — 수리 전(좌) · 후(우)</figcaption></figure>
-        <figure><video aria-label="숙일 때 바닥 아래로 묻힘 — 수리 전(좌) · 후(우)" src="assets/ba_floor_walker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>숙일 때 바닥 아래로 묻힘 — 수리 전(좌) · 후(우)</figcaption></figure>
+        <figure><video width="608" height="540" aria-label="엎드린 몸이 공중에 뜸 — 수리 전(좌) · 후(우)" src="assets/ba_floor_stalker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>엎드린 몸이 공중에 뜸 — 수리 전(좌) · 후(우)</figcaption></figure>
+        <figure><video width="608" height="540" aria-label="숙일 때 바닥 아래로 묻힘 — 수리 전(좌) · 후(우)" src="assets/ba_floor_walker.mp4" controls muted loop playsinline preload="metadata"></video><figcaption>숙일 때 바닥 아래로 묻힘 — 수리 전(좌) · 후(우)</figcaption></figure>
       </div>
     </div>
 
@@ -752,8 +752,8 @@ the feet lift and land on the same patch of floor …</pre></div>
     </div>
     <div class="verify">
       <div class="caps">
-        <figure><a href="assets/agent_terminal_approval.jpg"><img src="assets/agent_terminal_approval.jpg" alt="Agent 승인 요청 터미널 화면 — 실제로 실행될 명령 전문과 dry-run 계획" loading="lazy"></a><figcaption>승인 화면 — [1] 실제로 실행될 명령 전문 · [2] dry-run 계획. 실제 터미널 캡처이며 홈 디렉터리명만 가렸습니다.</figcaption></figure>
-        <figure><a href="assets/agent_terminal_result.jpg"><img src="assets/agent_terminal_result.jpg" alt="Agent 실행 결과 터미널 화면 — 모델의 근거, yes 승인, 결정 기록, 모델 호출 8 · 도구 호출 8 · $0.0681" loading="lazy"></a><figcaption>[3] 모델의 근거 → yes 입력 → 결정 기록과 사용량(모델 호출 8 · 도구 호출 8 · $0.0681)</figcaption></figure>
+        <figure><a href="assets/agent_terminal_approval.jpg"><img width="1400" height="940" src="assets/agent_terminal_approval.jpg" alt="Agent 승인 요청 터미널 화면 — 실제로 실행될 명령 전문과 dry-run 계획" loading="lazy"></a><figcaption>승인 화면 — [1] 실제로 실행될 명령 전문 · [2] dry-run 계획. 실제 터미널 캡처이며 홈 디렉터리명만 가렸습니다.</figcaption></figure>
+        <figure><a href="assets/agent_terminal_result.jpg"><img width="1400" height="477" src="assets/agent_terminal_result.jpg" alt="Agent 실행 결과 터미널 화면 — 모델의 근거, yes 승인, 결정 기록, 모델 호출 8 · 도구 호출 8 · $0.0681" loading="lazy"></a><figcaption>[3] 모델의 근거 → yes 입력 → 결정 기록과 사용량(모델 호출 8 · 도구 호출 8 · $0.0681)</figcaption></figure>
       </div>
       <div class="stats">
         <div class="stat"><b>CHECK → PASS</b><small>G4 재판정 — 과거 실패 사례 재현 1건</small></div>
@@ -891,18 +891,18 @@ the feet lift and land on the same patch of floor …</pre></div>
     <p class="lead" style="margin-bottom:16px">좀비 8종과 플레이어 4종입니다. 모두 이미지 1장에서 출발해 같은 파이프라인으로 생성한 3D 메쉬입니다.
     이 중 10종 · 클립 115편을 출시한 게임에 적용했고(2026-11-02 기준), teacher · student 2종은 이후에 제작한 신규 캐릭터로 출시 빌드에는 아직 들어가지 않았습니다.</p>
     <div class="grid7">
-      <figure><img src="assets/s3_mesh_walker.jpg" alt="walker" loading="lazy"><figcaption>zombie — walker</figcaption></figure>
-      <figure><img src="assets/s3_mesh_listener.jpg" alt="listener" loading="lazy"><figcaption>zombie — listener</figcaption></figure>
-      <figure><img src="assets/s3_mesh_stalker.jpg" alt="stalker" loading="lazy"><figcaption>zombie — stalker</figcaption></figure>
-      <figure><img src="assets/s3_mesh_lurker.jpg" alt="lurker" loading="lazy"><figcaption>zombie — lurker</figcaption></figure>
-      <figure><img src="assets/s3_mesh_oiler.jpg" alt="oiler" loading="lazy"><figcaption>zombie — oiler</figcaption></figure>
-      <figure><img src="assets/s3_mesh_dog.jpg" alt="dog" loading="lazy"><figcaption>zombie — dog (골격·동작은 Mixamo)</figcaption></figure>
-      <figure><img src="assets/s3_mesh_teacher.jpg" alt="teacher" loading="lazy"><figcaption>zombie — teacher</figcaption></figure>
-      <figure><img src="assets/s3_mesh_student.jpg" alt="student" loading="lazy"><figcaption>zombie — student</figcaption></figure>
-      <figure><img src="assets/s3_mesh_player_01.jpg" alt="player 1" loading="lazy"><figcaption>player 01</figcaption></figure>
-      <figure><img src="assets/s3_mesh_player_02.jpg" alt="player 2" loading="lazy"><figcaption>player 02</figcaption></figure>
-      <figure><img src="assets/s3_mesh_player_03.jpg" alt="player 3" loading="lazy"><figcaption>player 03</figcaption></figure>
-      <figure><img src="assets/s3_mesh_player_04.jpg" alt="player 4" loading="lazy"><figcaption>player 04</figcaption></figure>
+      <figure><img width="1200" height="1200" src="assets/s3_mesh_walker.jpg" alt="walker" loading="lazy"><figcaption>zombie — walker</figcaption></figure>
+      <figure><img width="1200" height="1200" src="assets/s3_mesh_listener.jpg" alt="listener" loading="lazy"><figcaption>zombie — listener</figcaption></figure>
+      <figure><img width="1200" height="1200" src="assets/s3_mesh_stalker.jpg" alt="stalker" loading="lazy"><figcaption>zombie — stalker</figcaption></figure>
+      <figure><img width="1200" height="1200" src="assets/s3_mesh_lurker.jpg" alt="lurker" loading="lazy"><figcaption>zombie — lurker</figcaption></figure>
+      <figure><img width="1200" height="1200" src="assets/s3_mesh_oiler.jpg" alt="oiler" loading="lazy"><figcaption>zombie — oiler</figcaption></figure>
+      <figure><img width="1200" height="1200" src="assets/s3_mesh_dog.jpg" alt="dog" loading="lazy"><figcaption>zombie — dog (골격·동작은 Mixamo)</figcaption></figure>
+      <figure><img width="1200" height="1200" src="assets/s3_mesh_teacher.jpg" alt="teacher" loading="lazy"><figcaption>zombie — teacher</figcaption></figure>
+      <figure><img width="1200" height="1200" src="assets/s3_mesh_student.jpg" alt="student" loading="lazy"><figcaption>zombie — student</figcaption></figure>
+      <figure><img width="1200" height="1200" src="assets/s3_mesh_player_01.jpg" alt="player 1" loading="lazy"><figcaption>player 01</figcaption></figure>
+      <figure><img width="1200" height="1200" src="assets/s3_mesh_player_02.jpg" alt="player 2" loading="lazy"><figcaption>player 02</figcaption></figure>
+      <figure><img width="1200" height="1200" src="assets/s3_mesh_player_03.jpg" alt="player 3" loading="lazy"><figcaption>player 03</figcaption></figure>
+      <figure><img width="1200" height="1200" src="assets/s3_mesh_player_04.jpg" alt="player 4" loading="lazy"><figcaption>player 04</figcaption></figure>
     </div>
 
     <div class="stats" style="margin-top:16px">
