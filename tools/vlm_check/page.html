@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보기 판단 표시</title>
+<style>
+:root{--bg:#1d1d21;--panel:#2a2a30;--ink:#ececf0;--sub:#a3a3ad;--line:#3a3a42;--acc:#e0a33a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+.screen{display:none;padding:16px;height:100%}
+.screen.on{display:flex}
+#start,#end{flex-direction:column;align-items:center;justify-content:center;text-align:left}
+.card{max-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+.card h1{font-size:20px;margin:0 0 12px}
+.card p{margin:0 0 12px;color:var(--ink)}
+.card .sub{color:var(--sub);font-size:13px}
+button{font:inherit;color:var(--ink);background:#3a3a44;border:1px solid #4a4a55;border-radius:8px;padding:10px 16px;cursor:pointer}
+button:hover:not(:disabled){background:#45454f}
+button:disabled{opacity:.35;cursor:default}
+button.primary{background:var(--acc);border-color:var(--acc);color:#1d1d21;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#trial{gap:24px;align-items:flex-start;justify-content:center}
+#stage{background:#000;flex:none;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%;pointer-events:none}
+#loading{position:absolute;color:var(--sub);font-size:13px;padding:8px}
+#panel{width:260px;flex:none;display:flex;flex-direction:column;gap:10px}
+#panel .ans{display:flex;flex-direction:column;gap:8px}
+#panel .ans button{padding:14px 16px;font-size:16px;text-align:left}
+#prog{color:var(--sub);font-size:13px}
+#instr{color:var(--sub);font-size:13px;line-height:1.55}
+#block{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px}
+#block.on{display:flex}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:12px;color:var(--sub)}
+</style>
+</head>
+<body>
+<section id="start" class="screen on">
+  <div class="card">
+    <h1>보기 판단 표시</h1>
+    <p id="instrStart">__INSTRUCTION__</p>
+    <p class="sub">모두 45번이고 10~15분쯤 걸립니다. 답은 이 브라우저에 중간 저장되어, 창을 닫았다가 다시 열면 이어서 할 수 있습니다.</p>
+    <p class="sub"><b>먼저 전체 화면으로 바꾼 뒤 시작하세요.</b> 시작할 때의 창 크기로 표시 크기를 정하고 끝까지 고정합니다(최대 540×960, 줄이기만 하고 늘리지 않음). 도중에 창 크기를 바꾸면 원래 크기로 되돌려야 이어집니다.</p>
+    <p class="sub" id="sizeNote"></p>
+    <div class="row">
+      <button id="btnFull">전체 화면</button>
+      <button id="btnStart" class="primary">시작</button>
+      <button id="btnResume" class="primary" style="display:none">이어서 하기</button>
+      <button id="btnReset" style="display:none">처음부터 다시 시작</button>
+    </div>
+  </div>
+</section>
+
+<section id="trial" class="screen">
+  <div id="stage"><div id="loading"></div><canvas id="cv" width="540" height="960"></canvas></div>
+  <div id="panel">
+    <div id="prog"></div>
+    <div class="ans">
+      <button data-a="visible" disabled>티 남 <kbd>1</kbd></button>
+      <button data-a="not_visible" disabled>안 남 <kbd>2</kbd></button>
+      <button data-a="unsure" disabled>모르겠음 <kbd>3</kbd></button>
+    </div>
+    <button id="btnReplay">처음부터 다시 보기 <kbd>R</kbd></button>
+    <div id="instr">__INSTRUCTION__</div>
+  </div>
+</section>
+
+<section id="end" class="screen">
+  <div class="card">
+    <h1>끝났습니다</h1>
+    <p>아래 버튼으로 결과 JSON(<code>vlm_labels_1204.json</code>)을 내려받으세요. 내려받기 폴더에 저장됩니다.</p>
+    <div class="row"><button id="btnDown" class="primary">결과 내려받기</button></div>
+    <p class="sub" id="endNote"></p>
+  </div>
+</section>
+
+<div id="block"><div class="card"><h1>창 크기가 바뀌었습니다</h1><p id="blockMsg"></p>
+  <div class="row"><button id="btnBlockReset">처음부터 다시 시작</button></div></div></div>
+
+<video id="dec" muted playsinline preload="auto" style="display:none"></video>
+
+<script>
+"use strict";
+const TRIALS = __TRIALS__;
+const INSTRUCTION = __INSTRUCTION_JSON__;
+const MADE = "__MADE__";
+const STORE = "vlm_check_1204_state";
+const MAXW = 540, MAXH = 960, PANEL = 260, GAP = 24, PAD = 16;
+const $ = s => document.querySelector(s);
+const cv = $("#cv"), cx = cv.getContext("2d"), dec = $("#dec");
+const FPS = 24, NF = 25, LOOP_MS = NF * 1000 / FPS;
+let st = null, cur = null, cache = new Map(), raf = 0;
+
+// mp4 를 25장으로 미리 푼다(재생 중 디코딩 · 반복 이음매의 멈칫을 없앤다). 같은 mp4 를 모델에게도 준다.
+async function frames(id){
+  if (cache.has(id)) return cache.get(id);
+  const p = (async () => {
+    dec.src = `clips/${id}.mp4`;
+    await new Promise((res, rej) => { dec.onloadeddata = res; dec.onerror = () => rej(new Error("load")); });
+    const out = [];
+    for (let i = 0; i < NF; i++){
+      dec.currentTime = (i + 0.5) / FPS;
+      await new Promise(res => dec.onseeked = res);
+      out.push(await createImageBitmap(dec));
+    }
+    return out;
+  })();
+  cache.set(id, p);
+  return p;
+}
+function draw(now){
+  if (!cur || !cur.fr) return;
+  if (cur.t0 === null) cur.t0 = now;
+  const el = now - cur.t0, i = Math.floor(el / (1000 / FPS)) % NF, loops = Math.floor(el / LOOP_MS);
+  if (i !== cur.lastI){ cx.drawImage(cur.fr[i], 0, 0); cur.lastI = i; cur.drawn++; }
+  if (loops > cur.loops){ cur.loops = loops; if (!cur.ready){ cur.ready = true; setButtons(true); } }
+  raf = requestAnimationFrame(draw);
+}
+function load(){ try { return JSON.parse(localStorage.getItem(STORE)); } catch(e){ return null; } }
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(st)); } catch(e){} }
+function now(){ return new Date().toISOString(); }
+function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); }
+
+function fit(){
+  const W = innerWidth, H = innerHeight;
+  const s = Math.min(1, (H - 2*PAD) / MAXH, (W - 2*PAD - PANEL - GAP) / MAXW);
+  return {scale: +s.toFixed(4), css_w: Math.floor(MAXW*s), css_h: Math.floor(MAXH*s), win_w: W, win_h: H,
+          dpr: devicePixelRatio, screen_w: screen.width, screen_h: screen.height,
+          fullscreen: !!document.fullscreenElement};
+}
+function sizeNote(){
+  const f = fit();
+  $("#sizeNote").textContent = `지금 창 ${f.win_w}×${f.win_h} → 표시 크기 ${f.css_w}×${f.css_h} (최대 540×960)` +
+    (f.scale < 0.5 ? " — 창이 작습니다. 전체 화면을 권합니다." : "");
+}
+function sameSize(){ return st && st.display && innerWidth === st.display.win_w && innerHeight === st.display.win_h; }
+
+function begin(resume){
+  if (!resume){
+    st = {made: MADE, instruction: INSTRUCTION, started_at: now(), display: fit(), user_agent: navigator.userAgent,
+          playback: "canvas — mp4 를 25장으로 풀어 24fps 시각 기준으로 반복(정지 · 넘기기 · 확대 없음)",
+          trials: TRIALS.map((id, k) => ({no: k+1, id})), idx: 0, finished_at: null};
+    save();
+  }
+  const d = st.display;
+  $("#stage").style.width = d.css_w + "px"; $("#stage").style.height = d.css_h + "px";
+  show("trial"); next();
+}
+
+async function next(){
+  cancelAnimationFrame(raf);
+  if (st.idx >= st.trials.length){ st.finished_at = st.finished_at || now(); save(); finish(); return; }
+  const t = st.trials[st.idx];
+  cur = {t, fr: null, t0: null, lastI: -1, loops: 0, replays: 0, ready: false, drawn: 0};
+  $("#prog").textContent = `${st.idx+1} / ${st.trials.length}`;
+  setButtons(false);
+  cx.fillStyle = "#000"; cx.fillRect(0, 0, cv.width, cv.height);
+  $("#loading").textContent = "불러오는 중…";
+  const mine = cur;
+  try { mine.fr = await frames(t.id); } catch(e){ $("#loading").textContent = "영상을 불러오지 못했습니다 — 창을 다시 열어 주세요"; return; }
+  if (cur !== mine) return;
+  $("#loading").textContent = "";
+  t.shown_at = now(); mine.shown = performance.now();
+  raf = requestAnimationFrame(draw);
+  cache.delete(st.trials[st.idx - 1] && st.trials[st.idx - 1].id);
+  const n = st.trials[st.idx+1];
+  if (n) frames(n.id).catch(()=>{});
+}
+function setButtons(on){ document.querySelectorAll(".ans button").forEach(b => b.disabled = !on); }
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+function answer(a){
+  if (!cur || !cur.ready || $("#block").classList.contains("on")) return;
+  const t = cur.t;
+  Object.assign(t, {answer: a, answered_at: now(), decide_ms: Math.round(performance.now() - cur.shown),
+                    replays: cur.replays, loops_seen: cur.loops, frames_drawn: cur.drawn});
+  st.idx++; save(); cur = null; next();
+}
+function replay(){
+  if (!cur) return;
+  cur.replays++; cur.t0 = null;
+}
+document.querySelectorAll(".ans button").forEach(b => b.addEventListener("click", () => answer(b.dataset.a)));
+$("#btnReplay").addEventListener("click", replay);
+document.addEventListener("keydown", e => {
+  if (!$("#trial").classList.contains("on")) return;
+  if (e.key === "1") answer("visible"); else if (e.key === "2") answer("not_visible");
+  else if (e.key === "3") answer("unsure"); else if (e.key === "r" || e.key === "R") replay();
+  if ([" ", "k", "K", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) e.preventDefault();
+});
+
+function finish(){
+  cancelAnimationFrame(raf);
+  show("end");
+  const n = st.trials.filter(t => t.answer).length;
+  $("#endNote").textContent = `답 ${n}건 · 시작 ${st.started_at} · 끝 ${st.finished_at}`;
+}
+$("#btnDown").addEventListener("click", () => {
+  const out = Object.assign({}, st); delete out.idx;
+  const blob = new Blob([JSON.stringify(out, null, 1)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vlm_labels_1204.json";
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+function reset(){ try { localStorage.removeItem(STORE); } catch(e){} location.reload(); }
+$("#btnReset").addEventListener("click", () => { if (confirm("지금까지의 답을 지우고 처음부터 시작할까요?")) reset(); });
+$("#btnBlockReset").addEventListener("click", () => { if (confirm("지금까지의 답을 지우고 처음부터 시작할까요?")) reset(); });
+$("#btnFull").addEventListener("click", () => { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(()=>{}); });
+$("#btnStart").addEventListener("click", () => begin(false));
+$("#btnResume").addEventListener("click", () => begin(true));
+
+addEventListener("resize", () => {
+  if (!$("#trial").classList.contains("on")){ sizeNote(); updateResume(); return; }
+  const blocked = !sameSize();
+  $("#block").classList.toggle("on", blocked);
+  $("#blockMsg").textContent = blocked ? `시작할 때 창 ${st.display.win_w}×${st.display.win_h} → 지금 ${innerWidth}×${innerHeight}. 원래 크기(전체 화면이었다면 전체 화면)로 되돌리면 이어집니다. 또는 처음부터 다시 시작합니다.` : "";
+  if (blocked){ cancelAnimationFrame(raf); } else if (cur && cur.fr){ cur.t0 = null; raf = requestAnimationFrame(draw); }
+});
+function updateResume(){
+  if (!st || st.finished_at){ return; }
+  $("#btnStart").style.display = "none"; $("#btnResume").style.display = ""; $("#btnReset").style.display = "";
+  $("#btnResume").disabled = !sameSize();
+  $("#sizeNote").textContent += ` · 이어서 하기: ${st.idx}/${st.trials.length}건 답함` +
+    (sameSize() ? "" : ` — 시작할 때 창 ${st.display.win_w}×${st.display.win_h} 과 같아야 이어집니다`);
+}
+
+st = load();
+sizeNote();
+if (st && st.finished_at){ finish(); } else { updateResume(); }
+</script>
+</body>
+</html>
